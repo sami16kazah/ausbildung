@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحضير الامتحان – Berufsausbildung 1.1–1.4</title>
+<style>
+:root{
+  --bg:#f5f2ec; --card:#ffffff; --ink:#1c2230; --mut:#5b6474; --line:#e2dcd1;
+  --de:#0a55a5; --de-bg:#e9f1fb;
+  --ok:#14744a; --ok-bg:#e3f4ea; --no:#b0241c; --no-bg:#fdebe9;
+  --mem:#7b4a00; --mem-bg:#fff2d2; --trap:#86286a; --trap-bg:#fae8f4;
+  --acc:#0c6767; --acc-bg:#e2f3f2;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12151a; --card:#1a1f27; --ink:#e6e9ee; --mut:#9aa4b3; --line:#2b323d;
+    --de:#8dc1ff; --de-bg:#15253a;
+    --ok:#70d4a2; --ok-bg:#11281e; --no:#ff9c94; --no-bg:#321614;
+    --mem:#ffd37d; --mem-bg:#2d230f; --trap:#f1a8da; --trap-bg:#2c1526;
+    --acc:#64caca; --acc-bg:#102a2a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",sans-serif;
+  font-size:17px;line-height:1.95}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 80px}
+bdi,.de,.voc td:first-child{font-family:"Inter","Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;color:var(--de);font-weight:600}
+.hero{padding:44px 0 20px}
+.kick{direction:ltr;text-align:right;color:var(--mut);font-size:14px;margin:0;letter-spacing:.02em}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.3;margin:6px 0 10px}
+.sub{color:var(--mut);margin:0;max-width:60ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 16px;margin:0 -16px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:3px 11px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+nav a:hover{border-color:var(--de);color:var(--de)}
+nav button{margin-inline-start:auto;font:inherit;font-size:14px;padding:3px 13px;border-radius:99px;border:1px solid var(--acc);
+  background:var(--acc);color:#fff;cursor:pointer;flex:none}
+@media (prefers-color-scheme:dark){nav button{color:#06201f}}
+section{margin-top:44px}
+h2{font-size:27px;line-height:1.45;margin:0 0 6px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+h2 .n{display:inline-block;direction:ltr;background:var(--ink);color:var(--bg);border-radius:8px;padding:0 10px;margin-left:8px;font-size:20px;font-family:"Inter","Segoe UI",sans-serif}
+h2 bdi{display:block;font-size:16px;font-weight:600;text-align:right}
+h3{font-size:20px;margin:34px 0 8px;color:var(--acc)}
+h4{font-size:16.5px;margin:0 0 4px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-inline-start:24px}
+li{margin:3px 0}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--card)}
+.box>.lbl{display:block;font-weight:700;font-size:14.5px;margin-bottom:2px}
+.idea{background:var(--acc-bg);border-color:transparent}.idea>.lbl{color:var(--acc)}
+.mem{background:var(--mem-bg);border-color:transparent}.mem>.lbl{color:var(--mem)}
+.trap{background:var(--trap-bg);border-color:transparent}.trap>.lbl{color:var(--trap)}
+.de{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--de-bg);color:var(--ink);
+  border-left:4px solid var(--de);border-radius:6px;padding:8px 12px;margin:8px 0;line-height:1.65;font-size:16px}
+.tr{color:var(--mut);font-size:15px;margin-top:-2px}
+.qd{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:"Inter","Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);border-left:4px solid var(--ink);border-radius:6px;padding:8px 12px;margin:8px 0;line-height:1.65;font-size:16px}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 11px;text-align:right;vertical-align:top;line-height:1.7}
+th{background:var(--bg);font-size:14px;color:var(--mut);font-weight:700}
+tr:last-child td{border-bottom:0}
+.voc td:first-child{direction:ltr;text-align:right;color:var(--de);font-weight:600;width:44%;overflow-wrap:break-word;hyphens:auto}
+.cmp td,.cmp th{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:520px){body{font-size:16px}table{font-size:14px}th,td{padding:6px 7px}.case,.box{padding:10px 12px}}
+.cmp td,.cmp th{border-inline-start:1px solid var(--line)}
+.cmp td:first-child,.cmp th:first-child{border-inline-start:0;font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:12px 0}
+.trio>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.trio b.big{display:block;font-size:20px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.case h4 .k{direction:ltr;display:inline-block;color:var(--mut);font-weight:600;font-size:13.5px;margin-left:10px;
+  font-family:"Inter","Segoe UI","Noto Sans",Arial,sans-serif;border:1px solid var(--line);border-radius:6px;padding:0 7px}
+details{margin-top:6px}
+summary{cursor:pointer;display:inline-block;font-size:14px;font-weight:700;color:var(--acc);border:1px solid var(--acc);
+  border-radius:99px;padding:0 13px;list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+details[open]>summary{background:var(--acc-bg)}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;border-radius:6px;padding:0 9px;margin-inline-end:4px}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.no{background:var(--no-bg);color:var(--no)}
+.tag.nb{background:var(--mem-bg);color:var(--mem)}
+.small{font-size:14.5px;color:var(--mut)}
+.toc{display:grid;gap:8px;margin:14px 0}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;color:var(--ink);text-decoration:none}
+.toc a:hover{border-color:var(--de)}
+.toc a b{font-size:17px}
+.toc a span{display:block;color:var(--mut);font-size:14.5px}
+footer{margin-top:50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+@media print{
+  nav{display:none}body{background:#fff;font-size:12.5pt}
+  .case,.box,table,.de{break-inside:avoid}section{margin-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kick">Politik / Gesellschaftslehre · Fachinformatiker für Systemintegration</p>
+  <h1>ملف التحضير للامتحان</h1>
+  <p class="sub">التدريب المهني في ألمانيا، الدروس <bdi>1.1 – 1.4</bdi>: شرح عربي بسيط، الكلمات الألمانية المهمة، وأجوبة جاهزة بالألمانية لكل حالة.</p>
+</header>
+
+<nav>
+  <a href="#lang">اللغة</a>
+  <a href="#t11">1.1</a>
+  <a href="#t12">1.2</a>
+  <a href="#t131">1.3.1</a>
+  <a href="#t132">1.3.2</a>
+  <a href="#t14">1.4</a>
+  <a href="#num">الأرقام</a>
+  <a href="#test">اختبر نفسك</a>
+  <a href="Probeklausur.html">امتحان تجريبي</a>
+  <button id="mode" type="button">وضع الاختبار: أخفِ الحلول</button>
+</nav>
+
+<section id="start">
+  <h2>ابدأ من هنا</h2>
+  <p>الامتحان يغطّي خمسة دروس. كل درس يجيب عن سؤال واحد بسيط:</p>
+  <div class="toc">
+    <a href="#t11"><b><bdi>1.1</bdi> النظام المزدوج</b><span>أين تتدرّب، ومن يدرّبك، ومن يراقب ومن يدفع؟ <bdi>Duales System</bdi></span></a>
+    <a href="#t12"><b><bdi>1.2</bdi> عقد التدريب</b><span>ماذا يجب أن يُكتب في العقد وما الممنوع فيه؟ <bdi>Berufsausbildungsvertrag</bdi></span></a>
+    <a href="#t131"><b><bdi>1.3.1</bdi> الحقوق والواجبات</b><span>ما واجباتك وما واجبات الشركة؟ <bdi>BBiG</bdi></span></a>
+    <a href="#t132"><b><bdi>1.3.2</bdi> حماية اليافعين</b><span>قواعد خاصة لمن عمره أقل من 18 سنة. <bdi>JArbSchG</bdi></span></a>
+    <a href="#t14"><b><bdi>1.4</bdi> إنهاء التدريب</b><span>الامتحان النهائي، الفسخ، الشهادة. <bdi>Beendigung</bdi></span></a>
+  </div>
+  <div class="box idea">
+    <b class="lbl">كيف تدرس من هذا الملف</b>
+    <ol>
+      <li>اقرأ قسم <a href="#lang">اللغة</a> أولاً. الكلمات نفسها تتكرّر في كل الدروس، فإذا فهمتها صار الباقي سهلاً.</li>
+      <li>في كل درس: اقرأ «الفكرة ببساطة»، ثم الكلمات، ثم الشرح، ثم الحالات المحلولة.</li>
+      <li>اضغط زرّ «وضع الاختبار» في الأعلى لإخفاء الحلول، وحاول أن تجيب وحدك ثم قارن.</li>
+    </ol>
+  </div>
+  <div class="box mem">
+    <b class="lbl">مهم جداً</b>
+    الامتحان بالألمانية وأجوبتك يجب أن تكون بالألمانية. لذلك تجد تحت كل حالة جواباً قصيراً جاهزاً في صندوق أزرق. احفظ طريقة بنائه، فهي نفسها في كل الحالات. وفوق كل حالة تجد نصّ السؤال الأصلي بالألمانية في صندوق بخطّ أسود، كما سيظهر في الامتحان: اقرأه أولاً وحاول أن تفهمه قبل أن تنظر إلى الشرح العربي تحته.
+    في أوراق العمل كان نصّ القانون مرفقاً مع السؤال (<bdi>mithilfe des beigefügten Auszugs</bdi>)، فالمطلوب غالباً أن تعرف <b>أين تبحث</b> وليس أن تحفظ النص. اسأل معلّمك هل سيكون النص مرفقاً في الامتحان أيضاً.
+  </div>
+</section>
+
+<!-- ======================= LANGUAGE ======================= -->
+<section id="lang">
+  <h2><span class="n">A</span> اللغة أولاً <bdi>Die wichtigsten Wörter und Sätze</bdi></h2>
+
+  <h3>1. ثلاثة أشخاص لا تخلط بينهم</h3>
+  <p>هذه الكلمات الثلاث متشابهة جداً وتظهر في كل سؤال تقريباً:</p>
+  <div class="trio">
+    <div><bdi>der / die Auszubildende</bdi><b class="big">المتدرّب (أنت)</b>الاختصار: <bdi>Azubi</bdi>. من يتعلّم المهنة.</div>
+    <div><bdi>der / die Ausbildende</bdi><b class="big">صاحب التدريب</b>الشركة أو صاحبها: يوظّفك، يوقّع العقد معك، يدفع الأجر.</div>
+    <div><bdi>der Ausbilder / die Ausbilderin</bdi><b class="big">المدرّب</b>الشخص الذي يخطّط تدريبك ويعلّمك في الشركة.</div>
+  </div>
+  <div class="box idea">
+    <b class="lbl">حيلة للحفظ</b>
+    الكلمة التي فيها <bdi>zu</bdi> هي أنت: <bdi>Aus-<u>zu</u>-bildender</bdi> = «الذي يجب أن يُدرَّب».
+    <bdi>Ausbild<u>er</u></bdi> تنتهي بـ <bdi>-er</bdi> مثل <bdi>Lehrer</bdi> (معلّم) = شخص مهنته التدريب.
+    الباقية <bdi>Ausbildender</bdi> = الطرف الآخر في العقد (الشركة).
+  </div>
+
+  <h3>2. الكلمات الطويلة: اقرأها من آخرها</h3>
+  <p>الألمانية تلصق الكلمات ببعضها. الكلمة <b>الأخيرة</b> هي الأساس، وما قبلها يصفها.</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>الكلمة مقسّمة</th><th>المعنى</th></tr>
+    <tr><td>Berufs · ausbildungs · vertrag</td><td>عقد (<bdi>Vertrag</bdi>) التدريب المهني</td></tr>
+    <tr><td>Jugend · arbeits · schutz · gesetz</td><td>قانون (<bdi>Gesetz</bdi>) حماية عمل اليافعين</td></tr>
+    <tr><td>Ausbildungs · ordnung</td><td>نظام (<bdi>Ordnung</bdi>) التدريب</td></tr>
+    <tr><td>Ausbildungs · rahmen · plan</td><td>خطة (<bdi>Plan</bdi>) إطار التدريب</td></tr>
+    <tr><td>Ausbildungs · nachweis</td><td>إثبات التدريب = دفتر التقارير (<bdi>Berichtsheft</bdi>)</td></tr>
+    <tr><td>Abschluss · prüfung</td><td>الامتحان (<bdi>Prüfung</bdi>) النهائي</td></tr>
+    <tr><td>Wiederholungs · prüfung</td><td>امتحان الإعادة</td></tr>
+    <tr><td>Kündigungs · frist</td><td>مهلة (<bdi>Frist</bdi>) الفسخ</td></tr>
+    <tr><td>Schadens · ersatz</td><td>تعويض (<bdi>Ersatz</bdi>) الضرر</td></tr>
+    <tr><td>Mindest · vergütung</td><td>الحدّ الأدنى للأجر</td></tr>
+    <tr><td>Berufs · schul · unterricht</td><td>دروس (<bdi>Unterricht</bdi>) المدرسة المهنية</td></tr>
+    <tr><td>Erst · untersuchung</td><td>الفحص الطبي الأول</td></tr>
+  </table></div>
+
+  <h3>3. الكلمات الأساسية</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>der Betrieb / Ausbildungsbetrieb</td><td>الشركة / شركة التدريب</td></tr>
+    <tr><td>die Berufsschule</td><td>المدرسة المهنية</td></tr>
+    <tr><td>die zuständige Stelle (Kammer: IHK, HWK)</td><td>الجهة المختصّة: غرفة الصناعة والتجارة أو غرفة الحِرَف</td></tr>
+    <tr><td>das Gesetz / der Paragraph (§)</td><td>القانون / المادة</td></tr>
+    <tr><td>der Vertrag / die Vereinbarung</td><td>العقد / الاتفاق</td></tr>
+    <tr><td>die Pflicht / das Recht</td><td>الواجب / الحق</td></tr>
+    <tr><td>die Probezeit</td><td>فترة التجربة</td></tr>
+    <tr><td>die Vergütung</td><td>الأجر (راتب المتدرّب)</td></tr>
+    <tr><td>der Urlaub / der Werktag</td><td>الإجازة / يوم عمل (من الاثنين إلى السبت)</td></tr>
+    <tr><td>die Arbeitszeit / die Ruhepause</td><td>وقت العمل / الاستراحة</td></tr>
+    <tr><td>die Kündigung / kündigen</td><td>الفسخ / يفسخ العقد</td></tr>
+    <tr><td>fristlos = ohne Kündigungsfrist</td><td>فوراً، بدون مهلة</td></tr>
+    <tr><td>der wichtige Grund</td><td>سبب مهمّ (خطير)</td></tr>
+    <tr><td>die Abmahnung</td><td>إنذار رسمي</td></tr>
+    <tr><td>das Zeugnis</td><td>الشهادة</td></tr>
+    <tr><td>freistellen / die Freistellung</td><td>يعفي من العمل (وقت حرّ مدفوع)</td></tr>
+    <tr><td>anrechnen / die Anrechnung</td><td>يحتسب (الوقت يُحسب كوقت عمل)</td></tr>
+    <tr><td>die Weisung</td><td>التعليمة / الأمر</td></tr>
+    <tr><td>der gesetzliche Vertreter</td><td>الوليّ القانوني (عادةً الأب والأم)</td></tr>
+    <tr><td>minderjährig / volljährig</td><td>قاصر (أقل من 18) / بالغ</td></tr>
+    <tr><td>der / die Jugendliche</td><td>اليافع (15 إلى 17 سنة)</td></tr>
+    <tr><td>zulässig / unzulässig</td><td>مسموح / غير مسموح</td></tr>
+    <tr><td>wirksam / unwirksam</td><td>نافذ (صحيح قانونياً) / غير نافذ</td></tr>
+    <tr><td>nichtig</td><td>باطل (كأنه غير موجود)</td></tr>
+  </table></div>
+
+  <h3>4. أفعال الإلزام في نصّ القانون</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>المعنى</th></tr>
+    <tr><td>muss / müssen</td><td>يجب</td></tr>
+    <tr><td>hat … zu … / ist … zu …</td><td>يجب (صيغة القانون). مثال: <bdi>Ausbildende haben … freizustellen</bdi> = <bdi>müssen freistellen</bdi></td></tr>
+    <tr><td>darf / dürfen</td><td>يُسمح</td></tr>
+    <tr><td>darf nicht / dürfen nicht</td><td>ممنوع</td></tr>
+    <tr><td>dürfen nur …</td><td>يُسمح فقط …</td></tr>
+    <tr><td>muss nicht</td><td>غير مُلزَم (ليست «ممنوع»!)</td></tr>
+    <tr><td>kann / können</td><td>يمكن (اختياري)</td></tr>
+    <tr><td>soll / sollen</td><td>ينبغي (القاعدة العادية)</td></tr>
+  </table></div>
+
+  <h3>5. كلمات صغيرة تغيّر الجواب</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>المعنى</th></tr>
+    <tr><td>mindestens</td><td>على الأقل</td></tr>
+    <tr><td>höchstens / maximal</td><td>على الأكثر</td></tr>
+    <tr><td>spätestens / frühestens</td><td>في موعد أقصاه / ليس قبل</td></tr>
+    <tr><td>unverzüglich</td><td>فوراً، بدون تأخير</td></tr>
+    <tr><td>jederzeit</td><td>في أي وقت</td></tr>
+    <tr><td>grundsätzlich</td><td>من حيث المبدأ (القاعدة العامة، وتوجد استثناءات)</td></tr>
+    <tr><td>ausnahmslos / die Ausnahme</td><td>بدون أي استثناء / الاستثناء</td></tr>
+    <tr><td>gemäß / laut / nach § …</td><td>حسب المادة …</td></tr>
+    <tr><td>falls / sofern / wenn</td><td>إذا</td></tr>
+    <tr><td>jedoch / allerdings / aber</td><td>لكن</td></tr>
+    <tr><td>sowie / zudem / darüber hinaus</td><td>وكذلك / إضافةً إلى ذلك</td></tr>
+    <tr><td>sowohl … als auch …</td><td>كلٌّ من … و…</td></tr>
+    <tr><td>entweder … oder …</td><td>إمّا … أو …</td></tr>
+    <tr><td>weder … noch …</td><td>لا … ولا …</td></tr>
+    <tr><td>auf Antrag / auf Verlangen</td><td>بناءً على طلب</td></tr>
+    <tr><td>vorzeitig</td><td>قبل الموعد</td></tr>
+    <tr><td>anteilig</td><td>بالتناسب (جزء من السنة)</td></tr>
+    <tr><td>viereinhalb / achteinhalb</td><td>4,5 / 8,5 (<bdi>einhalb</bdi> = ونصف)</td></tr>
+  </table></div>
+
+  <h3>6. الاختصارات</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>الاختصار</th><th>المعنى</th></tr>
+    <tr><td>z.B. (zum Beispiel)</td><td>مثلاً</td></tr>
+    <tr><td>d.h. (das heißt)</td><td>أي / يعني</td></tr>
+    <tr><td>ggf. (gegebenenfalls)</td><td>عند اللزوم</td></tr>
+    <tr><td>i.d.R. (in der Regel)</td><td>عادةً</td></tr>
+    <tr><td>bzw. (beziehungsweise)</td><td>أو / أو بالأحرى</td></tr>
+    <tr><td>u.a. (unter anderem)</td><td>من بين أمور أخرى</td></tr>
+    <tr><td>sog. (sogenannt)</td><td>ما يُسمّى</td></tr>
+    <tr><td>§ 22 (2) Nr. 1</td><td>المادة 22، الفقرة 2 (<bdi>Absatz</bdi>)، الرقم 1 (<bdi>Nummer</bdi>)</td></tr>
+    <tr><td>BBiG</td><td><bdi>Berufsbildungsgesetz</bdi> قانون التدريب المهني</td></tr>
+    <tr><td>JArbSchG</td><td><bdi>Jugendarbeitsschutzgesetz</bdi> قانون حماية عمل اليافعين</td></tr>
+    <tr><td>HwO</td><td><bdi>Handwerksordnung</bdi> نظام الحِرَف اليدوية</td></tr>
+    <tr><td>IHK / HWK</td><td>غرفة الصناعة والتجارة / غرفة الحِرَف</td></tr>
+  </table></div>
+
+  <h3>7. ماذا يطلب السؤال؟</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>فعل السؤال</th><th>المطلوب منك</th></tr>
+    <tr><td>Nenne … / Nennen Sie …</td><td>اذكر فقط (كلمات، بدون شرح)</td></tr>
+    <tr><td>Erläutere … / Erkläre …</td><td>اشرح بجملة أو جملتين</td></tr>
+    <tr><td>Begründe …</td><td>علّل: اكتب السبب (<bdi>weil …</bdi>)</td></tr>
+    <tr><td>Bewerte … / Prüfe …</td><td>قرّر: مسموح أم لا؟ ثم السبب مع رقم المادة</td></tr>
+    <tr><td>Stelle fest … / Gib an …</td><td>حدّد / اذكر النتيجة</td></tr>
+    <tr><td>Vervollständige …</td><td>أكمل (جدولاً أو مخططاً)</td></tr>
+    <tr><td>Vergleiche …</td><td>قارن</td></tr>
+    <tr><td>Trage … in das Kästchen ein</td><td>اكتب (الرقم) في المربّع</td></tr>
+    <tr><td>unter Verweis auf den entsprechenden Paragraphen</td><td>مع ذكر المادة المناسبة</td></tr>
+    <tr><td>Welche Aussage ist richtig / zutreffend?</td><td>أيّ عبارة صحيحة؟</td></tr>
+    <tr><td>Welche Aussage ist falsch / unzulässig?</td><td>أيّ عبارة خاطئة / غير مسموحة؟</td></tr>
+  </table></div>
+  <div class="box trap">
+    <b class="lbl">فخّ أسئلة الاختيار</b>
+    اقرأ السؤال مرتين وابحث عن <bdi>falsch</bdi> أو <bdi>nicht</bdi> أو <bdi>unzulässig</bdi>. إذا وُجدت إحداها فالمطلوب هو العبارة <b>الخاطئة</b> وليس الصحيحة.
+  </div>
+
+  <h3>8. كيف تكتب الجواب بالألمانية: ثلاث جمل</h3>
+  <p>كل حالة في الامتحان تُحلّ بالطريقة نفسها: <b>الحكم</b>، ثم <b>القانون</b>، ثم <b>النتيجة</b>.</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>الجملة بالألمانية</th><th>معناها</th></tr>
+    <tr><td>Das ist zulässig. / Das ist nicht zulässig.</td><td>① الحكم: هذا مسموح / غير مسموح.</td></tr>
+    <tr><td>Die Kündigung ist wirksam / unwirksam.</td><td>الفسخ نافذ / غير نافذ.</td></tr>
+    <tr><td>Die Vereinbarung ist nichtig.</td><td>الاتفاق باطل.</td></tr>
+    <tr><td>Der Ausbilder hat recht / hat nicht recht.</td><td>المدرّب محقّ / غير محقّ.</td></tr>
+    <tr><td>Jens verstößt gegen seine Pflicht.</td><td>ينس يخالف واجبه.</td></tr>
+    <tr><td>Gemäß § … BBiG muss …</td><td>② القانون: حسب المادة … يجب …</td></tr>
+    <tr><td>Gemäß § … JArbSchG dürfen Jugendliche höchstens …</td><td>حسب المادة … يُسمح لليافعين على الأكثر …</td></tr>
+    <tr><td>Deshalb muss der Ausbildende …</td><td>③ النتيجة: لذلك يجب على صاحب التدريب …</td></tr>
+    <tr><td>…, weil Jens minderjährig ist.</td><td>… لأنّ ينس قاصر. (بعد <bdi>weil</bdi> يأتي الفعل في آخر الجملة)</td></tr>
+  </table></div>
+  <p>مثال كامل:</p>
+  <p class="de">Das ist nicht zulässig. Gemäß § 20 BBiG muss die Probezeit mindestens einen Monat und darf höchstens vier Monate betragen. Deshalb muss im Vertrag eine Probezeit stehen.</p>
+  <p class="tr">هذا غير مسموح. حسب المادة 20 يجب أن تكون فترة التجربة شهراً على الأقل وأربعة أشهر على الأكثر. لذلك يجب أن تُذكر فترة تجربة في العقد.</p>
+</section>
+
+<!-- ======================= 1.1 ======================= -->
+<section id="t11">
+  <h2><span class="n">1.1</span> النظام المزدوج للتدريب المهني <bdi>Grundzüge der Berufsausbildung im Dualen System</bdi></h2>
+
+  <div class="box idea">
+    <b class="lbl">الفكرة ببساطة</b>
+    التدريب في ألمانيا «مزدوج» (<bdi>dual</bdi>) لأنه يجري في مكانين: في <b>الشركة</b> تتعلّم العملي، وفي <b>المدرسة المهنية</b> تتعلّم النظري. ولكل مكان أشخاصه وقوانينه ومن يراقبه ومن يدفع تكاليفه. الامتحان يسألك عن هذه المقارنة.
+  </div>
+
+  <h3>الجدول الأهم (احفظه بالألمانية)</h3>
+  <p>هذا هو الجدول الذي طُلب منك إكماله في ورقة العمل (<bdi>Vervollständige die Übersicht</bdi>).</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>المجال</th><th><bdi>Betrieb</bdi> الشركة</th><th><bdi>Berufsschule</bdi> المدرسة</th></tr>
+    <tr><td><bdi>handelnde Personen</bdi><br><span class="small">الأشخاص</span></td>
+        <td><bdi>Auszubildende(r)</bdi><br><bdi>Ausbilder(in)</bdi><br><bdi>Ausbildungsbeauftragter</bdi><br><bdi>Ausbildender</bdi></td>
+        <td><bdi>Schüler(in)</bdi> تلميذ<br><bdi>Berufsschullehrer(in)</bdi> معلّم</td></tr>
+    <tr><td><bdi>Lerninhalte</bdi><br><span class="small">ماذا تتعلّم</span></td>
+        <td><bdi>Fachpraxis</bdi><br><span class="small">الجانب العملي للمهنة</span></td>
+        <td><bdi>Fachtheorie</bdi> نظري المهنة<br><bdi>Allgemeinbildung</bdi> تعليم عام</td></tr>
+    <tr><td><bdi>rechtliche Grundlagen</bdi><br><span class="small">الأساس القانوني</span></td>
+        <td><bdi>Berufsausbildungsvertrag</bdi><br><bdi>Berufsbildungsgesetz (BBiG)</bdi><br><bdi>Ausbildungsordnung</bdi><br><bdi>Betrieblicher Ausbildungsplan</bdi></td>
+        <td><bdi>Berufsschulpflicht (NRW)</bdi> إلزامية المدرسة<br><bdi>Schulgesetz (NRW)</bdi> قانون المدارس<br><bdi>Bildungspläne (NRW)</bdi> المناهج<br><bdi>Didaktische Jahresplanung</bdi> الخطة السنوية</td></tr>
+    <tr><td><bdi>Abschluss</bdi><br><span class="small">الشهادة النهائية</span></td>
+        <td><bdi>Berufsabschluss: IHK-Zeugnis (Gesellenbrief)</bdi></td>
+        <td><bdi>Berufsschulabschluss</bdi></td></tr>
+    <tr><td><bdi>Überwachung</bdi><br><span class="small">من يراقب</span></td>
+        <td><bdi>Zuständige Stelle (Kammern)</bdi></td>
+        <td><bdi>Schulaufsichtsbehörde</bdi><br><span class="small">هيئة الرقابة المدرسية</span></td></tr>
+    <tr><td><bdi>Finanzierung</bdi><br><span class="small">من يدفع</span></td>
+        <td><bdi>Ausbildungsbetrieb</bdi></td>
+        <td><bdi>öffentliche Hand</bdi><br><span class="small">الدولة (المال العام)</span></td></tr>
+  </table></div>
+
+  <h3>الشرح نقطة نقطة</h3>
+  <ul>
+    <li><b>مهنة معترف بها من الدولة</b> (<bdi>staatlich anerkannter Ausbildungsberuf</bdi>): مهنة معترف بها حسب <bdi>BBiG</bdi> أو <bdi>HwO</bdi> ولها <bdi>Ausbildungsordnung</bdi>. القائمة يصدرها كل سنة المعهد الاتحادي <bdi>BiBB</bdi>، وفيها حالياً <b>325</b> مهنة.</li>
+    <li><b>تعاون مكانَي التعلّم</b> = <bdi>Lernortkooperation</bdi>: الشركة والمدرسة تعملان معاً.</li>
+    <li>دروس المدرسة تكون إمّا <bdi>Teilzeitunterricht</bdi> (يوم أو يومان كل أسبوع) أو <bdi>Blockunterricht</bdi> (عدة أسابيع متواصلة).</li>
+    <li>قد يوجد مكان ثالث: <bdi>überbetriebliche Ausbildungsstätte</bdi> (مركز تدريب خارج الشركة) يعلّم ما لا تستطيع الشركة تعليمه وحدها.</li>
+  </ul>
+
+  <h3>من هم الأشخاص في الشركة، وما شروطهم؟</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الشخص</th><th>دوره</th><th>الشرط (<bdi>Eignung</bdi> = الأهلية)</th></tr>
+    <tr><td><bdi>Ausbildender</bdi></td><td>يمثّل الشركة، يوظّف المتدرّب، مسؤول عن تنفيذ العقد. قد يكون شخصاً أو شركة (<bdi>GmbH, AG</bdi> = <bdi>juristische Person</bdi>).</td><td><bdi>persönlich geeignet</bdi><br><span class="small">مؤهَّل شخصياً</span></td></tr>
+    <tr><td><bdi>Ausbilder</bdi></td><td>يخطّط التدريب وينفّذه (<bdi>Planung und Durchführung</bdi>).</td><td><bdi>persönlich <u>und</u> fachlich geeignet</bdi><br><span class="small">شخصياً ومهنياً</span></td></tr>
+    <tr><td><bdi>Ausbildungs­beauftragter</bdi></td><td>موظف يساعد المدرّب في مهام جزئية (<bdi>Teilaufgaben</bdi>): يراقب عملك ويتدخّل عند الخطأ.</td><td>معرفة مهنية + <bdi>persönlich geeignet</bdi></td></tr>
+  </table></div>
+  <div class="box mem">
+    <b class="lbl">احفظ: الأهلية المهنية للمدرّب (<bdi>fachliche Eignung</bdi>) = شيئان</b>
+    <ol>
+      <li><bdi>berufliche Kenntnisse</bdi> (معرفة المهنة): نجح في <bdi>Abschlussprüfung</bdi> في المهنة نفسها وعمل فيها مدة مناسبة.</li>
+      <li><bdi>berufs- und arbeitspädagogische Kenntnisse</bdi> (معرفة تربوية): نجح في امتحان <bdi>Ausbilder-Eignungsverordnung (AEVO)</bdi>.</li>
+    </ol>
+  </div>
+
+  <h3>ثلاث «خطط» يخلط بينها الجميع</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الاسم</th><th>ما هي؟</th><th>لمن؟</th></tr>
+    <tr><td><bdi>Ausbildungs­ordnung</bdi></td><td>القاعدة القانونية للمهنة. تحدّد <b>الحدّ الأدنى</b> (<bdi>Mindestanforderungen</bdi>) حتى يكون التدريب والامتحان متشابهين في كل ألمانيا.</td><td>كل ألمانيا</td></tr>
+    <tr><td><bdi>Ausbildungs­rahmenplan</bdi></td><td>جزء من <bdi>Ausbildungsordnung</bdi>: يذكر المهارات والمعارف التي يجب تعليمها <b>على الأقل</b> ومتى (ترتيب موضوعي وزمني).</td><td>كل الشركات</td></tr>
+    <tr><td><bdi>betrieblicher Ausbildungsplan</bdi></td><td>خطة <b>شركتك</b>: تكتبها الشركة اعتماداً على <bdi>Ausbildungsrahmenplan</bdi> وتناسبها مع ظروفها. هي <bdi>sachliche und zeitliche Gliederung</bdi> للتدريب، وتُرفق بالعقد.</td><td>شركة واحدة</td></tr>
+  </table></div>
+  <div class="box mem">
+    <b class="lbl">احفظ: محتويات <bdi>Ausbildungsordnung</bdi> الخمسة (<bdi>§ 5 BBiG</bdi>)</b>
+    <ol>
+      <li><bdi>Bezeichnung des Ausbildungsberufs</bdi> — اسم المهنة</li>
+      <li><bdi>Dauer der Ausbildung</bdi> — المدة (لا تزيد عن 3 سنوات ولا تقلّ عن <b>سنتين</b>)</li>
+      <li><bdi>Ausbildungsberufsbild</bdi> — صورة المهنة: المهارات والمعارف والقدرات (<bdi>Fertigkeiten, Kenntnisse, Fähigkeiten</bdi>)</li>
+      <li><bdi>Ausbildungsrahmenplan</bdi> — الخطة الإطارية</li>
+      <li><bdi>Prüfungsanforderungen</bdi> — متطلّبات الامتحان</li>
+    </ol>
+  </div>
+
+  <h3>من يراقب؟ ومن يدفع؟</h3>
+  <p>مهام <bdi>zuständige Stelle</bdi> (أي <bdi>IHK</bdi> أو <bdi>Handwerkskammer</bdi>):</p>
+  <ul>
+    <li>تراقب التدريب في الشركات (<bdi>überwacht die betriebliche Berufsausbildung</bdi>): الالتزام بـ <bdi>Ausbildungsordnung</bdi>، أهلية مكان التدريب، أهلية المدرّبين.</li>
+    <li>تفحص عقود التدريب وتسجّلها في <bdi>Verzeichnis der Berufsausbildungsverhältnisse</bdi> (سجلّ علاقات التدريب).</li>
+    <li>تنظّم <bdi>Zwischenprüfung</bdi> و<bdi>Abschlussprüfung</bdi>.</li>
+    <li>تقدّم الاستشارة (<bdi>Beratung</bdi>) لكل المشاركين.</li>
+  </ul>
+  <p>التمويل:</p>
+  <ul>
+    <li>الشركات تدفع تدريب الشركة.</li>
+    <li>الولايات (<bdi>Bundesländer</bdi>) تدفع <bdi>innere Schulangelegenheiten</bdi>: رواتب المعلّمين والرقابة.</li>
+    <li>الأقضية والبلديات (<bdi>Landkreise, Kommunen</bdi>) تدفع <bdi>äußere Schulangelegenheiten</bdi>: بناء المدارس وصيانتها.</li>
+  </ul>
+
+  <h3>طرق تدريب أخرى غير النظام المزدوج</h3>
+  <ul>
+    <li><bdi>Schulberufssystem</bdi> (تدريب مدرسي): دوام كامل في <bdi>Berufsfachschule</bdi>، والعملي عن طريق <bdi>Praktika</bdi>. المدة سنتان أو ثلاث وينتهي بـ <bdi>staatliche Prüfung</bdi>. يكون عادةً في مهن <b>غير</b> معترف بها حسب <bdi>BBiG/HwO</bdi>: مهن التمريض (<bdi>Pflegeberufe</bdi>) ومهن المساعدين (<bdi>Assistentenberufe</bdi>)، وكذلك مدارس الصحة والتربية والشؤون الاجتماعية (مثل <bdi>Physiotherapeut</bdi>).</li>
+    <li>تدريب الموظفين الحكوميين (<bdi>Beamte im mittleren Dienst</bdi>، مثل الشرطة والجمارك).</li>
+    <li>الدراسة في الجامعات (<bdi>Hochschulen</bdi>).</li>
+  </ul>
+
+  <h3>تمارين الدرس مع الحل (<bdi>Übungsaufgaben 1.1</bdi>)</h3>
+
+  <div class="case"><h4><span class="k">Aufgabe 1a</span></h4>
+    <p class="de">Was versteht man in der Berufsausbildung unter „Dualer Ausbildung“?</p>
+    <p>ماذا يُقصد بالتدريب المزدوج؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">5</span><bdi>Ausbildung an den Lernorten Betrieb und Berufsschule</bdi> — تدريب في مكانين: الشركة والمدرسة.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 1b</span></h4>
+    <p class="de">Welches Gesetz ist die wichtigste rechtliche Grundlage für die Berufsausbildung im „Dualen System“?</p>
+    <p>ما أهمّ قانون للتدريب المزدوج؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">2</span><bdi>Berufsbildungsgesetz (BBiG)</bdi></p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2a</span></h4>
+    <p class="de">Welche Aufgabe hat die Berufsschule im dualen System der Berufsausbildung?</p>
+    <p>ما مهمة المدرسة المهنية؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">1</span><bdi>Vermittlung der fachtheoretischen Kenntnisse und Erweiterung der allgemeinen Bildung</bdi> — تعليم النظري وتوسيع التعليم العام. (<bdi>Vermittlung</bdi> = تعليم/إيصال)</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2b</span></h4>
+    <p class="de">Das BBiG unterscheidet zwischen dem Ausbildenden und dem Ausbilder. Welche Aussage ist richtig?</p>
+    <p>الفرق بين <bdi>Ausbildender</bdi> و<bdi>Ausbilder</bdi>: أيّ عبارة صحيحة؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">3</span><bdi>Der Ausbildende kann auch eine juristische Person des privaten Rechts sein, z. B. eine AG oder eine GmbH.</bdi> — صاحب التدريب قد يكون شركة. أما المدرّب (<bdi>Ausbilder</bdi>) فهو دائماً إنسان (<bdi>natürliche Person</bdi>).</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 3a</span></h4>
+    <p class="de">Ein Auszubildender möchte die Anforderungen und Inhalte seiner Abschlussprüfung kennen lernen. Wo kann er nachlesen, welche Qualifikationen geprüft werden?</p>
+    <p>أين يقرأ المتدرّب ما المطلوب في الامتحان النهائي؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">3</span><bdi>Ausbildungsordnung</bdi> — لأنّ فيها <bdi>Prüfungsanforderungen</bdi>.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 3b</span></h4>
+    <p class="de">Welche Aufgabe nimmt die Industrie- und Handelskammer (IHK) wahr?</p>
+    <p>ما مهمة <bdi>IHK</bdi>؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">2</span><bdi>Sie überwacht die betriebliche Berufsausbildung.</bdi> — تراقب التدريب في الشركات.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 4</span></h4>
+    <p class="de">Welcher der folgenden Inhalte einer Ausbildungsordnung ist <u>falsch</u> wiedergegeben?</p>
+    <p>أيّ محتوى من محتويات <bdi>Ausbildungsordnung</bdi> مكتوب بشكل <b>خاطئ</b>؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">1</span><bdi>Dauer der Ausbildung: … nicht weniger als <u>ein</u> Jahr</bdi> — خطأ. الصحيح: لا تقلّ عن <b>سنتين</b> (<bdi>nicht weniger als zwei Jahre</bdi>).</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 5</span></h4>
+    <p class="de">Welche Aussage trifft auf einen betrieblichen Ausbildungsplan zu?</p>
+    <p>أيّ عبارة تنطبق على خطة التدريب في الشركة؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">1</span><bdi>… muss vor Ausbildungsbeginn schriftlich vorliegen und die im Ausbildungsrahmenplan genannten Kenntnisse und Fertigkeiten berücksichtigen.</bdi> — يجب أن تكون مكتوبة قبل بدء التدريب وأن تراعي ما في <bdi>Ausbildungsrahmenplan</bdi>.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 6</span></h4>
+    <p class="de">Welche Voraussetzung muss ein Ausbilder nach den gesetzlichen Regelungen erfüllen?</p>
+    <p>أيّ شرط يجب أن يتوفّر في المدرّب؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">2</span><bdi>… über eine notwendige persönliche und fachliche Eignung verfügen.</bdi> — أهلية شخصية ومهنية.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 7</span></h4>
+    <p class="de">Stellen Sie fest, welche Aussage über den Ausbildungsrahmenplan richtig ist!</p>
+    <p>أيّ عبارة عن <bdi>Ausbildungsrahmenplan</bdi> صحيحة؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">4</span><bdi>Im Ausbildungsrahmenplan sind die … mindestens zu vermittelnden Fertigkeiten, Kenntnisse und Fähigkeiten aufgeführt.</bdi> — فيه المهارات والمعارف التي يجب تعليمها <b>على الأقل</b>. (الباقي خطأ: المسؤول عنه الشركة لا المدرسة، وفيه ترتيب زمني أيضاً.)</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 8</span></h4>
+    <p class="de">Tragen Sie die folgenden Begriffe in die Tabelle ein: Allgemeinbildung – Fachpraxis – Fachtheorie – Qualifikation zum Facharbeiter – Schule</p>
+    <p>ضع الكلمات في الجدول.</p>
+    <details open><summary>الجواب</summary>
+    <div class="tbl"><table class="cmp">
+      <tr><th><bdi>Beteiligte Partner</bdi></th><td><bdi>Betrieb</bdi></td><td><bdi>Schule</bdi></td></tr>
+      <tr><th><bdi>Vermittlung von</bdi></th><td><bdi>Fachpraxis</bdi></td><td><bdi>Fachtheorie, Allgemeinbildung</bdi></td></tr>
+      <tr><th><bdi>Abschlüsse</bdi></th><td><bdi>Qualifikation zum Facharbeiter</bdi></td><td><bdi>Schulischer Abschluss</bdi></td></tr>
+    </table></div></details></div>
+</section>
+
+<!-- ======================= 1.2 ======================= -->
+<section id="t12">
+  <h2><span class="n">1.2</span> شكل ومحتوى عقد التدريب <bdi>Form und Inhalt eines Berufsausbildungsvertrags</bdi></h2>
+
+  <div class="box idea">
+    <b class="lbl">الفكرة ببساطة</b>
+    قبل بدء التدريب يجب أن يُبرم صاحب التدريب عقداً مع المتدرّب. القانون يحدّد 12 معلومة يجب أن تُكتب في العقد، ويحدّد أشياء <b>ممنوع</b> أن تُكتب فيه. في الامتحان تُعطى بنوداً من عقد وتُسأل: هل هذا البند قانوني؟
+  </div>
+
+  <h3>كيف يُبرم العقد؟</h3>
+  <ul>
+    <li>لا يوجد شكل إلزامي لإبرام العقد نفسه (<bdi>keine ausdrückliche Formvorschrift</bdi>)، لكن <b>صاحب التدريب</b> (<bdi>der Ausbildende</bdi>) مُلزَم بكتابة المحتوى الأساسي <bdi>in Textform</bdi> (نصّاً مكتوباً).</li>
+    <li>متى؟ <bdi>unverzüglich nach Abschluss des Vertrags, spätestens vor Beginn der Berufsausbildung</bdi> = فوراً بعد الاتفاق، وفي أقصى حدّ قبل بدء التدريب (<bdi>§ 11 BBiG</bdi>).</li>
+    <li>من يوقّع؟ <bdi>Ausbildender</bdi> + <bdi>Auszubildender</bdi>، وإذا كان المتدرّب قاصراً يوقّع <b>أيضاً</b> <bdi>gesetzliche Vertreter</bdi> (الأهل).</li>
+    <li>يجب تسليم نسخة للمتدرّب (وللأهل) فوراً. منذ 2025 يكفي إرسال نسخة إلكترونية، وعلى المتدرّب أن يؤكّد الاستلام (<bdi>Empfang bestätigen</bdi>).</li>
+    <li>بعدها يطلب صاحب التدريب فوراً من <bdi>zuständige Stelle</bdi> تسجيل العقد في <bdi>Verzeichnis der Berufsausbildungsverhältnisse</bdi>.</li>
+    <li>إذا لم يكتب صاحب التدريب المحتوى، أو كتبه ناقصاً أو متأخراً، فهذه مخالفة (<bdi>Ordnungswidrigkeit</bdi>) وعليه غرامة (<bdi>Bußgeld</bdi>، <bdi>§ 101 BBiG</bdi>).</li>
+  </ul>
+
+  <h3>المعلومات الـ 12 الإلزامية في العقد (<bdi>§ 11 BBiG</bdi>)</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>1. Name und Anschrift (Ausbildende, Auszubildende, gesetzliche Vertreter)</td><td>الاسم والعنوان للطرفين (وللأهل إذا كان قاصراً)</td></tr>
+    <tr><td>2. Art, sachliche und zeitliche Gliederung, Ziel der Berufsausbildung</td><td>نوع التدريب وترتيبه وهدفه (أي المهنة). تُرفق هنا خطة الشركة.</td></tr>
+    <tr><td>3. Beginn und Dauer der Berufsausbildung</td><td>البداية والمدة</td></tr>
+    <tr><td>4. Ausbildungsstätte und Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte</td><td>مكان التدريب والتدريب خارج الشركة</td></tr>
+    <tr><td>5. Dauer der regelmäßigen täglichen Ausbildungszeit</td><td>مدة التدريب اليومية</td></tr>
+    <tr><td>6. Dauer der Probezeit</td><td>مدة فترة التجربة</td></tr>
+    <tr><td>7. Zahlung und Höhe der Vergütung</td><td>دفع الأجر ومقداره</td></tr>
+    <tr><td>8. Vergütung oder Ausgleich von Überstunden</td><td>أجر الساعات الإضافية أو تعويضها بوقت حرّ</td></tr>
+    <tr><td>9. Dauer des Urlaubs</td><td>مدة الإجازة</td></tr>
+    <tr><td>10. Voraussetzungen der Kündigung</td><td>شروط الفسخ</td></tr>
+    <tr><td>11. Hinweis auf Tarifverträge, Betriebs- oder Dienstvereinbarungen</td><td>إشارة إلى الاتفاقيات الجماعية واتفاقيات الشركة</td></tr>
+    <tr><td>12. Form des Ausbildungsnachweises</td><td>شكل دفتر التقارير (ورقي أو إلكتروني)</td></tr>
+  </table></div>
+
+  <h3>القواعد التي تُسأل عنها</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الموضوع</th><th>القاعدة</th><th>المادة</th></tr>
+    <tr><td><bdi>Dauer</bdi><br><span class="small">المدة</span></td><td>لا تزيد عن 3 سنوات ولا تقلّ عن سنتين. المدة الدقيقة في <bdi>Ausbildungsordnung</bdi> (مهنتك: 3 سنوات).</td><td><bdi>§ 5</bdi></td></tr>
+    <tr><td><bdi>Probezeit</bdi><br><span class="small">فترة التجربة</span></td><td><bdi>mindestens 1 Monat, höchstens 4 Monate</bdi>. إلزامية دائماً. هي وقت تفكير للطرفين: هل المتدرّب مناسب؟ وهل اختار المهنة الصحيحة؟</td><td><bdi>§ 20</bdi></td></tr>
+    <tr><td><bdi>Vergütung</bdi><br><span class="small">الأجر</span></td><td>يجب أن يكون مناسباً (<bdi>angemessen</bdi>) وأن <b>يرتفع مرة كل سنة على الأقل</b> (<bdi>mindestens jährlich</bdi>). الحدّ الأدنى لمن يبدأ في 2026: <bdi>724 €</bdi> في السنة الأولى.</td><td><bdi>§ 17</bdi></td></tr>
+    <tr><td><bdi>Fälligkeit</bdi><br><span class="small">موعد الدفع</span></td><td><bdi>spätestens am letzten Arbeitstag des Monats</bdi> = في آخر يوم عمل من الشهر كحدّ أقصى.</td><td><bdi>§ 18</bdi></td></tr>
+    <tr><td><bdi>Überstunden</bdi><br><span class="small">ساعات إضافية</span></td><td>تُدفع بشكل خاص <b>أو</b> تُعوَّض بوقت حرّ (<bdi>Freizeit</bdi>).</td><td><bdi>§ 17 (7)</bdi></td></tr>
+    <tr><td><bdi>tägliche Ausbildungs&shy;zeit</bdi></td><td>للقاصر حسب <bdi>JArbSchG</bdi> (8 ساعات يومياً، 40 أسبوعياً). للبالغ حسب <bdi>Arbeits&shy;zeit&shy;gesetz</bdi>.</td><td><bdi>§ 8 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>Urlaub</bdi><br><span class="small">الإجازة</span></td><td>للقاصر حسب <bdi>JArbSchG</bdi> (30 / 27 / 25 يوماً حسب العمر). للبالغ حسب <bdi>Bundes&shy;urlaubs&shy;gesetz</bdi>: 24 <bdi>Werktage</bdi> على الأقل.</td><td><bdi>§ 19 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>Tarifvertrag</bdi><br><span class="small">اتفاقية جماعية</span></td><td>إذا كانت الشركة ملتزمة باتفاقية جماعية فعليها دفع الأجر المتّفق عليه فيها. يجوز أن تختلف الشروط عن القانون فقط <b>لصالح</b> المتدرّب (<bdi>zugunsten des Auszubildenden</bdi>).</td><td></td></tr>
+    <tr><td><bdi>Ausbildungs&shy;nachweis</bdi></td><td>يكتبه المتدرّب طوال التدريب، ورقياً أو إلكترونياً.</td><td><bdi>§ 13 Nr. 7</bdi></td></tr>
+  </table></div>
+
+  <div class="box mem">
+    <b class="lbl">احفظ: الحدّ الأدنى للأجر (<bdi>Mindestvergütung</bdi>) عند بدء التدريب في 2026</b>
+    <div class="tbl"><table class="cmp">
+      <tr><th>السنة</th><th>القاعدة</th><th>المبلغ</th></tr>
+      <tr><td>الأولى</td><td>المبلغ الأساسي</td><td><bdi>724,00 €</bdi></td></tr>
+      <tr><td>الثانية</td><td><bdi>+ 18 %</bdi></td><td><bdi>724 × 1,18 = 854,32 €</bdi></td></tr>
+      <tr><td>الثالثة</td><td><bdi>+ 35 %</bdi></td><td><bdi>724 × 1,35 = 977,40 €</bdi></td></tr>
+      <tr><td>الرابعة</td><td><bdi>+ 40 %</bdi></td><td><bdi>724 × 1,40 = 1.013,60 €</bdi></td></tr>
+    </table></div>
+    النسبة تُحسب دائماً من مبلغ السنة <b>الأولى</b>.
+  </div>
+
+  <h3>تقصير مدة التدريب (<bdi>Verkürzung</bdi>، <bdi>§ 8 BBiG</bdi>)</h3>
+  <p>يحتاج إلى <b>طلب مشترك</b> من المتدرّب وصاحب التدريب (<bdi>gemeinsamer Antrag</bdi>) إلى <bdi>zuständige Stelle</bdi>، والشرط أن يُتوقَّع بلوغ هدف التدريب في المدة الأقصر.</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>السبب</th><th>التقصير</th></tr>
+    <tr><td>Fachoberschulreife / mittlerer Schulabschluss</td><td>حتى 6 أشهر (شهادة الصف العاشر)</td></tr>
+    <tr><td>Fachhochschulreife / allgemeine Hochschulreife (Abitur)</td><td>حتى 12 شهراً</td></tr>
+    <tr><td>Lebensalter von mehr als 21 Jahren</td><td>حتى 12 شهراً (العمر أكثر من 21)</td></tr>
+    <tr><td>abgeschlossene Berufsausbildung</td><td>حتى 12 شهراً (تدريب مهني سابق منتهٍ)</td></tr>
+    <tr><td>berufliche Grundbildung</td><td>بقدر مناسب (تأهيل مهني أساسي)</td></tr>
+  </table></div>
+  <p class="small">يمكن جمع عدة أسباب، لكن لا يجوز النزول تحت الحدّ الأدنى للمدة (<bdi>Mindestausbildungsdauer</bdi>)، مثلاً 24 شهراً إذا كانت المدة العادية ثلاث سنوات ونصفاً.</p>
+
+  <div class="box trap">
+    <b class="lbl">اتفاقات باطلة في العقد (<bdi>Nichtige Vereinbarungen</bdi>، <bdi>§ 12 BBiG</bdi>)</b>
+    <ol>
+      <li>اتفاق يقيّد عملك المهني <b>بعد</b> التدريب (مثل: «يجب أن تبقى عندنا سنتين»). <b>الاستثناء:</b> في <bdi>letzten sechs Monate</bdi> (آخر 6 أشهر) من التدريب يجوز أن تتّفق على عقد عمل مع الشركة.</li>
+      <li><bdi>Entschädigung für die Berufsausbildung</bdi> — أن يدفع المتدرّب مالاً مقابل تدريبه.</li>
+      <li><bdi>Vertragsstrafen</bdi> — غرامات تعاقدية.</li>
+      <li><bdi>Ausschluss oder Beschränkung von Schadensersatzansprüchen</bdi> — إلغاء أو تقييد حقّ التعويض.</li>
+      <li><bdi>Festsetzung der Höhe eines Schadensersatzes in Pauschbeträgen</bdi> — تحديد التعويض بمبلغ ثابت مسبقاً.</li>
+    </ol>
+  </div>
+
+  <h3>حالات ورقة العمل: عقد <bdi>Jens Wellmann</bdi></h3>
+  <p class="qd"><b>Arbeitsauftrag:</b> Prüfe anhand der beigefügten Auszüge aus dem Berufsbildungsgesetz und aus dem Jugendarbeitsschutzgesetz, ob die unten aufgeführten Inhalte im Berufsausbildungsvertrag von Jens Wellmann (Geburtsdatum: 15.01.2010) den gesetzlichen Bestimmungen entsprechen!</p>
+  <p class="tr">افحص بمساعدة المقتطفات المرفقة من القانونين هل محتويات عقد ينس المذكورة أدناه توافق الأحكام القانونية.</p>
+  <p>ينس وُلد في <bdi>15.01.2010</bdi> ويبدأ التدريب في <bdi>01.08.2026</bdi> (عمره عند البدء 16 سنة، أي قاصر).</p>
+
+  <div class="case"><h4><span class="k">Fall 1</span>تقصير المدة بسبب شهادة الصف العاشر</h4>
+    <p class="qd">Das Berufsausbildungsverhältnis soll zum 01.08.2026 beginnen. Jens besucht zum Zeitpunkt des Vertragsabschlusses im März 2026 noch die 10. Klasse des Gymnasiums. Da er im Juni 2026 aller Voraussicht nach den mittleren Schulabschluss erwerben wird, wird auf seinen Wunsch der folgende Antrag auf Verkürzung der Ausbildungsdauer gestellt:<br>„Die Ausbildungszeit soll um ___ Monate verkürzt werden. Das Berufsausbildungsverhältnis endet somit am ___. Grund der Verkürzung: Mittlerer Bildungsabschluss.“</p>
+    <p>ينس سيحصل على <bdi>mittlerer Schulabschluss</bdi> ويطلب <bdi>Verkürzung der Ausbildungsdauer</bdi>. كم شهراً؟ ومتى ينتهي التدريب؟</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">مسموح</span> حتى 6 أشهر. المدة العادية من <bdi>01.08.2026</bdi> إلى <bdi>31.07.2029</bdi>، وبعد التقصير ينتهي التدريب في <bdi>31.01.2029</bdi>. الشرط: طلب مشترك إلى <bdi>IHK</bdi> مع إرفاق نسخة الشهادة، ولأنّ ينس قاصر يوافق أهله أيضاً.</p>
+    <p class="de">Die Verkürzung ist möglich. Gemäß § 8 (1) BBiG stellen Jens (mit seinen Eltern) und der Ausbildende einen gemeinsamen Antrag bei der zuständigen Stelle. Mit dem mittleren Schulabschluss kann die Ausbildung um bis zu 6 Monate verkürzt werden. Das Ausbildungsverhältnis endet dann am 31.01.2029.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 2</span>عقد عمل لسنتين بعد التدريب</h4>
+    <p class="qd">Herr Noldig ist wiederum sehr daran interessiert, im Anschluss an das Berufsausbildungsverhältnis ein auf zwei Jahre befristetes Arbeitsverhältnis zwischen dem Software-House Noldig und Jens zu vereinbaren.</p>
+    <p>السيد نولدِغ يريد أن يتّفق <b>الآن</b> في عقد التدريب على <bdi>befristetes Arbeitsverhältnis</bdi> (عقد عمل محدّد المدة) لسنتين بعد التدريب.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">باطل</span> هذا يقيّد ينس بعد التدريب. يجوز فقط في آخر 6 أشهر من التدريب.</p>
+    <p class="de">Diese Vereinbarung ist nichtig (§ 12 (1) BBiG), weil sie Jens nach der Ausbildung in seiner beruflichen Tätigkeit beschränkt. Erst in den letzten sechs Monaten der Ausbildung darf ein Arbeitsverhältnis vereinbart werden.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 3</span>بدون فترة تجربة</h4>
+    <p class="qd">Da Jens bereits ein Praktikum im Software-House Noldig absolviert hat und sich demnach beide Vertragspartner gut kennen, wird im Berufsausbildungsvertrag auf die Vereinbarung einer Probezeit verzichtet.</p>
+    <p>لأنّ ينس عمل <bdi>Praktikum</bdi> في الشركة والطرفان يعرفان بعضهما، يُكتب في العقد: <bdi>auf die Vereinbarung einer Probezeit wird verzichtet</bdi> (يُستغنى عن فترة التجربة).</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> فترة التجربة إلزامية، والتدريب العملي السابق لا يعوّضها.</p>
+    <p class="de">Das ist nicht zulässig. Gemäß § 20 BBiG beginnt das Ausbildungsverhältnis mit der Probezeit. Sie muss mindestens einen Monat und darf höchstens vier Monate betragen. Ein Praktikum ersetzt die Probezeit nicht.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 4</span>الأجر: 945 € ثم 1.015 € ثم 1.015 €</h4>
+    <p class="qd">Die Höhe der Ausbildungsvergütung beträgt im ersten Ausbildungsjahr 945,00 Euro, im zweiten Ausbildungsjahr 1.015,00 Euro und im dritten Ausbildungsjahr 1.015,00 Euro.</p>
+    <p>السنة الأولى <bdi>945 €</bdi>، الثانية <bdi>1.015 €</bdi>، الثالثة <bdi>1.015 €</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> المبالغ أعلى من الحدّ الأدنى (<bdi>724 / 854,32 / 977,40 €</bdi>)، لكن الأجر لم يرتفع في السنة الثالثة. يجب أن يرتفع كل سنة.</p>
+    <p class="de">Die Vergütung liegt über der Mindestvergütung (724 € im ersten Jahr). Sie ist aber trotzdem nicht zulässig: Gemäß § 17 (1) BBiG muss die Vergütung mindestens jährlich ansteigen. Im dritten Jahr muss sie höher sein als im zweiten Jahr.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 5</span>40 ساعة أسبوعياً، 8 ساعات يومياً</h4>
+    <p class="qd">Die wöchentliche Arbeitszeit wird auf 40 Stunden (bei einer täglichen Arbeitszeit von acht Stunden) festgelegt.</p>
+    <p><bdi>wöchentliche Arbeitszeit 40 Stunden, tägliche Arbeitszeit acht Stunden</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">مسموح</span> هذا بالضبط الحدّ الأقصى لليافعين.</p>
+    <p class="de">Das ist zulässig. Gemäß § 8 (1) JArbSchG dürfen Jugendliche höchstens acht Stunden täglich und 40 Stunden wöchentlich beschäftigt werden.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 6</span>الإجازة: 13 / 25 / 24 / 8 أيام</h4>
+    <p class="qd">Das Software-House Noldig gewährt Jens für das Jahr 2026 einen Erholungsurlaub von 13 Werktagen, für das Jahr 2027 von 25 Werktagen, für das Jahr 2028 von 24 Werktagen und für das Jahr 2029 von acht Werktagen.</p>
+    <p>العقد يعطي ينس: 2026 ← 13 يوماً، 2027 ← 25، 2028 ← 24، 2029 ← 8 (<bdi>Werktage</bdi>).</p>
+    <details open><summary>الحل</summary>
+    <p>المهمّ هو عمر ينس <b>في أول يوم من السنة</b> (<bdi>zu Beginn des Kalenderjahrs</bdi>). وُلد في <bdi>15.01.</bdi> فيكون في <bdi>01.01.</bdi> دائماً أصغر بسنة.</p>
+    <div class="tbl"><table class="cmp">
+      <tr><th>السنة</th><th>عمره في <bdi>01.01.</bdi></th><th>الحدّ الأدنى</th><th>في العقد</th><th>الحكم</th></tr>
+      <tr><td>2026</td><td>15 (<bdi>noch nicht 16</bdi>)</td><td>30 في السنة. يعمل 5 أشهر فقط: <bdi>30 × 5/12 = 12,5 → 13</bdi></td><td>13</td><td><span class="tag ok">صحيح</span></td></tr>
+      <tr><td>2027</td><td>16 (<bdi>noch nicht 17</bdi>)</td><td>27</td><td>25</td><td><span class="tag no">قليل</span></td></tr>
+      <tr><td>2028</td><td>17 (<bdi>noch nicht 18</bdi>)</td><td>25</td><td>24</td><td><span class="tag no">قليل</span></td></tr>
+      <tr><td>2029</td><td>18 (بالغ)</td><td><bdi>Bundes&shy;urlaubs&shy;gesetz</bdi>: 24 في السنة. يعمل 7 أشهر: <bdi>24 × 7/12 = 14</bdi></td><td>8</td><td><span class="tag no">قليل</span></td></tr>
+    </table></div>
+    <p class="de">2026: Jens ist zu Beginn des Jahres noch nicht 16 Jahre alt. Er hat Anspruch auf 30 Werktage (§ 19 (2) Nr. 1 JArbSchG), anteilig für 5 Monate 13 Werktage. Das ist richtig. 2027: mindestens 27 Werktage – 25 sind zu wenig. 2028: mindestens 25 Werktage – 24 sind zu wenig. 2029: Jens ist volljährig, es gilt das Bundesurlaubsgesetz (24 Werktage im Jahr, anteilig für 7 Monate 14 Werktage) – 8 sind zu wenig.</p>
+    <p class="small"><span class="tag nb">تأكّد من حلّ المعلّم</span> حسبتُ سنة 2029 على أساس أنّ التدريب ينتهي في <bdi>31.07.2029</bdi>. إذا قُصّر التدريب 6 أشهر (ينتهي <bdi>31.01.2029</bdi>) فيكفي <bdi>24 × 1/12 = 2</bdi> وتصبح الأيام الثمانية كافية.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 7</span>من يوقّع العقد؟</h4>
+    <p class="qd">Da Jens mit allen vereinbarten Vertragsinhalten einverstanden ist, möchte er den Berufsausbildungsvertrag sofort unterzeichnen. Herr Noldig weist ihn darauf hin, dass Jens leider noch nicht volljährig ist, so dass er den Berufsausbildungsvertrag stattdessen von seiner Mutter oder von seinem Vater unterzeichnen lassen muss.</p>
+    <p>السيد نولدِغ يقول: ينس قاصر، لذلك يوقّع <b>بدلاً منه</b> أمّه <b>أو</b> أبوه (<bdi>stattdessen von seiner Mutter oder von seinem Vater</bdi>).</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">خطأ</span> ينس يوقّع بنفسه، ويوقّع <b>معه</b> وليّاه القانونيان (عادةً الأب والأم معاً، وليس واحداً منهما فقط).</p>
+    <p class="de">Das ist falsch. Jens muss den Vertrag selbst unterschreiben. Weil er minderjährig ist, müssen zusätzlich seine gesetzlichen Vertreter (in der Regel beide Eltern) unterschreiben (§ 11 BBiG).</p>
+    </details></div>
+
+  <h3>تمارين الدرس مع الحل (<bdi>Übungsaufgaben 1.2</bdi>)</h3>
+
+  <div class="case"><h4><span class="k">Aufgabe 1a</span></h4>
+    <p class="de">Welche Aussage über den Berufsausbildungsvertrag ist richtig?</p>
+    <p>أيّ عبارة عن عقد التدريب صحيحة؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">1</span><bdi>Er muss schriftlich abgeschlossen werden.</bdi> — الخيارات الأخرى خاطئة بوضوح: مجلس العمال (<bdi>Betriebsrat</bdi>) لا يوقّع، و<bdi>Agentur für Arbeit</bdi> لا توافق على العقد، والعقد يُسلَّم فوراً لا خلال السنة الأولى.</p>
+    <p class="small"><span class="tag nb">ملاحظة</span> بدقّة قانونية: العقد نفسه لا يشترط شكلاً، لكن محتواه يجب أن يُكتب. الجواب 1 هو المقصود في هذا السؤال.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 1b</span></h4>
+    <p class="de">Ein Firmeninhaber vereinbart im Mai mit einem Jugendlichen und dessen Eltern, den Jugendlichen ab 1. September zum Drucker auszubilden. Was muss der Firmeninhaber danach tun?</p>
+    <p>صاحب شركة يتّفق في أيار على تدريب يافع من 1 أيلول. ماذا يجب أن يفعل بعدها؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">5</span><bdi>Er muss unverzüglich den wesentlichen Inhalt des Berufsausbildungsvertrags schriftlich niederlegen.</bdi> — يكتب المحتوى الأساسي للعقد فوراً.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2a</span></h4>
+    <p class="de">Ein Ausbildender schließt mit einem Jugendlichen einen Berufsausbildungsvertrag ab. Wer muss diesen Vertrag unterschreiben?</p>
+    <p>من يوقّع العقد إذا كان المتدرّب يافعاً؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">2</span><bdi>Der Ausbildende, der Auszubildende und dessen gesetzlicher Vertreter</bdi></p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2b</span></h4>
+    <p class="de">Welche Angabe ist nach dem Berufsbildungsgesetz unzulässig?</p>
+    <p>أيّ بند <b>غير مسموح</b>؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">5</span><bdi>Der Auszubildende verpflichtet sich, nach bestandener Abschlussprüfung noch zwei Jahre im Ausbildungsbetrieb zu arbeiten.</bdi> — التزام بالبقاء سنتين بعد الامتحان = باطل (<bdi>§ 12 (1)</bdi>).</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 3</span></h4>
+    <p class="de">Laut BBiG sind bestimmte Vereinbarungen im Berufsausbildungsvertrag nichtig. Welche?</p>
+    <p>أيّ الاتفاقات باطلة؟ (أربعة أحرف)</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">C · E · G · K</span><br>
+    <bdi>C: Vertragsstrafen</bdi> · <bdi>E: Festsetzung der Höhe eines Schadensersatzes in Pauschbeträgen</bdi> · <bdi>G: Entschädigungszahlung des Auszubildenden für die Ausbildung</bdi> · <bdi>K: Ausschluss oder Beschränkung von Schadensersatzansprüchen</bdi></p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 4a</span></h4>
+    <p class="de">Welche Behauptung über die Ausbildungsvergütung ist <u>falsch</u>?</p>
+    <p>أيّ عبارة عن الأجر <b>خاطئة</b>؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">1</span><bdi>Sie muss halbjährlich erhöht werden.</bdi> — خطأ: ليس كل نصف سنة، بل <bdi>mindestens jährlich</bdi>.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 4b</span></h4>
+    <p class="de">Welche Aussage über die Ausbildungsvergütung ist richtig?</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">5</span><bdi>Sie muss mit fortschreitender Berufsausbildung erhöht werden.</bdi> — يجب أن يرتفع مع تقدّم التدريب.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 5</span></h4>
+    <p class="de">Mit Ablauf welchen Datums muss die Büroblitz GmbH die Ausbildungsvergütung für den Monat November 2023 spätestens zahlen?</p>
+    <p>ما آخر موعد لدفع أجر شهر تشرين الثاني 2023؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">30.11.2023</span> آخر يوم عمل في الشهر (كان يوم خميس). <bdi>§ 18 (2) BBiG</bdi>.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 6</span></h4>
+    <p class="de">Wie viele Monate muss die Probezeit a) mindestens dauern und b) maximal betragen?</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">a) 1 Monat</span><span class="tag ok">b) 4 Monate</span></p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 7</span></h4>
+    <p class="de">1. Geben Sie ein Argument an, warum der Ausbildungsvertrag schriftlich niedergelegt werden muss. 2. Nennen Sie drei Angaben, die in einem Ausbildungsvertrag enthalten sein müssen.</p>
+    <p>1. لماذا يجب أن يُكتب العقد؟ 2. اذكر ثلاث معلومات إلزامية فيه.</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">1. Zur Rechtssicherheit: Beide Vertragspartner kennen ihre Rechte und Pflichten und können sie bei einem Streit beweisen.<br>2. Beginn und Dauer der Berufsausbildung, Dauer der Probezeit, Höhe der Vergütung.</p>
+    <p class="tr">1. من أجل الأمان القانوني: كل طرف يعرف حقوقه وواجباته ويستطيع إثباتها عند الخلاف. 2. بداية ومدة التدريب، مدة فترة التجربة، مقدار الأجر.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 8</span></h4>
+    <p class="de">1. Wer ist dafür verantwortlich? 2. Bis wann muss dies erfolgen?</p>
+    <p>من المسؤول عن كتابة العقد؟ وحتى متى؟</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">1. Der Ausbildende.<br>2. Unverzüglich nach Abschluss des Vertrags, spätestens vor Beginn der Berufsausbildung.</p></details></div>
+</section>
+
+<!-- ======================= 1.3.1 ======================= -->
+<section id="t131">
+  <h2><span class="n">1.3.1</span> حقوق وواجبات المتدرّب حسب <bdi>BBiG</bdi> <bdi>Rechte und Pflichten von Auszubildenden gemäß BBiG</bdi></h2>
+
+  <div class="box idea">
+    <b class="lbl">الفكرة ببساطة</b>
+    بتوقيع العقد يأخذ كل طرف واجبات. واجبات المتدرّب في <bdi>§ 13</bdi>، وواجبات صاحب التدريب في <bdi>§ 14</bdi> إلى <bdi>§ 17</bdi>. وما هو <b>واجب</b> على الشركة هو <b>حقّ</b> لك. في الامتحان تقرأ قصة قصيرة وتقرّر: من خالف أيّ واجب؟
+  </div>
+
+  <h3>واجباتك أنت (<bdi>Pflichten des Auszubildenden</bdi>، <bdi>§ 13 BBiG</bdi>)</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>Lernpflicht: sich bemühen, die berufliche Handlungsfähigkeit zu erwerben</td><td>واجب التعلّم: أن تجتهد لتكتسب قدرات المهنة</td></tr>
+    <tr><td>Nr. 1: Aufgaben sorgfältig ausführen</td><td>تنفيذ المهام بعناية</td></tr>
+    <tr><td>Nr. 2: an Ausbildungsmaßnahmen teilnehmen (Berufsschule)</td><td>حضور المدرسة المهنية وما تُعفى من أجله</td></tr>
+    <tr><td>Nr. 3: Weisungen folgen</td><td>اتّباع تعليمات صاحب التدريب والمدرّب</td></tr>
+    <tr><td>Nr. 4: die Ordnung der Ausbildungsstätte beachten</td><td>احترام نظام الشركة (<bdi>Betriebsordnung</bdi>)</td></tr>
+    <tr><td>Nr. 5: Werkzeug, Maschinen pfleglich behandeln</td><td>المحافظة على الأدوات والأجهزة</td></tr>
+    <tr><td>Nr. 6: Stillschweigen über Betriebs- und Geschäftsgeheimnisse</td><td>كتمان أسرار الشركة (<bdi>Schweigepflicht</bdi>)</td></tr>
+    <tr><td>Nr. 7: Ausbildungsnachweis führen</td><td>كتابة دفتر التقارير</td></tr>
+  </table></div>
+
+  <h3>واجبات صاحب التدريب (<bdi>Pflichten des Ausbildenden</bdi>، <bdi>§ 14 – 17 BBiG</bdi>)</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>§ 14 (1) Nr. 1: Ausbildungspflicht – planmäßig, zeitlich und sachlich gegliedert ausbilden</td><td>واجب التدريب: تعليم المهنة بخطة مرتّبة حتى يُبلغ الهدف في الوقت المحدّد</td></tr>
+    <tr><td>§ 14 (1) Nr. 2: selbst ausbilden oder einen Ausbilder beauftragen</td><td>يدرّب بنفسه أو يكلّف مدرّباً صراحةً</td></tr>
+    <tr><td>§ 14 (1) Nr. 3: Ausbildungsmittel kostenlos zur Verfügung stellen</td><td>وسائل التدريب (أدوات، مواد) مجاناً، أيضاً للامتحانات</td></tr>
+    <tr><td>§ 14 (1) Nr. 4: zum Besuch der Berufsschule anhalten</td><td>حثّ المتدرّب على حضور المدرسة</td></tr>
+    <tr><td>§ 14 (1) Nr. 5: charakterlich fördern, sittlich und körperlich nicht gefährden</td><td>واجب الرعاية (<bdi>Fürsorgepflicht</bdi>): لا خطر أخلاقي أو جسدي</td></tr>
+    <tr><td>§ 14 (2): Ausbildungsnachweis – anhalten, durchsehen, am Arbeitsplatz ermöglichen</td><td>دفتر التقارير: يحثّ على كتابته، يراجعه بانتظام، ويسمح بكتابته في وقت العمل</td></tr>
+    <tr><td>§ 14 (3): nur Aufgaben, die dem Ausbildungszweck dienen</td><td>فقط مهام تخدم هدف التدريب وتناسب قوّتك الجسدية</td></tr>
+    <tr><td>§ 15: Freistellung und Anrechnung</td><td>الإعفاء للمدرسة والامتحانات واحتساب الوقت</td></tr>
+    <tr><td>§ 16: Zeugnis ausstellen</td><td>إصدار شهادة عند نهاية التدريب</td></tr>
+    <tr><td>§ 17: angemessene Vergütung zahlen</td><td>دفع أجر مناسب</td></tr>
+  </table></div>
+
+  <div class="box mem">
+    <b class="lbl">احفظ: الإعفاء للمدرسة والامتحان (<bdi>§ 15 BBiG</bdi>)</b>
+    <ul>
+      <li>ممنوع تشغيلك قبل درس يبدأ <bdi>vor 9 Uhr</bdi> (قبل الساعة 9).</li>
+      <li>يوم مدرسة فيه <bdi>mehr als fünf Unterrichtsstunden</bdi> (أكثر من 5 حصص، كل حصة 45 دقيقة على الأقل): لا عمل في الشركة بعده، <b>مرة واحدة في الأسبوع</b> (<bdi>einmal in der Woche</bdi>). يُحسب هذا اليوم كيوم عمل كامل (<bdi>durchschnittliche tägliche Ausbildungszeit</bdi>).</li>
+      <li>إعفاء لحضور الامتحانات والتدريب خارج الشركة. يُحسب وقت المشاركة مع الاستراحات.</li>
+      <li>إعفاء في يوم العمل الذي يسبق مباشرةً <bdi><u>schriftliche</u> Abschlussprüfung</bdi> (الامتحان النهائي <b>الكتابي</b>). يُحسب كيوم عمل كامل وليس يوم إجازة.</li>
+    </ul>
+  </div>
+  <div class="box trap">
+    <b class="lbl">فخّ الامتحان</b>
+    الإعفاء قبل الامتحان يخصّ الامتحان <b>الكتابي</b> فقط (<bdi>schriftlich</bdi>). قبل الامتحان <b>العملي</b> (<bdi>praktisch</bdi>) لا يوجد حقّ بالإعفاء، وإذا أردت اليوم حرّاً فعليك أخذ إجازة. قارن الحالة 8 مع تمرين لويزا رقم 5.
+  </div>
+  <p class="small">ملاحظة: من كان عمره 21 سنة أو أكثر عند بدء التدريب ليس ملزَماً بالمدرسة (<bdi>nicht mehr schulpflichtig</bdi>)، لكن يحقّ له حضورها حتى نهاية التدريب.</p>
+
+  <h3>حالات ورقة العمل: <bdi>Jens</bdi></h3>
+  <p class="qd"><b>Arbeitsauftrag:</b> Bewerte mithilfe des beigefügten Auszugs aus dem Berufsbildungsgesetz und unter Verweis auf den entsprechenden Paragraphen die nachfolgenden Fälle!</p>
+  <p class="tr">قيّم الحالات التالية بمساعدة المقتطف المرفق من القانون ومع ذكر المادة المناسبة.</p>
+
+  <div class="case"><h4><span class="k">Fall 1</span>المدرسة فقط إذا سمح العمل</h4>
+    <p class="qd">Jens hat seine Ausbildung zum Fachinformatiker begonnen. Montags findet der Unterricht in der Berufsschule statt. Sein Ausbilder hält jedoch nicht allzu viel von der Berufsschule. Er erlaubt Jens daher nur dann den Besuch des Unterrichts, wenn dies die Auftragslage im Unternehmen zulässt.</p>
+    <p>المدرّب يسمح لينس بحضور المدرسة فقط <bdi>wenn dies die Auftragslage zulässt</bdi> (إذا سمحت كمية الطلبات في الشركة).</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> الشركة ملزَمة بالإعفاء وبحثّه على الحضور.</p>
+    <p class="de">Das ist nicht zulässig. Der Ausbildende muss Jens für den Berufsschulunterricht freistellen (§ 15 (1) Nr. 1 BBiG) und ihn zum Besuch der Berufsschule anhalten (§ 14 (1) Nr. 4 BBiG).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 2</span>ساعتان في الشركة بعد 6 حصص</h4>
+    <p class="qd">Jens geht – zum Ärger seines Ausbilders – trotzdem zum Unterricht in der Berufsschule. Dafür erwartet der Ausbilder jedoch von Jens, dass er nach seinem sechsstündigen Unterricht noch zwei Stunden im Ausbildungsbetrieb arbeitet.</p>
+    <p>بعد <bdi>sechsstündiger Unterricht</bdi> (6 حصص) يطلب المدرّب أن يعمل ينس ساعتين في الشركة.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> 6 حصص أكثر من 5، فلا عمل بعدها في هذا اليوم.</p>
+    <p class="de">Das ist nicht zulässig. Jens hat mehr als fünf Unterrichtsstunden. Gemäß § 15 (1) Nr. 2 BBiG darf er an diesem Berufsschultag (einmal in der Woche) nicht mehr im Betrieb beschäftigt werden.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 3</span>ينس يرفض مهمة</h4>
+    <p class="qd">Sein Ausbilder beauftragt Jens mit der Durchführung eines Wechsels des Betriebssystems auf die aktuelle Version. Da Jens dazu jedoch keine Lust hat, weigert er sich, diese Aufgabe auszuführen.</p>
+    <p>المدرّب يكلّفه بتحديث نظام التشغيل (<bdi>Wechsel des Betriebssystems</bdi>). ينس <bdi>weigert sich</bdi> (يرفض) لأنه لا يرغب.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">ينس مخالف</span> المهمة من صميم مهنته، وعليه اتّباع التعليمات.</p>
+    <p class="de">Jens verstößt gegen seine Pflichten. Gemäß § 13 Nr. 1 und Nr. 3 BBiG muss er die Aufgaben sorgfältig ausführen und den Weisungen des Ausbilders folgen. Die Aufgabe dient dem Ausbildungszweck.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 4</span>إنذار + تنظيف بيت المدير</h4>
+    <p class="qd">Da Jens sich am nächsten Tag weiterhin hartnäckig weigert, den Wechsel des Betriebssystems vorzunehmen, wird er ins Büro des Geschäftsführers Herrn Ziller gebeten. Damit sich dieses Verhalten nicht wiederholt, erhält Jens neben einer Abmahnung zur Strafe die Aufgabe, in der restlichen Woche im Haushalt von Herrn Ziller für Ordnung zu sorgen.</p>
+    <p>ينس يحصل على <bdi>Abmahnung</bdi>، و«عقوبةً» عليه أن يرتّب <bdi>Haushalt von Herrn Ziller</bdi> (بيت المدير) بقية الأسبوع.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">الإنذار مسموح</span><span class="tag no">العمل في البيت غير مسموح</span></p>
+    <p class="de">Die Abmahnung ist zulässig, weil Jens gegen § 13 BBiG verstoßen hat. Die Arbeit im Haushalt ist nicht zulässig. Gemäß § 14 (3) BBiG dürfen Auszubildenden nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 5</span>ينس يدفع ثمن القرطاسية</h4>
+    <p class="qd">Jens hat aus seinen Fehlern gelernt und folgt nun den Anweisungen seines Ausbilders. Er kalkuliert Serviceleistungen für Kunden und rechnet diese ab. Da er jedoch nach Ansicht seines Ausbilders zu viel Büromaterial verbraucht, verlangt der verärgerte Geschäftsführer Herr Ziller von Jens, dass er die Kosten dafür trägt.</p>
+    <p>المدير يطلب أن يدفع ينس تكاليف <bdi>Büromaterial</bdi> لأنه يستهلك كثيراً.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> وسائل التدريب مجانية.</p>
+    <p class="de">Das ist nicht zulässig. Gemäß § 14 (1) Nr. 3 BBiG muss der Ausbildende die Ausbildungsmittel kostenlos zur Verfügung stellen. Jens muss die Kosten nicht tragen.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 6</span>لا يوجد دفتر تقارير</h4>
+    <p class="qd">Die Abschlussprüfung Teil I steht bevor. Jens entnimmt dem Schreiben der IHK, dass er bei der Prüfung sein Berichtsheft vorlegen muss. Leider hat er kein Berichtsheft geführt, da sein Ausbilder ihm stets untersagt hat, dies während der Ausbildungszeit anzufertigen.</p>
+    <p>في الامتحان يجب تقديم <bdi>Berichtsheft</bdi>. ينس لم يكتبه لأنّ المدرّب <bdi>untersagt</bdi> (منعه) من كتابته في وقت التدريب.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">المدرّب مخالف</span> وينس أيضاً كان ملزَماً بكتابته. بدون الدفتر لا يُقبل في الامتحان.</p>
+    <p class="de">Der Ausbilder hat gegen § 14 (2) BBiG verstoßen: Er muss Jens zum Führen des Ausbildungsnachweises anhalten, ihn regelmäßig durchsehen und Jens Gelegenheit geben, ihn am Arbeitsplatz zu führen. Jens ist aber auch selbst verpflichtet, den Ausbildungsnachweis zu führen (§ 13 Nr. 7 BBiG).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 7</span>ينس يحكي أسرار الشركة لصديقه</h4>
+    <p class="qd">Jens trifft sich am Wochenende mit einem Freund und macht seinem Ärger Luft. Er erzählt ihm, dass sein Unternehmen in großen finanziellen Schwierigkeiten steckt. So hatte er in der letzten Woche ein Telefonat mitgehört, in dessen Verlauf Herr Ziller den Berater seiner Hausbank um einen dringend benötigten Kredit gebeten hat. Der Kredit wurde allerdings aufgrund der schlechten wirtschaftlichen Lage des Unternehmens nicht bewilligt.</p>
+    <p>يخبر صديقه أنّ الشركة في <bdi>finanzielle Schwierigkeiten</bdi> (ضائقة مالية) وأنّ البنك رفض القرض.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">ينس مخالف</span> هذا سرّ من أسرار العمل.</p>
+    <p class="de">Jens verstößt gegen seine Schweigepflicht. Gemäß § 13 Nr. 6 BBiG muss er über Betriebs- und Geschäftsgeheimnisse Stillschweigen wahren.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 8</span>يوم إجازة قبل الامتحان الكتابي؟</h4>
+    <p class="qd">Am kommenden Mittwoch findet der schriftliche Teil der Abschlussprüfung Teil II statt. Da Jens noch nicht allzu viel gelernt hat, möchte er den Dienstag zur Vorbereitung nutzen. Er ärgert sich maßlos, dass sein Ausbilder ihm dafür einen Urlaubstag berechnen möchte.</p>
+    <p>الأربعاء <bdi>schriftlicher Teil der Abschlussprüfung</bdi>. ينس يريد الثلاثاء للتحضير، والمدرّب يريد حسابه <bdi>Urlaubstag</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> اليوم الذي يسبق الامتحان الكتابي حرّ قانوناً ويُحسب وقت تدريب.</p>
+    <p class="de">Das ist nicht zulässig. Gemäß § 15 (1) Nr. 5 BBiG muss der Ausbildende Jens an dem Arbeitstag freistellen, der der schriftlichen Abschlussprüfung unmittelbar vorangeht. Der Tag wird auf die Ausbildungszeit angerechnet (§ 15 (2) Nr. 5). Jens braucht keinen Urlaubstag.</p>
+    </details></div>
+
+  <h3>تمارين الدرس مع الحل: <bdi>Luisa Reintjes</bdi> (17 سنة)</h3>
+  <p class="qd"><b>Arbeitsauftrag:</b> Bewerte mithilfe des Auszugs aus dem Berufsbildungsgesetz die folgenden Fälle unter Verweis auf den entsprechenden Paragraphen!</p>
+  <p class="tr">قيّم الحالات التالية بمساعدة مقتطف القانون ومع ذكر المادة المناسبة.</p>
+
+  <div class="case"><h4><span class="k">Fall 1</span>تدريب في الشركة فقط بدون مدرسة</h4>
+    <p class="qd">Die 17-jährige Luisa Reintjes ist froh, dass sie ihre Schulzeit nun hinter sich gelassen hat. Als sie erfährt, dass sie ihre Berufsausbildung nicht nur im Betrieb, sondern auch in der Berufsschule verbringen wird, ist sie sehr enttäuscht und fragt ihren Ausbilder, ob nicht die Möglichkeit bestünde, sich vollständig in ihrem Ausbildungsbetrieb ausbilden zu lassen.</p>
+    <p>لويزا تسأل هل يمكن أن تتدرّب <bdi>vollständig im Ausbildungsbetrieb</bdi> (كلياً في الشركة).</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير ممكن</span></p>
+    <p class="de">Das ist nicht möglich. Die Ausbildung im Dualen System findet im Betrieb und in der Berufsschule statt. Luisa ist berufsschulpflichtig und muss am Unterricht teilnehmen (§ 13 Nr. 2 BBiG). Der Ausbildende muss sie dafür freistellen (§ 15) und zum Besuch der Berufsschule anhalten (§ 14 (1) Nr. 4).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 2</span>العمل في الإنتاج لأنّ المدرّبين في إجازة</h4>
+    <p class="qd">Bis zum Beginn des Unterrichts in der Berufsschule wird Luisa in den ersten Wochen ihrer Ausbildung vollständig im Betrieb ausgebildet. Da ihr Ausbilder und einige weitere seiner Kollegen, die die betriebliche Ausbildung übernehmen sollen, sich Anfang August noch im Urlaub befinden, soll Luisa in dieser Zeit in der „Abteilung Produktion“ arbeiten und sich möglichst produktiv ins Unternehmen einbringen.</p>
+    <p>المدرّبون في إجازة، فتُرسَل لويزا إلى <bdi>Abteilung Produktion</bdi> لتكون <bdi>möglichst produktiv</bdi> (منتِجة قدر الإمكان).</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> المتدرّبة ليست يداً عاملة رخيصة.</p>
+    <p class="de">Das ist nicht zulässig. Der Ausbildende muss planmäßig ausbilden (§ 14 (1) Nr. 1 BBiG) und selbst ausbilden oder einen Ausbilder beauftragen (§ 14 (1) Nr. 2). Luisa dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen (§ 14 (3)).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 3</span>كتاب المدرسة على حساب الشركة؟</h4>
+    <p class="qd">Am Tag nach der Einschulung teilt Luisa ihrem Ausbilder mit, dass sie für den Unterricht in der Berufsschule das Lehrbuch „Wirtschafts- und Betriebslehre“ benötigt. Luisa vertritt die Meinung, dass der Ausbildungsbetrieb ihr dieses Lehrbuch zur Verfügung stellen müsse.</p>
+    <p>لويزا تحتاج <bdi>Lehrbuch</bdi> للمدرسة وترى أنّ الشركة يجب أن توفّره.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">لويزا غير محقّة</span> المجانية تخصّ وسائل التدريب <b>في الشركة</b> فقط. كتب المدرسة ليست على الشركة.</p>
+    <p class="de">Luisa hat nicht recht. § 14 (1) Nr. 3 BBiG gilt nur für die Ausbildungsmittel der betrieblichen Ausbildung (z. B. Werkzeuge und Werkstoffe). Schulbücher für die Berufsschule muss der Betrieb nicht bezahlen.</p>
+    <p class="small"><span class="tag nb">تأكّد من حلّ المعلّم</span> هذا هو التفسير المعتاد للمادة.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 4</span>مصباح السقف على سلّم يهتزّ</h4>
+    <p class="qd">Im Büro ihres Ausbilders ist die Deckenlampe defekt. Da die zuständige Firma jedoch erst zur kommenden Woche einen Termin anbietet, fordert Herr Ziller von Luisa, dass sie die Deckenlampe in fünf Metern Höhe mal genauer untersuchen soll. Damit es leichter geht, stellt Herr Ziller ihr auch eine wackelige Leiter zur Verfügung.</p>
+    <p>السيد تسيلر يطلب من لويزا فحص <bdi>Deckenlampe in fünf Metern Höhe</bdi> (مصباح على ارتفاع 5 أمتار) على <bdi>wackelige Leiter</bdi> (سلّم غير ثابت).</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> مهمة خطيرة ولا تخدم التدريب.</p>
+    <p class="de">Das ist nicht zulässig. Die Aufgabe dient nicht dem Ausbildungszweck (§ 14 (3) BBiG) und ist gefährlich. Der Ausbildende muss dafür sorgen, dass Luisa körperlich nicht gefährdet wird (§ 14 (1) Nr. 5 BBiG).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 5</span>يوم حرّ قبل الامتحان العملي؟</h4>
+    <p class="qd">Am kommenden Mittwoch findet der praktische Teil der Abschlussprüfung Teil II statt. Da Luisa noch nicht viel gelernt hat, möchte sie den Dienstag zur Vorbereitung nutzen. Luisa ärgert sich darüber, dass ihr Ausbilder ihr dafür einen Urlaubstag berechnen möchte.</p>
+    <p>الأربعاء <bdi><u>praktischer</u> Teil der Abschlussprüfung</bdi>. لويزا تريد الثلاثاء حرّاً، والمدرّب يحسبه يوم إجازة.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">المدرّب محقّ</span> الإعفاء للامتحان الكتابي فقط.</p>
+    <p class="de">Der Ausbilder hat recht. § 15 (1) Nr. 5 BBiG gilt nur für den Arbeitstag vor der schriftlichen Abschlussprüfung. Vor der praktischen Prüfung hat Luisa keinen Anspruch auf Freistellung. Sie muss einen Urlaubstag nehmen.</p>
+    </details></div>
+</section>
+
+<!-- ======================= 1.3.2 ======================= -->
+<section id="t132">
+  <h2><span class="n">1.3.2</span> حماية المتدرّبين اليافعين <bdi>Rechte und Pflichten von Auszubildenden gemäß JArbSchG</bdi></h2>
+
+  <div class="box idea">
+    <b class="lbl">الفكرة ببساطة</b>
+    قانون <bdi>Jugendarbeitsschutzgesetz</bdi> يحمي من هم <b>أقل من 18 سنة</b> من الإرهاق الجسدي والنفسي (<bdi>Überbeanspruchung</bdi>). هو مجموعة أرقام: كم ساعة، كم استراحة، كم يوم إجازة. في الامتحان تحسب وتقارن بالرقم القانوني.
+  </div>
+
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>Kind</td><td>طفل: لم يبلغ 15 سنة (<bdi>noch nicht 15</bdi>)</td></tr>
+    <tr><td>Jugendlicher</td><td>يافع: 15 سنة ولم يبلغ 18</td></tr>
+    <tr><td>Arbeitszeit (= Ausbildungszeit)</td><td>وقت العمل <b>بدون</b> الاستراحات</td></tr>
+    <tr><td>Schichtzeit</td><td>وقت الوردية = وقت العمل <b>مع</b> الاستراحات</td></tr>
+    <tr><td>Ruhepause</td><td>استراحة (15 دقيقة على الأقل لتُحسب استراحة)</td></tr>
+    <tr><td>tägliche Freizeit / Ruhezeit</td><td>وقت الراحة بين يومَي عمل</td></tr>
+    <tr><td>Nachtruhe</td><td>راحة الليل</td></tr>
+    <tr><td>Samstagsruhe / Sonntagsruhe</td><td>راحة السبت / الأحد</td></tr>
+    <tr><td>Akkordarbeit</td><td>العمل بالقطعة (الأجر حسب السرعة)</td></tr>
+    <tr><td>gefährliche Arbeiten</td><td>أعمال خطيرة</td></tr>
+    <tr><td>Erstuntersuchung / Nachuntersuchung</td><td>الفحص الطبي الأول / فحص المتابعة</td></tr>
+    <tr><td>Gewerbeaufsichtsamt</td><td>مكتب مراقبة العمل (يراقب تطبيق القانون)</td></tr>
+  </table></div>
+
+  <h3>كل الأرقام في جدول واحد</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الموضوع</th><th>القاعدة</th><th>المادة</th></tr>
+    <tr><td><bdi>Arbeitszeit</bdi></td><td><bdi>höchstens 8 Stunden täglich, 40 Stunden wöchentlich</bdi>.<br>استثناء: حتى <bdi>8,5 Stunden</bdi> في بعض الأيام إذا كان يوم آخر في الأسبوع نفسه أقصر من 8 ساعات.</td><td><bdi>§ 8</bdi></td></tr>
+    <tr><td><bdi>Fünf-Tage-Woche</bdi></td><td>5 أيام عمل فقط في الأسبوع.</td><td><bdi>§ 15</bdi></td></tr>
+    <tr><td><bdi>Schichtzeit</bdi></td><td><bdi>höchstens 10 Stunden</bdi>.</td><td><bdi>§ 12</bdi></td></tr>
+    <tr><td><bdi>Ruhepausen</bdi></td><td>عمل أكثر من 4,5 ساعات حتى 6 ساعات ← <bdi>30 Minuten</bdi>.<br>عمل أكثر من 6 ساعات ← <bdi>60 Minuten</bdi>.<br>لا عمل أكثر من <bdi>4,5 Stunden</bdi> متواصلة بدون استراحة.<br>الاستراحة: ليس قبل ساعة من البداية وليس بعد ساعة قبل النهاية.</td><td><bdi>§ 11</bdi></td></tr>
+    <tr><td><bdi>tägliche Freizeit</bdi></td><td><bdi>mindestens 12 Stunden</bdi> بين نهاية العمل وبدايته في اليوم التالي.</td><td><bdi>§ 13</bdi></td></tr>
+    <tr><td><bdi>Nachtruhe</bdi></td><td>العمل فقط بين <bdi>6 und 20 Uhr</bdi>.<br>استثناءات لمن عمره 16+: المخابز من الساعة 5، المطاعم حتى 22، الشركات متعدّدة الورديات حتى 23.</td><td><bdi>§ 14</bdi></td></tr>
+    <tr><td><bdi>Samstag, Sonntag, Feiertag</bdi></td><td>ممنوع من حيث المبدأ. توجد استثناءات لقطاعات كثيرة، لكن يجب تعويض اليوم بيوم حرّ آخر حتى تبقى الأيام خمسة.</td><td><bdi>§ 16, § 17</bdi></td></tr>
+    <tr><td><bdi>Nebenjob</bdi><br><span class="small">عمل جانبي</span></td><td>أوقات العمل وأيامه عند كل أصحاب العمل <b>تُجمع</b> (<bdi>zusammen&shy;gerechnet</bdi>). المجموع لا يتجاوز 40 ساعة و5 أيام.</td><td><bdi>§ 4 (5)</bdi></td></tr>
+    <tr><td><bdi>Urlaub</bdi></td><td>حسب العمر في <b>أول السنة</b>:<br>لم يبلغ 16 ← <bdi>30 Werktage</bdi><br>لم يبلغ 17 ← <bdi>27 Werktage</bdi><br>لم يبلغ 18 ← <bdi>25 Werktage</bdi></td><td><bdi>§ 19</bdi></td></tr>
+    <tr><td><bdi>gefährliche Arbeiten, Akkord&shy;arbeit</bdi></td><td>ممنوعة. <b>الاستثناء:</b> إذا كانت ضرورية لبلوغ هدف التدريب <b>و</b>تحت إشراف شخص مختصّ (<bdi>Aufsicht eines Fachkundigen</bdi>).</td><td><bdi>§ 22, § 23</bdi></td></tr>
+    <tr><td><bdi>Erst&shy;untersuchung</bdi></td><td>قبل بدء العمل: فحص طبي خلال آخر <bdi>14 Monate</bdi>، وتقديم الشهادة الطبية (<bdi>ärztliche Bescheinigung</bdi>) لصاحب العمل.</td><td><bdi>§ 32</bdi></td></tr>
+    <tr><td><bdi>Nach&shy;untersuchung</bdi></td><td>بعد سنة من بدء العمل: فحص متابعة.</td><td><bdi>§ 33</bdi></td></tr>
+  </table></div>
+
+  <div class="box mem">
+    <b class="lbl">احفظ: الفرق بين <bdi>Arbeitszeit</bdi> و<bdi>Schichtzeit</bdi></b>
+    مثال: عمل من <bdi>7:30</bdi> إلى <bdi>12:00</bdi>، استراحة ساعة، ثم عمل من <bdi>13:00</bdi> إلى <bdi>16:30</bdi>.<br>
+    <bdi>Arbeitszeit = 4,5 + 3,5 = 8 Stunden</bdi> (بدون الاستراحة) · <bdi>Schichtzeit = 7:30 – 16:30 = 9 Stunden</bdi> (مع الاستراحة).
+  </div>
+  <div class="box mem">
+    <b class="lbl">احفظ: ما معنى <bdi>Werktag</bdi>؟</b>
+    <bdi>Werktage</bdi> هي الأيام من الاثنين إلى <b>السبت</b> (6 أيام في الأسبوع). إذن <bdi>30 Werktage</bdi> = 5 أسابيع، و<bdi>24 Werktage</bdi> = 4 أسابيع.
+    إذا عملت جزءاً من السنة فقط تُحسب الإجازة بالتناسب: <bdi>Jahresurlaub × Monate / 12</bdi>، ونصف يوم أو أكثر يُقرَّب إلى يوم كامل.
+  </div>
+
+  <h3>المدرسة والامتحانات لليافعين (<bdi>§ 9, § 10 JArbSchG</bdi>)</h3>
+  <ul>
+    <li>القواعد نفسها الموجودة في <bdi>§ 15 BBiG</bdi>: لا عمل قبل درس يبدأ قبل الساعة 9، ولا عمل بعد يوم مدرسة فيه أكثر من 5 حصص (مرة في الأسبوع).</li>
+    <li>هذا اليوم يُحسب بـ <bdi>durchschnittliche tägliche Arbeitszeit</bdi> = 8 ساعات (40 ÷ 5).</li>
+    <li>يوم المدرسة <b>الثاني</b> في الأسبوع: يُحسب وقت الدروس الفعلي مع الاستراحات، ويحقّ للشركة أن تطلب عودتك للعمل بعده. عندها يُحسب أيضاً وقت الطريق (<bdi>Wegezeit</bdi>) بين المدرسة والشركة.</li>
+    <li>الإجازة تُعطى إن أمكن في عطلة المدرسة (<bdi>Berufsschulferien</bdi>). إذا حضرت المدرسة في يوم من أيام إجازتك تحصل على يوم إجازة إضافي عنه.</li>
+  </ul>
+
+  <h3>حالات ورقة العمل: <bdi>Jens Wellmann</bdi> (وُلد <bdi>15.01.2010</bdi>، يبدأ <bdi>01.08.2026</bdi>)</h3>
+  <p class="qd"><b>Arbeitsauftrag:</b> Bewerte mithilfe der beigefügten Auszüge aus dem Jugendarbeitsschutzgesetz die folgenden Fälle unter Verweis auf den entsprechenden Paragraphen.</p>
+  <p class="tr">قيّم الحالات التالية بمساعدة المقتطفات المرفقة من قانون حماية عمل اليافعين ومع ذكر المادة المناسبة.</p>
+
+  <div class="case"><h4><span class="k">Fall 1</span>28 يوم إجازة كل سنة مثل باقي الموظفين</h4>
+    <p class="qd">Vor der Anfertigung des Berufsausbildungsvertrags legt Herr Ziller den Urlaubsanspruch von Jens Wellmann (geboren am 15.01.2010) für die Dauer seiner Ausbildung fest. Er soll wie alle Beschäftigten in jedem Kalenderjahr 28 Werktage Urlaub (in 2026 und in 2029 nur anteilig entsprechend der tatsächlich im Ausbildungsbetrieb verbrachten Zeit) erhalten.</p>
+    <p>السيد تسيلر يعطيه <bdi>28 Werktage</bdi> كل سنة، وفي 2026 و2029 <bdi>nur anteilig</bdi> (بالتناسب فقط).</p>
+    <details open><summary>الحل</summary>
+    <div class="tbl"><table class="cmp">
+      <tr><th>السنة</th><th>الحدّ الأدنى</th><th>ما يعطيه</th><th>الحكم</th></tr>
+      <tr><td>2026</td><td><bdi>30 × 5/12 = 12,5 → 13</bdi></td><td><bdi>28 × 5/12 = 11,67 → 12</bdi></td><td><span class="tag no">قليل</span></td></tr>
+      <tr><td>2027</td><td>27</td><td>28</td><td><span class="tag ok">كافٍ</span></td></tr>
+      <tr><td>2028</td><td>25</td><td>28</td><td><span class="tag ok">كافٍ</span></td></tr>
+      <tr><td>2029</td><td><bdi>24 × 7/12 = 14</bdi> (بالغ)</td><td><bdi>28 × 7/12 = 16,33</bdi></td><td><span class="tag ok">كافٍ</span></td></tr>
+    </table></div>
+    <p class="de">Für 2026 ist der Urlaub zu gering: Jens ist zu Beginn des Jahres noch nicht 16 Jahre alt und hat Anspruch auf mindestens 30 Werktage im Jahr (§ 19 (2) Nr. 1 JArbSchG), anteilig 13 Werktage. Für 2027 (mindestens 27), 2028 (mindestens 25) und 2029 (volljährig, 24 Werktage nach dem Bundesurlaubsgesetz) sind 28 Werktage zulässig.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 2</span>لا تدريب بدون شهادة طبية</h4>
+    <p class="qd">Herr Ziller schließt mit Jens Wellmann und dessen Eltern den Berufsausbildungsvertrag zum Fachinformatiker ab. Seine Berufsausbildung soll am 01.08.2026 beginnen. Als Jens sich am ersten Tag der Ausbildung bei Herrn Ziller vorstellen möchte, teilt dieser ihm mit, dass Jens erst dann mit seiner betrieblichen Ausbildung beginnen kann, sobald Herr Ziller von ihm eine ärztliche Bescheinigung erhalten hat.</p>
+    <p>في اليوم الأول يقول السيد تسيلر: لا تبدأ قبل أن أحصل على <bdi>ärztliche Bescheinigung</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">السيد تسيلر محقّ</span></p>
+    <p class="de">Herr Ziller hat recht. Gemäß § 32 (1) JArbSchG darf ein Jugendlicher nur beschäftigt werden, wenn er innerhalb der letzten 14 Monate von einem Arzt untersucht worden ist (Erstuntersuchung) und dem Arbeitgeber die Bescheinigung vorliegt.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 3</span>8,5 ساعات من الاثنين إلى الخميس، 6 ساعات الجمعة</h4>
+    <p class="qd">Bis zum Beginn des Berufsschulunterrichts am 12.08.2026 wird Jens ausschließlich im Unternehmen ausgebildet. Die in seinem Ausbildungsvertrag vereinbarte Ausbildungszeit von 40 Stunden pro Woche teilt sich wie folgt auf: Jens wird von montags bis donnerstags jeweils achteinhalb Stunden ausgebildet, dafür beginnt freitags nach sechs Stunden Arbeit bereits sein Wochenende.</p>
+    <p><bdi>montags bis donnerstags jeweils achteinhalb Stunden, freitags sechs Stunden</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">مسموح</span> <bdi>4 × 8,5 + 6 = 40</bdi> ساعة، والجمعة أقصر من 8 ساعات.</p>
+    <p class="de">Das ist zulässig. Gemäß § 8 (2a) JArbSchG dürfen Jugendliche an einzelnen Werktagen achteinhalb Stunden beschäftigt werden, wenn die Arbeitszeit an einem anderen Werktag derselben Woche auf weniger als acht Stunden verkürzt ist. Die 40 Stunden pro Woche werden eingehalten.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 4</span>يوم المدرسة يُحسب 7 ساعات و15 دقيقة</h4>
+    <p class="qd">Der Unterricht in der Berufsschule findet im ersten Schulhalbjahr jeden Montag in der Zeit von 8:15 bis 15:30 Uhr statt. Dafür werden Jens sieben Stunden und 15 Minuten auf seine wöchentliche Ausbildungszeit angerechnet.</p>
+    <p>المدرسة كل اثنين من <bdi>8:15</bdi> إلى <bdi>15:30</bdi>، وتحسب الشركة <bdi>7 Stunden 15 Minuten</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">خطأ</span> يوم فيه أكثر من 5 حصص يُحسب يوم عمل كاملاً = 8 ساعات.</p>
+    <p class="de">Das ist nicht richtig. Der Berufsschultag hat mehr als fünf Unterrichtsstunden. Gemäß § 9 (2) Nr. 1 JArbSchG wird er mit der durchschnittlichen täglichen Arbeitszeit angerechnet, also mit acht Stunden.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 5</span>العمل من 7:30 إلى 12:30 بدون استراحة</h4>
+    <p class="qd">Jens verpasst freitags sehr oft den Zug um 13:10 Uhr für seine Heimfahrt und muss eine Stunde auf den nächsten Zug warten. Sein Ausbilder bietet Jens daher an, freitags bereits um 12:30 Uhr die Arbeit zu beenden. Dafür soll er von 7:30 bis 12:30 Uhr durcharbeiten.</p>
+    <p>ليلحق القطار، يعرض المدرّب أن <bdi>durcharbeiten</bdi> (يعمل بلا توقّف) من <bdi>7:30</bdi> إلى <bdi>12:30</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> 5 ساعات متواصلة أكثر من 4,5. حتى لو وافق ينس، القانون إلزامي.</p>
+    <p class="de">Das ist nicht zulässig. Gemäß § 11 JArbSchG dürfen Jugendliche nicht länger als viereinhalb Stunden ohne Ruhepause beschäftigt werden. Bei mehr als viereinhalb Stunden Arbeitszeit sind mindestens 30 Minuten Pause vorgeschrieben.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 6</span>العودة للشركة بعد يوم المدرسة الثاني</h4>
+    <p class="qd">Im zweiten Schulhalbjahr hat Jens neben den acht Unterrichtsstunden am Montag zusätzlich noch sechs Stunden Berufsschulunterricht am Mittwoch. Da die Ziller Maschinenfabrik nur unweit der Berufsschule liegt, verlangt sein Ausbilder, dass Jens nach dem Ende des Unterrichts um 13:20 Uhr noch von 14:30 bis 16:30 Uhr im Unternehmen arbeitet.</p>
+    <p>الاثنين 8 حصص والأربعاء 6 حصص. المدرّب يطلب العمل يوم الأربعاء من <bdi>14:30</bdi> إلى <bdi>16:30</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">مسموح</span> المنع يطبَّق مرة واحدة في الأسبوع فقط (هنا الاثنين).</p>
+    <p class="de">Das ist zulässig. Das Beschäftigungsverbot nach einem Berufsschultag mit mehr als fünf Unterrichtsstunden gilt nur einmal in der Woche (§ 9 (1) Nr. 2 JArbSchG), hier am Montag. Am Mittwoch muss Jens in den Betrieb zurückkehren. Angerechnet werden die Unterrichtszeit einschließlich der Pausen und die Wegezeit (§ 9 (2) Nr. 3).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 7</span>عمل جانبي في مقهى يوم الأحد</h4>
+    <p class="qd">Jens fragt Herrn Ziller, ob er am Sonntagnachmittag drei Stunden als Bedienung in einem Café arbeiten und so etwas zu seiner Ausbildungsvergütung hinzuverdienen darf. Da das Café in der Stadt einen guten Ruf genießt, erlaubt Herr Ziller ihm diese Nebentätigkeit.</p>
+    <p>ينس يريد العمل 3 ساعات يوم الأحد في <bdi>Café</bdi>، والسيد تسيلر يسمح بهذه <bdi>Nebentätigkeit</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> حتى مع إذن المدير: يصبح المجموع 43 ساعة و6 أيام.</p>
+    <p class="de">Das ist nicht zulässig, auch wenn Herr Ziller es erlaubt. Die Arbeitszeiten bei mehreren Arbeitgebern werden zusammengerechnet (§ 4 (5) JArbSchG). Jens würde mehr als 40 Stunden (§ 8) und an sechs Tagen in der Woche (§ 15) arbeiten. Außerdem gilt die Sonntagsruhe (§ 17).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 8</span>ينس يرفض صيانة الطابعة خوفاً من الإصابة</h4>
+    <p class="qd">Nachdem er in der letzten Woche bei der Wartung eines Druckers hingefallen ist und sich eine überaus schmerzhafte Schürfwunde an seinem linken Bein zugezogen hat, hat Jens nun große Angst, dass er sich erneut verletzen könnte. Daher weigert er sich mit Verweis auf das Jugendarbeitsschutzgesetz, nochmals die Wartung eines Druckers vorzunehmen.</p>
+    <p>بعد جرح بسيط يرفض ينس <bdi>Wartung eines Druckers</bdi> ويستند إلى قانون حماية اليافعين.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">الرفض غير مبرَّر</span> صيانة الطابعات جزء من مهنته.</p>
+    <p class="de">Jens darf die Aufgabe nicht verweigern. Arbeiten mit Unfallgefahren sind zwar verboten (§ 22 (1) Nr. 3 JArbSchG), aber nicht, wenn sie zur Erreichung des Ausbildungsziels erforderlich sind und unter Aufsicht eines Fachkundigen stattfinden (§ 22 (2)). Die Wartung von Druckern gehört zur Ausbildung.</p>
+    </details></div>
+
+  <h3>تمارين الدرس مع الحل (<bdi>Übungsaufgaben 1.3.2</bdi>)</h3>
+
+  <div class="case"><h4><span class="k">Aufgabe 1a</span></h4>
+    <p class="de">Erläutere kurz den Unterschied zwischen der Schichtzeit und der Arbeitszeit!</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">Die Arbeitszeit ist die Zeit vom Beginn bis zum Ende der täglichen Beschäftigung ohne die Ruhepausen. Die Schichtzeit ist die Arbeitszeit einschließlich der Ruhepausen.</p>
+    <p class="tr">وقت العمل بدون الاستراحات، ووقت الوردية مع الاستراحات.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 1b</span></h4>
+    <p class="de">Erläutere anhand eines Beispiels, warum das JArbSchG Ausnahmen zur Nachtruhe und Samstagsruhe zulässt!</p>
+    <p>لماذا توجد استثناءات لراحة الليل وراحة السبت؟ مع مثال.</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">In manchen Berufen wird vor allem zu diesen Zeiten gearbeitet. Ohne Ausnahmen könnten Jugendliche dort nicht ausgebildet werden. Beispiel Nachtruhe: In Bäckereien wird sehr früh gebacken, deshalb dürfen Jugendliche über 16 Jahre ab 5 Uhr arbeiten. Beispiel Samstagsruhe: Im Einzelhandel oder in Gaststätten ist der Samstag ein wichtiger Arbeitstag.</p>
+    <p class="tr">في بعض المهن يكون العمل أساساً في هذه الأوقات، وبدون استثناء لا يمكن تدريب اليافعين فيها. الليل: المخابز تبدأ باكراً جداً. السبت: المتاجر والمطاعم.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 1c</span></h4>
+    <p class="de">Begründe kurz, warum das JArbSchG die Pflicht zur ärztlichen Erstuntersuchung und Nachuntersuchung vorsieht!</p>
+    <p>لماذا الفحص الطبي إلزامي؟</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">Die Erstuntersuchung soll sicherstellen, dass der Jugendliche gesundheitlich für die Arbeit geeignet ist. Die Nachuntersuchung prüft, ob die Arbeit seiner Gesundheit oder Entwicklung schadet.</p>
+    <p class="tr">الفحص الأول يتأكّد أنّ اليافع صحياً مناسب للعمل، وفحص المتابعة يتأكّد أنّ العمل لا يضرّ صحته أو نموّه.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2a</span>الخطة الأسبوعية لـ <bdi>Jonas Hagen</bdi></h4>
+    <p class="qd">Bewerte die nachfolgenden Sachverhalte unter Beachtung der gesetzlichen Vorgaben des Jugendarbeitsschutzgesetzes.<br>a) Die ComTech GmbH ist auf der Suche nach einem Auszubildenden fündig geworden. Im März 2021 wird mit Jonas Hagen (geboren am 11.01.2004) der Berufsausbildungsvertrag abgeschlossen. Am 01.08.2021 beginnt er seine Berufsausbildung. Der verantwortliche Ausbilder erstellt Jonas den nachfolgenden „Wochenplan“:<br>Montag – Betrieb: 7:30–12:00 Uhr und 13:30–17:00 Uhr<br>Dienstag – Betrieb: 7:30–12:00 Uhr und 13:00–17:00 Uhr<br>Mittwoch – Berufsschule: 8:15–12:35 Uhr (5 Unterrichtsstunden), Betrieb: 13:30–16:30 Uhr<br>Donnerstag – Betrieb: 7:30–12:00 Uhr und 14:30–18:00 Uhr<br>Freitag – Betrieb: 7:30–12:00 Uhr und 12:30–14:30 Uhr</p>
+    <p>يوناس وُلد <bdi>11.01.2004</bdi> ويبدأ <bdi>01.08.2021</bdi>، أي عمره 17 سنة، فالقانون يطبَّق عليه. افحص كل يوم:</p>
+    <details open><summary>الحل</summary>
+    <div class="tbl"><table class="cmp">
+      <tr><th>اليوم</th><th>الخطة</th><th><bdi>Arbeitszeit</bdi></th><th><bdi>Pause</bdi></th><th><bdi>Schichtzeit</bdi></th><th>الحكم</th></tr>
+      <tr><td><bdi>Mo</bdi></td><td><bdi>7:30–12:00, 13:30–17:00</bdi></td><td><bdi>8 h</bdi></td><td><bdi>90 min</bdi></td><td><bdi>9,5 h</bdi></td><td><span class="tag ok">مسموح</span></td></tr>
+      <tr><td><bdi>Di</bdi></td><td><bdi>7:30–12:00, 13:00–17:00</bdi></td><td><bdi>8,5 h</bdi></td><td><bdi>60 min</bdi></td><td><bdi>9,5 h</bdi></td><td><span class="tag ok">مسموح</span> لأنّ الجمعة أقصر من 8 ساعات</td></tr>
+      <tr><td><bdi>Mi</bdi></td><td><bdi>Schule 8:15–12:35 (5 Std.), Betrieb 13:30–16:30</bdi></td><td colspan="3">5 حصص ليست «أكثر من 5»، فالعمل بعد المدرسة مسموح.</td><td><span class="tag ok">مسموح</span></td></tr>
+      <tr><td><bdi>Do</bdi></td><td><bdi>7:30–12:00, 14:30–18:00</bdi></td><td><bdi>8 h</bdi></td><td><bdi>150 min</bdi></td><td><bdi>10,5 h</bdi></td><td><span class="tag no">غير مسموح</span> الوردية أكثر من 10 ساعات</td></tr>
+      <tr><td><bdi>Fr</bdi></td><td><bdi>7:30–12:00, 12:30–14:30</bdi></td><td><bdi>6,5 h</bdi></td><td><bdi>30 min</bdi></td><td><bdi>7 h</bdi></td><td><span class="tag no">غير مسموح</span> أكثر من 6 ساعات تحتاج 60 دقيقة استراحة</td></tr>
+    </table></div>
+    <p class="de">Der Wochenplan ist nicht zulässig. Am Donnerstag beträgt die Schichtzeit 10,5 Stunden; erlaubt sind höchstens 10 Stunden (§ 12 JArbSchG). Am Freitag arbeitet Jonas 6,5 Stunden, hat aber nur 30 Minuten Pause; bei mehr als sechs Stunden sind 60 Minuten vorgeschrieben (§ 11). Die 8,5 Stunden am Dienstag sind zulässig, weil die Arbeitszeit am Freitag kürzer als acht Stunden ist (§ 8 (2a)).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2b</span>خمسة أسابيع إجازة في 2022</h4>
+    <p class="qd">b) Jonas fragt bei seinem Ausbilder zu Beginn des Jahres 2022 nach, wie viel Jahresurlaub ihm zusteht. Der Ausbilder teilt Jonas mit, dass er für das Kalenderjahr 2022 insgesamt fünf Wochen Urlaub erhält.</p>
+    <p>المدرّب يعطي يوناس لسنة 2022 <bdi>fünf Wochen Urlaub</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">مسموح</span> في <bdi>01.01.2022</bdi> عمره 17 (يبلغ 18 في <bdi>11.01.</bdi>)، فالحدّ الأدنى 25 <bdi>Werktage</bdi>. خمسة أسابيع = 30 <bdi>Werktage</bdi>.</p>
+    <p class="de">Das ist zulässig. Jonas ist zu Beginn des Jahres 2022 noch nicht 18 Jahre alt. Er hat Anspruch auf mindestens 25 Werktage (§ 19 (2) Nr. 3 JArbSchG). Fünf Wochen sind 30 Werktage.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2c</span>الجمعة قبل امتحان يوم الاثنين</h4>
+    <p class="qd">c) Am kommenden Montag ist der Termin der schriftlichen Abschlussprüfung. Da er bisher noch gar nicht für die Prüfung gelernt hat, möchte Jonas den Freitag zur Vorbereitung nutzen. Er ärgert sich sehr darüber, dass ihm dafür ein Urlaubstag berechnet wird.</p>
+    <p>الامتحان النهائي الكتابي يوم الاثنين. يوناس يريد الجمعة للتحضير، والشركة تحسبه يوم إجازة.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير مسموح</span> الجمعة هو يوم العمل الذي يسبق الامتحان مباشرةً (السبت والأحد ليسا يومَي عمل).</p>
+    <p class="de">Das ist nicht zulässig. Der Freitag ist der Arbeitstag, der der schriftlichen Abschlussprüfung unmittelbar vorangeht. Jonas muss freigestellt werden (§ 10 (1) Nr. 2 JArbSchG bzw. § 15 (1) Nr. 5 BBiG). Es darf kein Urlaubstag berechnet werden.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 3</span>صحيح = 1، خطأ = 9</h4>
+    <details open><summary>الجواب</summary>
+    <div class="tbl"><table class="cmp">
+      <tr><th>العبارة</th><th>الرقم</th><th>السبب</th></tr>
+      <tr><td><bdi>a) Kind ist, wer noch nicht 15 Jahre alt ist.</bdi></td><td><span class="tag ok">1</span></td><td>صحيح</td></tr>
+      <tr><td><bdi>b) Jugendliche dürfen nur von 8 bis 22 Uhr beschäftigt werden.</bdi></td><td><span class="tag no">9</span></td><td>الصحيح: من 6 إلى 20</td></tr>
+      <tr><td><bdi>c) Jugendliche dürfen ausnahmslos nicht mit Akkordarbeiten beschäftigt werden.</bdi></td><td><span class="tag no">9</span></td><td><bdi>ausnahmslos</bdi> خطأ: يوجد استثناء لهدف التدريب</td></tr>
+      <tr><td><bdi>d) Arbeitszeit ist die Zeit … einschließlich der Ruhepausen.</bdi></td><td><span class="tag no">9</span></td><td>هذا تعريف <bdi>Schichtzeit</bdi></td></tr>
+      <tr><td><bdi>e) Die Berufsgenossenschaft überwacht die Einhaltung.</bdi></td><td><span class="tag no">9</span></td><td>الصحيح: <bdi>Gewerbeaufsichtsamt</bdi></td></tr>
+    </table></div></details></div>
+</section>
+
+<!-- ======================= 1.4 ======================= -->
+<section id="t14">
+  <h2><span class="n">1.4</span> إنهاء علاقة التدريب <bdi>Beendigung von Berufsausbildungsverhältnissen</bdi></h2>
+
+  <div class="box idea">
+    <b class="lbl">الفكرة ببساطة</b>
+    التدريب ينتهي بإحدى ثلاث طرق: <b>انتهاء المدة</b> المكتوبة في العقد، أو <b>النجاح في الامتحان النهائي</b> قبل ذلك، أو <b>الفسخ</b> (<bdi>Kündigung</bdi>). أكثر أسئلة الامتحان عن الفسخ: هل هو نافذ أم لا؟
+  </div>
+
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>die Beendigung / endet</td><td>الإنهاء / ينتهي</td></tr>
+    <tr><td>Ablauf der Ausbildungsdauer</td><td>انتهاء مدة التدريب</td></tr>
+    <tr><td>Bekanntgabe des Ergebnisses</td><td>إعلان النتيجة</td></tr>
+    <tr><td>der Prüfungsausschuss</td><td>لجنة الامتحان</td></tr>
+    <tr><td>bestehen / nicht bestehen</td><td>ينجح / يرسب</td></tr>
+    <tr><td>die Verlängerung / verlängern</td><td>التمديد / يمدّد</td></tr>
+    <tr><td>vorzeitige Zulassung</td><td>القبول المبكر في الامتحان</td></tr>
+    <tr><td>gestreckte Abschlussprüfung</td><td>امتحان نهائي على جزأين (<bdi>Teil 1, Teil 2</bdi>) كما في مهنتك</td></tr>
+    <tr><td>die Berufsausbildung aufgeben</td><td>يترك التدريب نهائياً</td></tr>
+    <tr><td>sich für eine andere Berufstätigkeit ausbilden lassen</td><td>يتدرّب على مهنة أخرى (تغيير المهنة)</td></tr>
+    <tr><td>mit sofortiger Wirkung</td><td>بمفعول فوري</td></tr>
+    <tr><td>einfaches / qualifiziertes Zeugnis</td><td>شهادة بسيطة / شهادة مفصّلة</td></tr>
+    <tr><td>Verhalten und Leistung</td><td>السلوك والأداء</td></tr>
+    <tr><td>Arbeitsverhältnis auf unbestimmte Zeit</td><td>عقد عمل غير محدّد المدة</td></tr>
+  </table></div>
+
+  <h3>متى ينتهي التدريب؟ (<bdi>§ 21 BBiG</bdi>)</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الحالة</th><th>متى ينتهي؟</th></tr>
+    <tr><td>الحالة العادية</td><td>بانتهاء المدة المتّفق عليها في العقد (<bdi>mit Ablauf der Ausbildungsdauer</bdi>).</td></tr>
+    <tr><td>نجحت في الامتحان <b>قبل</b> نهاية المدة</td><td>في يوم <bdi>Bekanntgabe des Ergebnisses durch den Prüfungsausschuss</bdi> (إعلان النتيجة من لجنة الامتحان). ليس عند وصول الشهادة بالبريد، وليس في تاريخ العقد.</td></tr>
+    <tr><td>رسبت في الامتحان</td><td>يُمدَّد التدريب <b>بناءً على طلبك</b> (<bdi>auf Verlangen</bdi>) حتى أقرب امتحان إعادة، <bdi>höchstens ein Jahr</bdi> (سنة على الأكثر). ليس تلقائياً!</td></tr>
+    <tr><td>رسبت مرة ثانية</td><td>لك حقّ في امتحان ثالث، لكن الشركة عادةً (<bdi>i.d.R.</bdi>) غير ملزَمة بتمديد جديد.</td></tr>
+    <tr><td>بقيت تعمل بعد النجاح بدون اتفاق صريح</td><td>ينشأ <bdi>Arbeitsverhältnis auf unbestimmte Zeit</bdi> (عقد عمل دائم).</td></tr>
+  </table></div>
+
+  <h3>تقصير، قبول مبكر، تمديد</h3>
+  <ul>
+    <li><b><bdi>Verkürzung</bdi></b> أثناء التدريب: طلب مشترك من الطرفين إلى <bdi>zuständige Stelle</bdi> مع سبب مقبول.</li>
+    <li><b><bdi>Vorzeitige Zulassung</bdi></b> (<bdi>§ 45 BBiG</bdi>): ممكنة خلال آخر <bdi>12 Monate</bdi> إذا كانت نتائجك فوق المتوسط (<bdi>überdurchschnittliche Leistungen</bdi>) في الشركة <b>و</b>في المدرسة: معدّل المواد المهمة للامتحان <bdi>2,49</bdi> أو أفضل، ولا مادة أسوأ من <bdi>befriedigend</bdi> (3). وتؤكّد الشركة ذلك لدى <bdi>zuständige Stelle</bdi>.</li>
+    <li><b><bdi>Verlängerung</bdi></b> (<bdi>§ 8 (2) BBiG</bdi>): بطلب من <b>المتدرّب</b>، في حالات استثنائية، إذا كانت ضرورية لبلوغ هدف التدريب. أمثلة: مرض طويل (<bdi>längere Krankheit</bdi>)، نقص شديد في التدريب (<bdi>schwere Mängel in der Ausbildung</bdi>)، عدم بلوغ المستوى في المدرسة.</li>
+  </ul>
+
+  <div class="box mem">
+    <b class="lbl">احفظ: أربعة شروط للقبول في الامتحان النهائي (<bdi>Zulassung zur Abschlussprüfung</bdi>)</b>
+    <ol>
+      <li>العقد مسجَّل في السجلّ عند الغرفة (<bdi>Eintragung in das Verzeichnis</bdi>).</li>
+      <li>مدة التدريب أُكملت، أو تنتهي في موعد لا يتأخر عن <b>شهرين</b> بعد تاريخ الامتحان.</li>
+      <li>دفتر التقارير مكتوب (<bdi>Ausbildungsnachweise geführt</bdi>).</li>
+      <li>المشاركة في <bdi>Zwischenprüfung</bdi> أو في <bdi>Teil 1 der Abschlussprüfung</bdi>.</li>
+    </ol>
+    <span class="small">الامتحان النصفي في الشكل التقليدي يكون في موعد أقصاه نهاية السنة الثانية.</span>
+  </div>
+
+  <h3>الفسخ (<bdi>Kündigung</bdi>، <bdi>§ 22 BBiG</bdi>): الجدول الأهم في هذا الدرس</h3>
+  <p>هذا هو المخطط الذي كان فارغاً في ورقة <bdi>Übersicht II</bdi>. الفسخ يجب أن يكون <b>دائماً كتابياً</b> (<bdi>schriftlich</bdi>).</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>innerhalb der Probezeit</bdi><br>خلال فترة التجربة</th><th><bdi>nach der Probezeit: aus einem wichtigen Grund</bdi><br>بعدها: لسبب مهمّ</th><th><bdi>nach der Probezeit: Aufgabe / Wechsel der Berufsausbildung</bdi><br>بعدها: ترك التدريب أو تغيير المهنة</th></tr>
+    <tr><td>من يحقّ له؟</td><td>الطرفان</td><td>الطرفان</td><td><b>المتدرّب فقط</b></td></tr>
+    <tr><td><bdi>Kündigungsfrist</bdi><br><span class="small">المهلة</span></td><td>لا مهلة: <bdi>jederzeit, ohne Kündigungsfrist</bdi></td><td>لا مهلة: <bdi>fristlos</bdi></td><td><bdi>vier Wochen</bdi><br>4 أسابيع</td></tr>
+    <tr><td><bdi>Angabe der Gründe</bdi><br><span class="small">ذكر الأسباب</span></td><td>غير مطلوب</td><td>مطلوب</td><td>مطلوب</td></tr>
+    <tr><td><bdi>Form</bdi><br><span class="small">الشكل</span></td><td><bdi>schriftlich</bdi></td><td><bdi>schriftlich</bdi></td><td><bdi>schriftlich</bdi></td></tr>
+    <tr><td>ملاحظة</td><td></td><td>خلال <bdi>zwei Wochen</bdi> من معرفة السبب، وإلا فالفسخ غير نافذ</td><td>لا تعويض (<bdi>kein Schadensersatz</bdi>)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>سبب مهمّ</b> (<bdi>wichtiger Grund</bdi>): شيء خطير يجعل الاستمرار غير معقول، مثل السرقة (<bdi>Diebstahl</bdi>) أو التأخّر المتكرّر رغم عدة إنذارات (<bdi>trotz mehrfacher Abmahnungen</bdi>). علامات مدرسية ضعيفة <b>ليست</b> سبباً مهمّاً.</li>
+    <li><b>التعويض</b> (<bdi>Schadensersatz</bdi>، <bdi>§ 23</bdi>): إذا انتهى التدريب قبل موعده <b>بعد</b> فترة التجربة يحقّ للطرف المتضرّر طلب تعويض من الطرف المسؤول عن السبب. لا يطبَّق هذا إذا فسخ المتدرّب بسبب ترك التدريب أو تغيير المهنة.</li>
+  </ul>
+  <div class="box trap">
+    <b class="lbl">فخّ الامتحان</b>
+    الشركة <b>لا تستطيع</b> بعد فترة التجربة أن تفسخ بمهلة عادية. طريقها الوحيد هو السبب المهمّ. والمتدرّب الذي يريد تغيير مهنته لا يستطيع الفسخ «فوراً»، بل بمهلة 4 أسابيع.
+  </div>
+
+  <h3>الشهادة (<bdi>Zeugnis</bdi>، <bdi>§ 16 BBiG</bdi>)</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>النوع</th><th>المحتوى</th></tr>
+    <tr><td><bdi>einfaches Zeugnis</bdi><br><span class="small">تُعطى دائماً، كتابياً</span></td><td><bdi>Art, Dauer und Ziel der Berufsausbildung</bdi> (نوع التدريب ومدته وهدفه) + <bdi>erworbene Fertigkeiten, Kenntnisse und Fähigkeiten</bdi> (المهارات والمعارف والقدرات المكتسبة)</td></tr>
+    <tr><td><bdi>qualifiziertes Zeugnis</bdi><br><span class="small">فقط بطلب المتدرّب (<bdi>auf Verlangen</bdi>)</span></td><td>كل ما سبق + <bdi>Verhalten und Leistung</bdi> (السلوك والأداء)</td></tr>
+  </table></div>
+
+  <h3>حالات ورقة العمل</h3>
+  <p class="qd"><b>Arbeitsauftrag:</b> Bewerte mithilfe des beigefügten Auszugs aus dem Berufsbildungsgesetz und unter Verweis auf den entsprechenden Paragraphen die nachfolgenden Fälle!</p>
+  <p class="tr">قيّم الحالات التالية بمساعدة المقتطف المرفق من القانون ومع ذكر المادة المناسبة.</p>
+
+  <div class="case"><h4><span class="k">Fall 1 · Markus</span>فسخ في فترة التجربة بدون ذكر سبب</h4>
+    <p class="qd">Im Berufsausbildungsvertrag von Markus ist eine Probezeit von drei Monaten vereinbart worden. Nach fünf Wochen erhält Markus von seinem Ausbildungsbetrieb ein Kündigungsschreiben, das keinerlei Angaben zu den Gründen seiner Kündigung enthält.</p>
+    <p>فترة التجربة 3 أشهر. بعد 5 أسابيع يستلم ماركوس <bdi>Kündigungsschreiben</bdi> (رسالة فسخ) بدون أسباب.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">نافذ</span> في فترة التجربة: في أي وقت، بلا مهلة، بلا سبب، لكن كتابياً.</p>
+    <p class="de">Die Kündigung ist wirksam. Gemäß § 22 (1) BBiG kann das Ausbildungsverhältnis während der Probezeit jederzeit ohne Einhalten einer Kündigungsfrist gekündigt werden. Die Kündigung ist schriftlich (§ 22 (3)). Gründe müssen in der Probezeit nicht angegeben werden.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 2 · Michael</span>فسخ شفهي في فترة التجربة</h4>
+    <p class="qd">Nach dreiwöchiger Ausbildung hat Michael genug von den ständigen Anweisungen seiner Ausbilderin. Daher teilt er beim Verlassen des Firmengeländes der erstaunten Ausbilderin im Vorbeigehen mit, dass er keine Lust mehr auf eine Fortführung seiner Ausbildung habe und hiermit sofort kündige.</p>
+    <p>بعد 3 أسابيع يقول ميشائيل للمدرّبة <bdi>im Vorbeigehen</bdi> (وهو مارّ) إنه يفسخ فوراً.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير نافذ</span> الفسخ الفوري مسموح في فترة التجربة، لكن الفسخ الشفهي (<bdi>mündlich</bdi>) لا يصحّ.</p>
+    <p class="de">Die Kündigung ist unwirksam. In der Probezeit darf Michael zwar jederzeit ohne Frist kündigen (§ 22 (1) BBiG), aber die Kündigung muss schriftlich erfolgen (§ 22 (3)). Eine mündliche Kündigung ist nicht gültig.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 3 · Laura</span>تغيير المهنة «بمفعول فوري» + تعويض 2000 €</h4>
+    <p class="qd">Laura reicht nach sieben Monaten, in denen sie im Software House zur Fachinformatikerin ausgebildet worden ist, die Kündigung ein. In ihrem Kündigungsschreiben teilt sie Herrn Martens mit, dass sie ihre Ausbildung mit sofortiger Wirkung beenden möchte, da sie festgestellt hat, dass sie für den Beruf der Fachinformatikerin ungeeignet ist und stattdessen zum 01.08.2027 eine Ausbildung zur Bankkauffrau beginnen möchte. Herr Winters ist verärgert und fordert von Laura einen Schadenersatz in Höhe von 2.000,00 Euro, um einen Teil der (vergeblich aufgewendeten) Kosten für ihre Berufsausbildung zu decken.</p>
+    <p>بعد 7 أشهر تفسخ لاورا كتابياً <bdi>mit sofortiger Wirkung</bdi> لأنها تريد تدريباً آخر (<bdi>Bankkauffrau</bdi>). الشركة تطلب <bdi>Schadenersatz</bdi> قدره 2000 €.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">الفسخ ممكن</span><span class="tag no">لكن ليس فوراً</span><span class="tag no">لا تعويض</span></p>
+    <p class="de">Laura darf kündigen, weil sie sich für einen anderen Beruf ausbilden lassen will (§ 22 (2) Nr. 2 BBiG). Die Kündigung ist schriftlich und nennt die Gründe. Sie muss aber eine Kündigungsfrist von vier Wochen einhalten; eine Kündigung mit sofortiger Wirkung ist nicht möglich. Schadensersatz muss Laura nicht zahlen (§ 23 (1) Satz 2 BBiG).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 4 · Lars</span>فسخ فوري بسبب علامات ضعيفة</h4>
+    <p class="qd">Auch sieben Monate nach der Trennung von seiner Freundin ist Lars noch immer in tiefer Trauer und verspürt keine Lust, für die anstehenden Klassenarbeiten in der Berufsschule zu lernen. Dementsprechend schlecht fallen die Leistungen aus, so dass sein Zeugnis am Ende des zweiten Ausbildungsjahres in allen Fächern eine schlechtere Note ausweist. Die Geschäftsführerin seines Ausbildungsbetriebs ist entsetzt über die Leistungsabnahme und kündigt Lars daraufhin aus diesem Grunde schriftlich mit sofortiger Wirkung.</p>
+    <p>علامات لارس في المدرسة ساءت، فتفسخ المديرة كتابياً <bdi>mit sofortiger Wirkung</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير نافذ</span> العلامات الضعيفة ليست سبباً مهمّاً.</p>
+    <p class="de">Die Kündigung ist unwirksam. Nach der Probezeit kann der Betrieb nur aus einem wichtigen Grund kündigen (§ 22 (2) Nr. 1 BBiG). Schlechte Noten in der Berufsschule sind kein wichtiger Grund.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 5 · Nils</span>تأخّر متكرّر رغم الإنذارات</h4>
+    <p class="qd">Nachdem Nils trotz mehrfacher Abmahnungen, die er aufgrund von Verspätungen erhalten hat, an einem weiteren Morgen mit erheblicher Verspätung in seinem Ausbildungsbetrieb erscheint, erteilt ihm die Geschäftsführerin am darauffolgenden Tag schriftlich die fristlose Kündigung.</p>
+    <p>نيلس تأخّر مرة أخرى <bdi>trotz mehrfacher Abmahnungen</bdi>. في اليوم التالي يحصل على <bdi>fristlose Kündigung</bdi> كتابياً.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag ok">نافذ</span> سبب مهمّ، كتابي، وخلال أسبوعين. (يجب أن تُذكر الأسباب في الرسالة.)</p>
+    <p class="de">Die Kündigung ist wirksam. Wiederholte Verspätungen trotz mehrfacher Abmahnungen sind ein wichtiger Grund (§ 22 (2) Nr. 1 BBiG). Die Kündigung erfolgt schriftlich und innerhalb von zwei Wochen (§ 22 (4)). Im Kündigungsschreiben müssen die Gründe stehen (§ 22 (3)).</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 6 · Dennis</span>سرقة، لكن المدير ينتظر شهراً</h4>
+    <p class="qd">Dennis wird von seinem Ausbilder beim Diebstahl von Ersatzteilen erwischt. Da in seinem Ausbildungsbetrieb derzeit viele Beschäftigte erkrankt sind, wartet der Geschäftsführer mit der Kündigung von Dennis jedoch noch einen Monat, bis alle Beschäftigten wieder arbeitsfähig sind.</p>
+    <p>دينيس ضُبط في <bdi>Diebstahl</bdi>. المدير ينتظر <bdi>einen Monat</bdi> قبل الفسخ.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">غير نافذ</span> السرقة سبب مهمّ، لكن مهلة الأسبوعين انتهت.</p>
+    <p class="de">Diebstahl ist ein wichtiger Grund. Die Kündigung ist aber unwirksam, weil der Geschäftsführer zu lange gewartet hat. Gemäß § 22 (4) BBiG ist die Kündigung unwirksam, wenn die Tatsachen dem Kündigenden länger als zwei Wochen bekannt sind.</p>
+    </details></div>
+
+  <div class="case"><h4><span class="k">Fall 7 · Jana</span>رسبت وتريد الاستمرار حتى امتحان الإعادة</h4>
+    <p class="qd">Jana erfährt am 15.07.2029 von der Prüfungskommission, dass sie ihre Abschlussprüfung nicht bestanden hat. Für den Geschäftsführer ihres Ausbildungsbetriebs ist damit das Ausbildungsverhältnis von Jana wie im Ausbildungsvertrag vereinbart am 31.07.2029 beendet. Jana möchte ihre Ausbildung allerdings gerne solange in diesem Betrieb fortsetzen, bis sie die Wiederholungsprüfung am 03.12.2029 bzw. (im Falle eines erneuten Nicht-Bestehens) am 16.05.2030 absolvieren kann.</p>
+    <p>يانا علمت في <bdi>15.07.2029</bdi> أنها رسبت. المدير يقول إنّ التدريب ينتهي في <bdi>31.07.2029</bdi>. امتحانا الإعادة: <bdi>03.12.2029</bdi> ثم <bdi>16.05.2030</bdi>.</p>
+    <details open><summary>الحل</summary>
+    <p><span class="tag no">المدير غير محقّ</span> بطلب من يانا يُمدَّد التدريب حتى <bdi>03.12.2029</bdi>. إذا رسبت ثانيةً فلها امتحان ثالث، لكن الشركة عادةً غير ملزَمة بتمديد آخر.</p>
+    <p class="de">Der Geschäftsführer hat nicht recht. Gemäß § 21 (3) BBiG verlängert sich das Ausbildungsverhältnis auf Verlangen von Jana bis zur nächstmöglichen Wiederholungsprüfung am 03.12.2029, höchstens um ein Jahr. Besteht sie erneut nicht, hat sie ein Recht auf eine dritte Prüfung. Der Betrieb ist aber in der Regel nicht verpflichtet, das Ausbildungsverhältnis noch einmal zu verlängern.</p>
+    </details></div>
+
+  <h3>تمارين الدرس مع الحل (<bdi>Übungsaufgaben 1.4</bdi>)</h3>
+
+  <div class="case"><h4><span class="k">Aufgabe 1</span></h4>
+    <p class="de">Maria Münzer, 21 Jahre. Welche Aussage entspricht den Bestimmungen des Berufsbildungsgesetzes?</p>
+    <p>أيّ عبارة توافق القانون؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">4</span><bdi>Die Meier GmbH muss Frau Münzer am Ende der Ausbildung ein Zeugnis ausstellen.</bdi> — الشركة ملزَمة بإصدار شهادة. (الباقي خطأ: لا فسخ بلا سبب بعد التجربة، لا حقّ تلقائي بالتقصير، التدريب لا ينتهي «دائماً» في تاريخ العقد.)</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2a</span></h4>
+    <p class="de">Die Abschlussprüfung findet vor dem vertraglich vereinbarten Ende statt. Zu welchem Zeitpunkt endet das Ausbildungsverhältnis?</p>
+    <p>الامتحان قبل نهاية العقد. متى ينتهي التدريب؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">4</span><bdi>Mit der Bekanntgabe durch den Prüfungsausschuss, dass der Azubi die Abschlussprüfung bestanden hat</bdi></p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 2b</span></h4>
+    <p class="de">Wer stellt das Ergebnis der Abschlussprüfung fest?</p>
+    <p>من يحدّد نتيجة الامتحان النهائي؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">4</span><bdi>Der Prüfungsausschuss</bdi> — اللجنة كلها، وليس رئيسها وحده.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 3</span></h4>
+    <p class="de">Vergleichen Sie Ausbildungsvertrag und Arbeitsvertrag, indem Sie die Tabelle ausfüllen.</p>
+    <p>قارن عقد التدريب بعقد العمل في فترة التجربة.</p>
+    <details open><summary>الجواب</summary>
+    <div class="tbl"><table class="cmp">
+      <tr><th></th><th><bdi>Ausbildungsvertrag</bdi></th><th><bdi>Arbeitsvertrag</bdi></th></tr>
+      <tr><td><bdi>Probezeit – mindestens</bdi></td><td><bdi>1 Monat</bdi></td><td>لا حدّ أدنى</td></tr>
+      <tr><td><bdi>Probezeit – höchstens</bdi></td><td><bdi>4 Monate</bdi></td><td><bdi>6 Monate</bdi></td></tr>
+      <tr><td><bdi>Form der Kündigung</bdi></td><td><bdi>schriftlich</bdi></td><td><bdi>schriftlich</bdi></td></tr>
+      <tr><td><bdi>Angabe des Kündigungsgrunds</bdi></td><td><bdi>nicht erforderlich</bdi></td><td><bdi>nicht erforderlich</bdi></td></tr>
+      <tr><td><bdi>Dauer der Kündigungsfrist</bdi></td><td><bdi>keine (fristlos)</bdi></td><td><bdi>2 Wochen</bdi></td></tr>
+    </table></div>
+    <p class="small"><span class="tag nb">ملاحظة</span> عمود <bdi>Arbeitsvertrag</bdi> ليس في أوراق الدرس (هو من القانون المدني <bdi>BGB</bdi>). العمود المهمّ لك هو <bdi>Ausbildungsvertrag</bdi>.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 4a</span></h4>
+    <p class="de">Mit welcher Kündigungsfrist kann der Ausbildungsvertrag während der Probezeit gelöst werden?</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">5</span><bdi>Sofort, ohne Einhaltung einer Kündigungsfrist</bdi></p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 4b</span></h4>
+    <p class="de">Wie muss ein Berufsausbildungsverhältnis nach Ablauf der Probezeit gekündigt werden?</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">2</span><bdi>Schriftlich mit Angabe der Kündigungsgründe</bdi></p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 5</span></h4>
+    <p class="de">Stellen Sie fest, welche Regelung Herr Reichert im BBiG findet!</p>
+    <p>أيّ قاعدة موجودة في <bdi>BBiG</bdi>؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">4</span><bdi>Auf Antrag des Auszubildenden kann die Ausbildungsdauer verlängert werden, wenn die Verlängerung erforderlich ist, um das Ausbildungsziel zu erreichen.</bdi></p>
+    <p class="small">لماذا ليس 5؟ فيها كلمة <bdi>automatisch</bdi>. التمديد بعد الرسوب ليس تلقائياً، بل بطلب المتدرّب. ولماذا ليس 1؟ قاعدة الـ 12 ساعة راحة من <bdi>JArbSchG</bdi> لا من <bdi>BBiG</bdi>.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 6</span></h4>
+    <p class="de">Frank Maier (18 Jahre, 3. Ausbildungsjahr) kündigt am 1. August 2007 „zum heutigen Tage, weil ich mich ab 2. August in einem anderen Beruf ausbilden lassen will“. Entsprechen 1. Kündigungstermin und 2. Kündigungsgrund dem BBiG?</p>
+    <p>فرانك يفسخ «اليوم» لأنه يريد مهنة أخرى من الغد. هل الموعد والسبب قانونيان؟</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">1. Der Kündigungstermin entspricht nicht dem BBiG. Bei einem Berufswechsel muss Frank eine Kündigungsfrist von vier Wochen einhalten (§ 22 (2) Nr. 2). Das Ausbildungsverhältnis endet frühestens am 29. August 2007.<br>2. Der Kündigungsgrund entspricht dem BBiG. Der Wechsel in einen anderen Ausbildungsberuf ist ein zulässiger Grund, und Frank hat schriftlich mit Angabe des Grundes gekündigt.</p>
+    <p class="tr">1. الموعد غير قانوني: يجب الالتزام بمهلة 4 أسابيع. 2. السبب قانوني: تغيير المهنة سبب مسموح.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 7</span></h4>
+    <p class="de">Der Ausbildungsvertrag endet am 31.08.2020. Herr Tillmann besteht am 25.06.2020 die Abschlussprüfung; das Zeugnis wird am 15.07.2020 zugestellt. Zu welchem Datum kann sein Arbeitsverhältnis bei einem neuen Arbeitgeber frühestens beginnen?</p>
+    <p>ينجح في <bdi>25.06.2020</bdi> ويُبلَّغ بالنتيجة في اليوم نفسه. متى يستطيع أن يبدأ عملاً جديداً؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">2</span><bdi>26.06.2020</bdi> — التدريب ينتهي يوم إعلان النتيجة (<bdi>25.06.</bdi>)، فالعمل الجديد يبدأ في اليوم التالي. تاريخ وصول الشهادة غير مهمّ.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 8</span></h4>
+    <p class="de">Welche Formulierung macht ein einfaches Ausbildungszeugnis zu einem qualifizierten Ausbildungszeugnis?</p>
+    <p>أيّ جملة تحوّل الشهادة البسيطة إلى مفصّلة؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">4</span><bdi>Herr Mayer trat gegenüber Führungskräften und Kunden zuvorkommend und höflich auf.</bdi> — هذه جملة عن <b>السلوك</b> (<bdi>Verhalten</bdi>).</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 9a</span></h4>
+    <p class="de">Ein Auszubildender möchte nach Bestehen der Abschlussprüfung den Betrieb wechseln. Welche Aussage ist richtig?</p>
+    <p>متدرّب يريد تغيير الشركة بعد النجاح. أيّ عبارة صحيحة؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">5</span><bdi>… Eine Kündigung ist nicht erforderlich, da das Berufsausbildungsverhältnis mit dem Bestehen der Abschlussprüfung automatisch beendet wird.</bdi> — لا حاجة لفسخ، التدريب ينتهي تلقائياً بالنجاح.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 9b</span></h4>
+    <p class="de">Welche Angabe ist nur auf Verlangen des Auszubildenden in das Zeugnis aufzunehmen?</p>
+    <p>أيّ معلومة تُكتب في الشهادة فقط بطلب المتدرّب؟</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">1</span><bdi>Verhalten des Auszubildenden</bdi></p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 10</span></h4>
+    <p class="de">Geben Sie für beide Varianten die Inhalte an, die das Zeugnis enthalten darf.</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">Einfaches Zeugnis: Art, Dauer und Ziel der Berufsausbildung sowie die erworbenen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten.<br>Qualifiziertes Zeugnis: zusätzlich Angaben über Verhalten und Leistung (auf Verlangen des Auszubildenden).</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 11</span></h4>
+    <p class="de">Leon Schmidt (Ausbildungsbeginn 01.08.2023) kündigt am 21.04.2024 fristlos, weil ihm der Beruf nicht gefällt und er im nächsten Monat eine andere Ausbildung beginnt. Ist die Kündigung rechtswirksam?</p>
+    <details open><summary>الجواب</summary><p><span class="tag ok">1</span><bdi>Nein, weil Herr Schmidt nicht die gesetzliche Kündigungsfrist von 4 Wochen eingehalten hat.</bdi> — فترة التجربة انتهت منذ زمن، وتغيير المهنة يحتاج مهلة 4 أسابيع.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 12</span></h4>
+    <p class="de">Ausbildungsvertrag bis 31. März 2003. Am 28. Februar 2003 besteht Hans Müller die Prüfung. Drei Monate vor Ende der Ausbildung hat er mit dem Ausbildenden ein Arbeitsverhältnis vereinbart. 1. Ab wann hat er Anspruch auf Facharbeiterlohn? 2. Ist die Vereinbarung gültig?</p>
+    <p>1. من أيّ تاريخ يستحقّ أجر العامل المختصّ؟ 2. هل الاتفاق على عقد العمل صحيح؟</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">1. Ab dem 1. März 2003. Das Ausbildungsverhältnis endet am 28. Februar 2003 mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss (§ 21 (2) BBiG). Danach arbeitet er als Facharbeiter.<br>2. Ja, die Vereinbarung ist gültig. Sie wurde innerhalb der letzten sechs Monate des Ausbildungsverhältnisses getroffen (§ 12 (1) Satz 2 BBiG).</p>
+    <p class="tr">1. من 1 آذار 2003، لأنّ التدريب انتهى يوم إعلان النتيجة. 2. نعم، لأنه تمّ في آخر 6 أشهر من التدريب.</p></details></div>
+
+  <div class="case"><h4><span class="k">Aufgabe 13</span></h4>
+    <p class="de">Anna Klein hat die Abschlussprüfung nicht bestanden. 1. Nennen Sie zwei Gründe, die eine Verlängerung der Ausbildungszeit zulassen. 2. Wer darf den Antrag stellen? 3. Ist eine Kürzung der Vergütung um 15 Prozent zulässig?</p>
+    <p>1. سببان يسمحان بالتمديد. 2. من يقدّم الطلب؟ 3. هل يجوز تخفيض الأجر 15٪؟</p>
+    <details open><summary>الجواب</summary>
+    <p class="de">1. Erstens: Die Abschlussprüfung wurde nicht bestanden (§ 21 (3) BBiG). Zweitens: In Ausnahmefällen, wenn die Verlängerung erforderlich ist, um das Ausbildungsziel zu erreichen, z. B. bei längerer Krankheit (§ 8 (2) BBiG).<br>2. Die Auszubildende (Anna Klein).<br>3. Nein. Gemäß § 17 (1) BBiG muss die Vergütung angemessen sein und mit fortschreitender Ausbildung ansteigen; eine Kürzung ist nicht zulässig. Anna kann für die Zeit der Verlängerung aber auch keine höhere Vergütung verlangen.</p>
+    <p class="tr">1. الرسوب في الامتحان، أو حالة استثنائية يكون فيها التمديد ضرورياً لبلوغ الهدف (مثل مرض طويل). 2. المتدرّبة نفسها. 3. لا يجوز التخفيض، لكنها أيضاً لا تستطيع طلب أجر أعلى في فترة التمديد (تبقى على أجر السنة الأخيرة).</p></details></div>
+</section>
+
+<!-- ======================= NUMBERS ======================= -->
+<section id="num">
+  <h2><span class="n">B</span> ورقة الأرقام والمواد <bdi>Zahlen und Paragraphen auf einen Blick</bdi></h2>
+  <p>راجع هذه الصفحة في آخر يوم قبل الامتحان.</p>
+
+  <h3>كل الأرقام</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الرقم</th><th>ماذا يعني</th><th>المادة</th></tr>
+    <tr><td><bdi>2 – 3 Jahre</bdi></td><td>مدة التدريب</td><td><bdi>§ 5 BBiG</bdi></td></tr>
+    <tr><td><bdi>1 – 4 Monate</bdi></td><td>فترة التجربة</td><td><bdi>§ 20 BBiG</bdi></td></tr>
+    <tr><td><bdi>mindestens jährlich</bdi></td><td>ارتفاع الأجر</td><td><bdi>§ 17 BBiG</bdi></td></tr>
+    <tr><td><bdi>724 € · +18 % · +35 % · +40 %</bdi></td><td>الحدّ الأدنى للأجر 2026 (السنة 1، 2، 3، 4)</td><td><bdi>§ 17 BBiG</bdi></td></tr>
+    <tr><td><bdi>letzter Arbeitstag des Monats</bdi></td><td>آخر موعد لدفع الأجر</td><td><bdi>§ 18 BBiG</bdi></td></tr>
+    <tr><td><bdi>6 / 12 Monate</bdi></td><td>تقصير المدة: شهادة الصف العاشر / الشهادة الثانوية، العمر فوق 21، تدريب سابق</td><td><bdi>§ 8 BBiG</bdi></td></tr>
+    <tr><td><bdi>letzte 6 Monate</bdi></td><td>متى يجوز الاتفاق على عقد عمل بعد التدريب</td><td><bdi>§ 12 BBiG</bdi></td></tr>
+    <tr><td><bdi>mehr als 5 Unterrichtsstunden</bdi></td><td>يوم مدرسة لا عمل بعده (مرة في الأسبوع)</td><td><bdi>§ 15 BBiG, § 9 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>vor 9 Uhr</bdi></td><td>درس يبدأ قبل 9: لا عمل قبله</td><td><bdi>§ 15 BBiG, § 9 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>2 Wochen</bdi></td><td>مهلة الفسخ لسبب مهمّ بعد معرفة السبب</td><td><bdi>§ 22 (4) BBiG</bdi></td></tr>
+    <tr><td><bdi>4 Wochen</bdi></td><td>مهلة فسخ المتدرّب عند ترك التدريب أو تغيير المهنة</td><td><bdi>§ 22 (2) BBiG</bdi></td></tr>
+    <tr><td><bdi>höchstens 1 Jahr</bdi></td><td>التمديد بعد الرسوب</td><td><bdi>§ 21 (3) BBiG</bdi></td></tr>
+    <tr><td><bdi>letzte 12 Monate · Note 2,49</bdi></td><td>القبول المبكر في الامتحان</td><td><bdi>§ 45 BBiG</bdi></td></tr>
+    <tr><td><bdi>2 Monate</bdi></td><td>التدريب ينتهي في موعد لا يتأخر عن شهرين بعد الامتحان (شرط القبول)</td><td></td></tr>
+    <tr><td><bdi>325</bdi></td><td>عدد المهن التدريبية المعترف بها</td><td></td></tr>
+    <tr><td><bdi>unter 15 / 15 – 17</bdi></td><td>طفل / يافع</td><td><bdi>§ 2 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>8 h · 40 h · 5 Tage</bdi></td><td>وقت العمل اليومي والأسبوعي وأيام العمل لليافعين</td><td><bdi>§ 8, § 15 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>8,5 h</bdi></td><td>استثناء إذا كان يوم آخر أقصر من 8 ساعات</td><td><bdi>§ 8 (2a) JArbSchG</bdi></td></tr>
+    <tr><td><bdi>10 h</bdi></td><td>الحدّ الأقصى للوردية</td><td><bdi>§ 12 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>4,5 h</bdi></td><td>أقصى عمل متواصل بدون استراحة</td><td><bdi>§ 11 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>30 min / 60 min</bdi></td><td>استراحة عند عمل أكثر من 4,5 ساعات / أكثر من 6 ساعات</td><td><bdi>§ 11 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>15 min</bdi></td><td>أقصر استراحة تُحسب استراحة</td><td><bdi>§ 11 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>12 h</bdi></td><td>الراحة اليومية بين يومَي عمل</td><td><bdi>§ 13 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>6 – 20 Uhr</bdi></td><td>الوقت المسموح للعمل (خارجه راحة الليل)</td><td><bdi>§ 14 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>30 / 27 / 25 Werktage</bdi></td><td>الإجازة: لم يبلغ 16 / 17 / 18 في أول السنة</td><td><bdi>§ 19 JArbSchG</bdi></td></tr>
+    <tr><td><bdi>24 Werktage</bdi></td><td>الحدّ الأدنى لإجازة البالغين</td><td><bdi>Bundesurlaubsgesetz</bdi></td></tr>
+    <tr><td><bdi>14 Monate / 1 Jahr</bdi></td><td>الفحص الطبي الأول / فحص المتابعة</td><td><bdi>§ 32, § 33 JArbSchG</bdi></td></tr>
+  </table></div>
+
+  <h3>أين أجد ماذا في القانون؟</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th><bdi>BBiG</bdi></th><th>الموضوع</th></tr>
+    <tr><td>§ 5</td><td>محتوى <bdi>Ausbildungsordnung</bdi> ومدة التدريب</td></tr>
+    <tr><td>§ 8</td><td>تقصير وتمديد مدة التدريب</td></tr>
+    <tr><td>§ 10, § 11</td><td>العقد ومحتواه الإلزامي (12 نقطة)</td></tr>
+    <tr><td>§ 12</td><td>الاتفاقات الباطلة</td></tr>
+    <tr><td>§ 13</td><td>واجبات المتدرّب</td></tr>
+    <tr><td>§ 14</td><td>واجبات صاحب التدريب</td></tr>
+    <tr><td>§ 15</td><td>الإعفاء للمدرسة والامتحان واحتساب الوقت</td></tr>
+    <tr><td>§ 16</td><td>الشهادة</td></tr>
+    <tr><td>§ 17, § 18</td><td>الأجر وموعد دفعه</td></tr>
+    <tr><td>§ 20</td><td>فترة التجربة</td></tr>
+    <tr><td>§ 21</td><td>انتهاء التدريب</td></tr>
+    <tr><td>§ 22</td><td>الفسخ</td></tr>
+    <tr><td>§ 23</td><td>التعويض عند الإنهاء المبكر</td></tr>
+    <tr><td>§ 45</td><td>القبول المبكر في الامتحان</td></tr>
+  </table></div>
+  <div class="tbl"><table class="voc">
+    <tr><th><bdi>JArbSchG</bdi></th><th>الموضوع</th></tr>
+    <tr><td>§ 1, § 2</td><td>على من يطبَّق القانون؛ طفل ويافع</td></tr>
+    <tr><td>§ 4</td><td>تعريف وقت العمل ووقت الوردية؛ جمع الأوقات عند عدة أصحاب عمل</td></tr>
+    <tr><td>§ 8</td><td>مدة وقت العمل</td></tr>
+    <tr><td>§ 9, § 10</td><td>المدرسة المهنية والامتحانات</td></tr>
+    <tr><td>§ 11</td><td>الاستراحات</td></tr>
+    <tr><td>§ 12, § 13</td><td>وقت الوردية والراحة اليومية</td></tr>
+    <tr><td>§ 14</td><td>راحة الليل</td></tr>
+    <tr><td>§ 15, § 16, § 17</td><td>أسبوع الخمسة أيام، السبت، الأحد</td></tr>
+    <tr><td>§ 19</td><td>الإجازة</td></tr>
+    <tr><td>§ 22, § 23</td><td>الأعمال الخطيرة والعمل بالقطعة</td></tr>
+    <tr><td>§ 32, § 33</td><td>الفحوص الطبية</td></tr>
+  </table></div>
+
+  <div class="box idea">
+    <b class="lbl">في قاعة الامتحان</b>
+    <ol>
+      <li>اقرأ فعل السؤال أولاً (<bdi>Nenne, Begründe, Bewerte …</bdi>) لتعرف كم تكتب.</li>
+      <li>في حالات الفسخ اسأل نفسك أربعة أسئلة بالترتيب: هل نحن في فترة التجربة؟ هل الفسخ كتابي؟ هل ذُكر السبب؟ هل المهلة صحيحة؟</li>
+      <li>في حالات الإجازة: احسب العمر في <bdi>1. Januar</bdi> من كل سنة، ثم طبّق التناسب إذا لم تكن السنة كاملة.</li>
+      <li>في حالات وقت العمل: احسب <bdi>Arbeitszeit</bdi> ثم <bdi>Pause</bdi> ثم <bdi>Schichtzeit</bdi> لكل يوم.</li>
+      <li>اكتب دائماً رقم المادة في جوابك: <bdi>Gemäß § … BBiG …</bdi></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= FINAL TEST ======================= -->
+<section id="test">
+  <h2><span class="n">C</span> اختبر نفسك <bdi>Selbsttest</bdi></h2>
+  <p>أجب بصوت عالٍ أو على ورقة بالألمانية، ثم اضغط «الجواب».</p>
+
+  <div class="case"><p class="de">1. Wie lange dauert die Probezeit?</p>
+    <details><summary>الجواب</summary><p class="de">Mindestens einen Monat und höchstens vier Monate (§ 20 BBiG).</p></details></div>
+  <div class="case"><p class="de">2. Wer überwacht die betriebliche Berufsausbildung?</p>
+    <details><summary>الجواب</summary><p class="de">Die zuständige Stelle (IHK oder Handwerkskammer).</p></details></div>
+  <div class="case"><p class="de">3. Wer überwacht die Einhaltung des Jugendarbeitsschutzgesetzes?</p>
+    <details><summary>الجواب</summary><p class="de">Das Gewerbeaufsichtsamt.</p></details></div>
+  <div class="case"><p class="de">4. Welche Eignung braucht ein Ausbilder?</p>
+    <details><summary>الجواب</summary><p class="de">Die persönliche und die fachliche Eignung.</p></details></div>
+  <div class="case"><p class="de">5. Nenne die fünf Inhalte einer Ausbildungsordnung.</p>
+    <details><summary>الجواب</summary><p class="de">Bezeichnung des Ausbildungsberufs, Dauer der Ausbildung, Ausbildungsberufsbild, Ausbildungsrahmenplan, Prüfungsanforderungen.</p></details></div>
+  <div class="case"><p class="de">6. Was ist der Unterschied zwischen Ausbildungsrahmenplan und betrieblichem Ausbildungsplan?</p>
+    <details><summary>الجواب</summary><p class="de">Der Ausbildungsrahmenplan gilt für alle Betriebe und nennt die Mindestinhalte. Der betriebliche Ausbildungsplan wird vom Betrieb auf dieser Grundlage erstellt und zeigt den tatsächlichen Ablauf im Betrieb.</p></details></div>
+  <div class="case"><p class="de">7. Wer finanziert die Ausbildung im Betrieb und wer die Berufsschule?</p>
+    <details><summary>الجواب</summary><p class="de">Der Ausbildungsbetrieb finanziert die betriebliche Ausbildung, die öffentliche Hand (Bundesländer, Kommunen) die Berufsschule.</p></details></div>
+  <div class="case"><p class="de">8. Bis wann muss die Ausbildungsvergütung gezahlt werden? Wie oft muss sie steigen?</p>
+    <details><summary>الجواب</summary><p class="de">Spätestens am letzten Arbeitstag des Monats. Sie muss mindestens jährlich ansteigen.</p></details></div>
+  <div class="case"><p class="de">9. Darf im Ausbildungsvertrag eine Vertragsstrafe vereinbart werden?</p>
+    <details><summary>الجواب</summary><p class="de">Nein. Diese Vereinbarung ist nichtig (§ 12 (2) Nr. 2 BBiG).</p></details></div>
+  <div class="case"><p class="de">10. Wann darf ein Arbeitsvertrag für die Zeit nach der Ausbildung vereinbart werden?</p>
+    <details><summary>الجواب</summary><p class="de">Erst in den letzten sechs Monaten des Ausbildungsverhältnisses (§ 12 (1) BBiG).</p></details></div>
+  <div class="case"><p class="de">11. Nenne drei Pflichten des Auszubildenden.</p>
+    <details><summary>الجواب</summary><p class="de">Lernpflicht, Weisungen folgen, Ausbildungsnachweis führen (auch: Aufgaben sorgfältig ausführen, Stillschweigen wahren, Berufsschule besuchen).</p></details></div>
+  <div class="case"><p class="de">12. Nenne drei Pflichten des Ausbildenden.</p>
+    <details><summary>الجواب</summary><p class="de">Ausbildungspflicht, Ausbildungsmittel kostenlos zur Verfügung stellen, Freistellung für die Berufsschule (auch: Vergütung zahlen, Fürsorgepflicht, Zeugnis ausstellen).</p></details></div>
+  <div class="case"><p class="de">13. Ein Azubi hat am Montag sieben Unterrichtsstunden. Darf er danach noch im Betrieb arbeiten?</p>
+    <details><summary>الجواب</summary><p class="de">Nein. An einem Berufsschultag mit mehr als fünf Unterrichtsstunden darf er einmal in der Woche nicht mehr beschäftigt werden (§ 15 BBiG / § 9 JArbSchG).</p></details></div>
+  <div class="case"><p class="de">14. Eine Auszubildende ist am 1. Januar 16 Jahre alt. Wie viel Urlaub bekommt sie in diesem Jahr mindestens?</p>
+    <details><summary>الجواب</summary><p class="de">27 Werktage, weil sie zu Beginn des Kalenderjahres noch nicht 17 Jahre alt ist (§ 19 JArbSchG).</p></details></div>
+  <div class="case"><p class="de">15. Ein Jugendlicher arbeitet sieben Stunden. Wie lange muss die Pause mindestens sein?</p>
+    <details><summary>الجواب</summary><p class="de">60 Minuten, weil die Arbeitszeit mehr als sechs Stunden beträgt (§ 11 JArbSchG).</p></details></div>
+  <div class="case"><p class="de">16. In welcher Zeit dürfen Jugendliche arbeiten?</p>
+    <details><summary>الجواب</summary><p class="de">Nur in der Zeit von 6 bis 20 Uhr (§ 14 JArbSchG).</p></details></div>
+  <div class="case"><p class="de">17. Wie kann der Betrieb nach der Probezeit kündigen?</p>
+    <details><summary>الجواب</summary><p class="de">Nur aus einem wichtigen Grund, fristlos, schriftlich, mit Angabe der Gründe und innerhalb von zwei Wochen (§ 22 BBiG).</p></details></div>
+  <div class="case"><p class="de">18. Eine Auszubildende will nach der Probezeit den Beruf wechseln. Wie muss sie kündigen?</p>
+    <details><summary>الجواب</summary><p class="de">Schriftlich, mit Angabe der Gründe und mit einer Kündigungsfrist von vier Wochen (§ 22 (2) Nr. 2 BBiG).</p></details></div>
+  <div class="case"><p class="de">19. Wann endet die Ausbildung, wenn die Abschlussprüfung vor dem Vertragsende bestanden wird?</p>
+    <details><summary>الجواب</summary><p class="de">Mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss (§ 21 (2) BBiG).</p></details></div>
+  <div class="case"><p class="de">20. Was passiert, wenn die Abschlussprüfung nicht bestanden wird?</p>
+    <details><summary>الجواب</summary><p class="de">Auf Verlangen des Auszubildenden verlängert sich das Ausbildungsverhältnis bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr (§ 21 (3) BBiG).</p></details></div>
+  <div class="case"><p class="de">21. Was steht in einem qualifizierten Zeugnis zusätzlich?</p>
+    <details><summary>الجواب</summary><p class="de">Angaben über Verhalten und Leistung – nur auf Verlangen des Auszubildenden.</p></details></div>
+  <div class="case"><p class="de">22. Nenne die vier Voraussetzungen für die Zulassung zur Abschlussprüfung.</p>
+    <details><summary>الجواب</summary><p class="de">Eintragung in das Verzeichnis der Berufsausbildungsverhältnisse, Ausbildungsdauer zurückgelegt, Ausbildungsnachweise geführt, Teilnahme an der Zwischenprüfung bzw. an Teil 1 der Abschlussprüfung.</p></details></div>
+
+  <footer>
+    هذا الملف مبني على أوراق الدرس <bdi>1.1 – 1.4</bdi> (<bdi>Übersichten, Arbeitsaufträge, Übungsaufgaben</bdi>). الحلول من إعدادي وليست حلول المعلّم الرسمية؛ النقاط المعلَّمة بـ «تأكّد من حلّ المعلّم» قارنها بما حُلّ في الصف.
+  </footer>
+</section>
+
+</div>
+<script>
+(function(){
+  document.querySelectorAll('bdi,.de,.qd,.voc td:first-child').forEach(function(e){e.lang='de';});
+  var btn=document.getElementById('mode'),hidden=false;
+  function all(open){document.querySelectorAll('details').forEach(function(d){d.open=open;});}
+  btn.addEventListener('click',function(){
+    hidden=!hidden;all(!hidden);
+    btn.textContent=hidden?'وضع الدراسة: أظهر الحلول':'وضع الاختبار: أخفِ الحلول';
+  });
+  window.addEventListener('beforeprint',function(){all(true);});
+})();
+</script>
+</body>
+</html>
