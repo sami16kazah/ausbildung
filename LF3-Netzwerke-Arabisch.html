@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LF3 Netzwerke – شرح بالعربية</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <a class="back" href="index.html">→ كل الدروس</a>
+  <p class="kick">LF 3 · TBSSI26A · Clients in Netzwerke einbinden</p>
+  <h1>الشبكات من الصفر – <bdi>LF 3</bdi></h1>
+  <p class="sub">شرح بسيط جداً بالعربية لكل مادة <bdi>Klausur 1</bdi>: الدروس <bdi>LS 3.1 – 3.3</bdi> ووحدات <bdi>NetAcad</bdi> من 1 إلى 10. كل مصطلح مكتوب بالألمانية مع الترجمة، والمثال طوال الصفحة هو مكتب الضرائب <bdi>Kanzlei Rheinblick</bdi>.</p>
+  <span class="when">Klausur 1: الاثنين 01.02.2027</span>
+  <div class="prog"><i></i></div><div class="prog-l"></div>
+</header>
+
+<nav class="top" aria-label="الدروس">
+  <a href="#l0">الامتحان</a>
+  <a href="#l1">1 الشبكة</a>
+  <a href="#l2">2 مخطط الشبكة</a>
+  <a href="#l3">3 Cisco IOS</a>
+  <a href="#l4">4 إعداد PC</a>
+  <a href="#l5">5 الطبقات</a>
+  <a href="#l6">6 LS 3.2</a>
+  <a href="#l7">7 الراوتر</a>
+  <a href="#l8">8 Packet Tracer</a>
+  <a href="#l9">9 لغة الامتحان</a>
+  <a href="#test">اختبار</a>
+  <a href="#karten">بطاقات</a>
+</nav>
+
+<!-- ===================== 0 ===================== -->
+<section id="l0">
+  <h2><span class="n">0</span>كيف يبدو الامتحان؟<bdi>Klausur 1 · 90 Minuten</bdi></h2>
+  <div class="trio">
+    <div><b class="big"><bdi>Teil A</bdi> · 45 دقيقة</b>اختبار في <bdi>Moodle</bdi>: أسئلة اختيار من متعدد، صح/خطأ، مطابقة، ملء فراغ. كل الأسئلة بالألمانية.</div>
+    <div><b class="big"><bdi>Teil B</bdi> · 45 دقيقة</b>نشاط عملي في <bdi>Packet Tracer</bdi>: توصيل الكابلات، ضبط السويتش أو الراوتر، إعطاء الأجهزة عناوين، ثم الاختبار بـ <code>ping</code>.</div>
+    <div><b class="big">المادة</b><bdi>LS 3.1</bdi> و <bdi>LS 3.2</bdi> و <bdi>LS 3.3</bdi> + وحدات <bdi>NetAcad ITN</bdi> من 1 إلى 10.</div>
+  </div>
+  <div class="box mem"><span class="lbl">نصيحة مهمة جداً</span>
+    ورقة <bdi>„Cisco-Befehle auf einen Blick“</bdi> من <bdi>Moodle</bdi> مسموحة في الامتحان إذا طبعتها وكتبت اسمك عليها <b>بدون</b> أي ملاحظات إضافية. اطبعها وتدرّب بها من الآن.
+  </div>
+  <div class="box idea"><span class="lbl">كيف تدرس هذه الصفحة؟</span>
+    اقرأ درساً واحداً، ثم اضغط زر «فهمته» في آخره. في النهاية حلّ <a href="#test">الاختبار</a> وراجع <a href="#karten">البطاقات</a> كل يوم 10 دقائق. الوحدات 4 إلى 7 مشروحة بالتفصيل في صفحة <a href="NetAcad-Module-4-7-Arabisch.html"><bdi>NetAcad Module 4–7</bdi></a>.
+  </div>
+</section>
+
+<!-- ===================== 1 ===================== -->
+<section id="l1">
+  <h2><span class="n">1</span>ما هي الشبكة؟<bdi>Was ist ein Netzwerk? · NetAcad Modul 1</bdi></h2>
+  <p>الشبكة هي أجهزة متصلة ببعضها لكي تتبادل البيانات. مثال من المكتب: الموظف يطبع رسالة، فتذهب البيانات من الكمبيوتر عبر الكابل والسويتش إلى الطابعة.</p>
+  <div class="de">Ein Netzwerk besteht aus Geräten, die miteinander verbunden sind, um Daten auszutauschen.</div>
+  <div class="tr">الشبكة تتكون من أجهزة متصلة ببعضها لتبادل البيانات.</div>
+
+  <h3>الأجهزة التي يجب أن تعرفها</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>الجهاز بالألمانية</th><th>ماذا يفعل؟</th><th>تشبيه من الحياة</th></tr>
+    <tr><td>der PC / der Laptop</td><td>جهاز عمل الموظف</td><td>شخص يكتب الرسائل ويستقبلها</td></tr>
+    <tr><td>der Server</td><td>يحفظ الملفات والبرامج للجميع</td><td>الأرشيف المشترك</td></tr>
+    <tr><td>das MFP (Multifunktionsgerät)</td><td>طابعة + ماسح ضوئي + ناسخة في جهاز واحد</td><td>—</td></tr>
+    <tr><td>der Switch</td><td>يربط الأجهزة في <b>نفس</b> الشبكة، ويرسل كل رسالة للجهاز الصحيح فقط</td><td>ساعي بريد ذكي</td></tr>
+    <tr><td>der Hub</td><td>جهاز قديم، يرسل كل رسالة لكل الأجهزة</td><td>مكبّر صوت في الممر</td></tr>
+    <tr><td>der Router</td><td>يربط شبكتك بشبكات <b>أخرى</b>، مثل الإنترنت</td><td>بوابة المدينة</td></tr>
+    <tr><td>der Access Point (AP)</td><td>يعطي شبكة لاسلكية <bdi>WLAN</bdi> (بدون كابل)</td><td>—</td></tr>
+  </table></div>
+
+  <h3>نوعان من الأجهزة</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>Endgerät</bdi> (جهاز طرفي)</th><th><bdi>Zwischengerät</bdi> (جهاز وسيط)</th></tr>
+    <tr><td>الإنجليزية</td><td><bdi>end device</bdi></td><td><bdi>intermediary device</bdi></td></tr>
+    <tr><td>المعنى</td><td>بداية الرسالة أو نهايتها</td><td>يمرر الرسالة في الطريق</td></tr>
+    <tr><td>أمثلة</td><td><bdi>PC, Laptop, Server, Drucker, Smartphone</bdi></td><td><bdi>Switch, Router, Access Point, Firewall</bdi></td></tr>
+  </table></div>
+  <p>والطريق نفسه اسمه <bdi>das Medium</bdi> (الوسط): كابل نحاس <bdi>Kupfer</bdi>، أو ألياف ضوئية <bdi>Glasfaser</bdi>، أو موجات راديو <bdi>Funk (WLAN)</bdi>.</p>
+
+  <h3>من يخدم من؟</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>Client-Server</bdi></th><th><bdi>Peer-to-Peer (P2P)</bdi></th></tr>
+    <tr><td>الفكرة</td><td>الـ <bdi>Client</bdi> يطلب، والـ <bdi>Server</bdi> يجيب</td><td>كل جهاز يطلب ويخدم في نفس الوقت</td></tr>
+    <tr><td>مثال</td><td>كل الموظفين يفتحون ملفاتهم من <bdi>Server-Kanzlei</bdi></td><td>جهازان في البيت يتشاركان مجلداً</td></tr>
+    <tr><td>مميزات</td><td>آمن، منظم، يكبر بسهولة</td><td>رخيص وسهل</td></tr>
+    <tr><td>عيوب</td><td>أغلى، يحتاج خادماً</td><td>غير آمن، لا يصلح لشبكة كبيرة</td></tr>
+  </table></div>
+
+  <h3>أحجام الشبكات</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>LAN (Local Area Network)</td><td>شبكة محلية: مبنى واحد أو شركة واحدة. مثال: شبكة الـ <bdi>Kanzlei</bdi>.</td></tr>
+    <tr><td>WAN (Wide Area Network)</td><td>شبكة واسعة: تربط أماكن بعيدة، عادة عبر مزوّد خدمة <bdi>Provider</bdi>.</td></tr>
+    <tr><td>das Internet</td><td>شبكة الشبكات: ملايين الشبكات متصلة ببعضها.</td></tr>
+    <tr><td>das Intranet</td><td>شبكة داخلية خاصة بالشركة فقط.</td></tr>
+  </table></div>
+
+  <h3>أربع صفات لشبكة جيدة</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>المعنى</th></tr>
+    <tr><td>die Fehlertoleranz</td><td>تحمّل الأعطال: إذا انقطع طريق، تجد البيانات طريقاً آخر.</td></tr>
+    <tr><td>die Skalierbarkeit</td><td>قابلية التوسّع: الشبكة تكبر بسهولة بدون أن تبطؤ.</td></tr>
+    <tr><td>die Dienstgüte (QoS)</td><td>جودة الخدمة: الأشياء المهمة (مثل الهاتف والفيديو) تأخذ الأولوية.</td></tr>
+    <tr><td>die Sicherheit</td><td>الأمان: فقط المسموح لهم يصلون إلى البيانات.</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="l1"></button>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section id="l2">
+  <h2><span class="n">2</span>رسم مخطط الشبكة<bdi>Netzplan erfassen · LS 3.1 Auftrag 1</bdi></h2>
+  <p>القصة: مكتب <bdi>Kanzlei Rheinblick</bdi> عنده شبكة، لكن لا أحد وثّقها. مهمتك الأولى: اكتشف ما هو موجود وارسمه.</p>
+  <div class="de">Der Netzplan ist die Landkarte des Netzwerks.</div>
+  <div class="tr">مخطط الشبكة هو خريطة الشبكة.</div>
+
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>logischer Netzplan</bdi></th><th><bdi>physischer Netzplan</bdi></th></tr>
+    <tr><td>يُظهر</td><td>الأجهزة، عناوين <bdi>IP</bdi>، المنافذ، كيف تمر البيانات</td><td>أين يقف كل جهاز فعلاً: الغرفة، الطابق، الخزانة، طريق الكابل</td></tr>
+    <tr><td>سؤاله</td><td>من متصل بمن؟ بأي عنوان؟</td><td>أين هو؟ كم طول الكابل؟</td></tr>
+    <tr><td>بالإنجليزية</td><td><bdi>logical topology</bdi></td><td><bdi>physical topology</bdi></td></tr>
+  </table></div>
+
+  <h3>الرموز في المخطط</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>Router</td><td>دائرة عليها أسهم</td></tr>
+    <tr><td>Switch</td><td>مستطيل مسطح عليه أسهم</td></tr>
+    <tr><td>Wolke (Cloud)</td><td>غيمة = الإنترنت أو شبكة غير معروفة</td></tr>
+    <tr><td>Blitz-Linie</td><td>خط على شكل برق = وصلة <bdi>WAN</bdi></td></tr>
+    <tr><td>durchgezogene Linie</td><td>خط متصل = كابل <bdi>Ethernet</bdi></td></tr>
+  </table></div>
+
+  <h3>ثلاثة جداول تكتبها</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>الجدول</th><th>ماذا فيه؟</th></tr>
+    <tr><td>die Geräteliste</td><td>قائمة الأجهزة: الاسم، النوع، المكان. مثال: <bdi>SW-EG · Switch · Technikschrank EG</bdi></td></tr>
+    <tr><td>die Adresstabelle</td><td>جدول العناوين: الجهاز، المنفذ <bdi>Schnittstelle</bdi>، عنوان <bdi>IP</bdi>، قناع الشبكة <bdi>Subnetzmaske</bdi>، البوابة <bdi>Default Gateway</bdi></td></tr>
+    <tr><td>die Porttabelle</td><td>جدول المنافذ: أي جهاز موصول بأي منفذ في السويتش. مثال: <bdi>SW-EG Fa0/4 → PC-Neu3</bdi></td></tr>
+  </table></div>
+
+  <h3>من أين تقرأ القيم؟</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>ipconfig</td><td>على الكمبيوتر: يُظهر عنوان <bdi>IP</bdi> والقناع والبوابة.</td></tr>
+    <tr><td>show running-config</td><td>على السويتش أو الراوتر: يُظهر كل الإعدادات الحالية.</td></tr>
+    <tr><td>Maus über das Kabel</td><td>في <bdi>Packet Tracer</bdi>: ضع الفأرة على الكابل فيظهر المنفذان على طرفيه.</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="l2"></button>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section id="l3">
+  <h2><span class="n">3</span>نظام سيسكو وتأمين السويتش<bdi>Cisco IOS · Switches absichern · Modul 2 · LS 3.1 Auftrag 2</bdi></h2>
+  <p><bdi>IOS</bdi> هو نظام التشغيل في السويتش والراوتر عند سيسكو، مثل <bdi>Windows</bdi> على الكمبيوتر. نكتب له أوامر نصية.</p>
+  <p>المشكلة في القصة: سويتشات المكتب <bdi>SW-EG</bdi> و <bdi>SW-OG</bdi> بدون كلمة سر. أي شخص يستطيع تغيير الإعدادات. الحل: نؤمّنها.</p>
+
+  <h3>كيف أدخل إلى السويتش؟</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>die Konsole (Console)</td><td>كابل مباشر من الكمبيوتر إلى منفذ <bdi>CONSOLE</bdi>. لا يحتاج شبكة. الكابل: <bdi>Konsolenkabel / Rollover</bdi> (أزرق فاتح في <bdi>Packet Tracer</bdi>).</td></tr>
+    <tr><td>Telnet</td><td>دخول عبر الشبكة، لكن <b>غير مشفّر</b>: كلمة السر تمر كنص واضح.</td></tr>
+    <tr><td>SSH</td><td>دخول عبر الشبكة <b>مشفّر</b> وآمن. هو الأفضل.</td></tr>
+    <tr><td>Terminalprogramm</td><td>برنامج الطرفية، مثل <bdi>PuTTY</bdi> أو <bdi>Tera Term</bdi>.</td></tr>
+  </table></div>
+
+  <h3>الأوضاع: انظر إلى المحث (<bdi>Prompt</bdi>)</h3>
+  <p>النص قبل المؤشر يخبرك أين أنت. كل أمر ينزلك درجة، و <code>exit</code> يرجعك درجة، و <code>end</code> يرجعك مباشرة إلى <code>#</code>.</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>المحث</th><th>الوضع ومعناه</th><th>كيف تدخل</th></tr>
+    <tr><td>Switch&gt;</td><td><bdi>User-EXEC</bdi>: مشاهدة فقط، أوامر قليلة</td><td>—</td></tr>
+    <tr><td>Switch#</td><td><bdi>privilegierter EXEC-Modus</bdi>: كل أوامر <code>show</code></td><td><code>enable</code></td></tr>
+    <tr><td>Switch(config)#</td><td><bdi>globaler Konfigurationsmodus</bdi>: إعدادات الجهاز كله</td><td><code>configure terminal</code></td></tr>
+    <tr><td>Switch(config-if)#</td><td>إعداد منفذ واحد <bdi>Interface</bdi></td><td><code>interface fa0/1</code></td></tr>
+    <tr><td>Switch(config-line)#</td><td>إعداد خط الكونسول أو خطوط <bdi>VTY</bdi></td><td><code>line console 0</code></td></tr>
+  </table></div>
+
+  <h3>كل الأوامر بالترتيب (احفظ هذا الترتيب)</h3>
+<pre class="cli"><span class="p">Switch&gt;</span> enable
+<span class="p">Switch#</span> configure terminal
+hostname SW-EG
+no ip domain-lookup
+enable secret class
+line console 0
+ password cisco
+ login
+ exit
+line vty 0 15
+ password cisco
+ login
+ transport input telnet        <span class="c">! oder: transport input ssh</span>
+ exit
+service password-encryption
+banner motd #Zutritt nur fuer Befugte#
+interface vlan 1
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.1.1
+end
+copy running-config startup-config</pre>
+  <p class="small">العناوين هنا مثال فقط. القيم الصحيحة تأخذها من جدول العناوين في مهمتك.</p>
+
+  <div class="tbl"><table class="voc">
+    <tr><th>الأمر</th><th>ماذا يفعل؟</th></tr>
+    <tr><td>enable</td><td>ادخل إلى الوضع المميّز <code>#</code></td></tr>
+    <tr><td>configure terminal</td><td>ادخل إلى وضع الإعداد العام</td></tr>
+    <tr><td>hostname SW-EG</td><td>أعطِ الجهاز اسماً</td></tr>
+    <tr><td>no ip domain-lookup</td><td>إذا أخطأت في كتابة أمر، لا يعلق الجهاز وهو يبحث عنه كاسم</td></tr>
+    <tr><td>enable secret class</td><td>كلمة سر للوضع <code>#</code>، تُحفظ <b>مشفّرة</b></td></tr>
+    <tr><td>line console 0 + password + login</td><td>كلمة سر لمنفذ الكونسول. بدون <code>login</code> لا يسأل الجهاز عن كلمة السر!</td></tr>
+    <tr><td>line vty 0 15 + password + login</td><td>كلمة سر للدخول عن بُعد (16 خطاً: 0 إلى 15)</td></tr>
+    <tr><td>transport input ssh</td><td>اسمح بالدخول عن بُعد عبر <bdi>SSH</bdi> فقط</td></tr>
+    <tr><td>service password-encryption</td><td>شفّر كل كلمات السر المكتوبة كنص واضح في الإعدادات، حتى لا يقرأها أحد من فوق كتفك</td></tr>
+    <tr><td>banner motd #…#</td><td>رسالة تحذير تظهر عند الدخول</td></tr>
+    <tr><td>interface vlan 1</td><td>الواجهة الافتراضية للسويتش <bdi>SVI</bdi>. نعطيها عنوان <bdi>IP</bdi> لكي ندير السويتش عن بُعد</td></tr>
+    <tr><td>no shutdown</td><td>شغّل الواجهة</td></tr>
+    <tr><td>ip default-gateway</td><td>عنوان الراوتر، لكي يُدار السويتش من شبكة أخرى أيضاً</td></tr>
+    <tr><td>copy running-config startup-config</td><td>احفظ! وإلا تضيع كل الإعدادات بعد إعادة التشغيل</td></tr>
+  </table></div>
+
+  <div class="box idea"><span class="lbl">لماذا يحتاج السويتش عنوان IP؟</span>
+    السويتش لا يحتاج <bdi>IP</bdi> لكي يمرر البيانات. هو يعمل بعناوين <bdi>MAC</bdi>. عنوان <bdi>IP</bdi> على <code>interface vlan 1</code> هو فقط <b>لإدارته عن بُعد</b> (<bdi>Telnet/SSH/ping</bdi>).
+  </div>
+  <div class="de">Die SVI (interface vlan 1) braucht eine IP-Adresse, damit man den Switch aus der Ferne verwalten kann.</div>
+  <div class="tr">الواجهة <bdi>interface vlan 1</bdi> تحتاج عنوان IP لكي نستطيع إدارة السويتش عن بُعد.</div>
+
+  <h3>مكانان للإعدادات</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>running-config</bdi></th><th><bdi>startup-config</bdi></th></tr>
+    <tr><td>مكانها</td><td><bdi>RAM</bdi> (ذاكرة مؤقتة)</td><td><bdi>NVRAM</bdi> (ذاكرة دائمة)</td></tr>
+    <tr><td>عند إطفاء الجهاز</td><td>تضيع ✗</td><td>تبقى ✓</td></tr>
+    <tr><td>المعنى</td><td>الإعدادات التي تعمل الآن</td><td>الإعدادات التي تُحمّل عند التشغيل</td></tr>
+  </table></div>
+  <p>نظام <bdi>IOS</bdi> نفسه محفوظ في ذاكرة <bdi>Flash</bdi>.</p>
+
+  <h3>أوامر العرض <bdi>show</bdi></h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>show running-config</td><td>كل الإعدادات الحالية</td></tr>
+    <tr><td>show startup-config</td><td>الإعدادات المحفوظة</td></tr>
+    <tr><td>show version</td><td>نسخة <bdi>IOS</bdi> ومعلومات الجهاز</td></tr>
+    <tr><td>show ip interface brief</td><td>قائمة قصيرة: كل واجهة، عنوانها، وحالتها <bdi>up/down</bdi></td></tr>
+    <tr><td>show interfaces fa0/4</td><td>تفاصيل منفذ واحد (السرعة، <bdi>Duplex</bdi>، التصادمات)</td></tr>
+    <tr><td>show mac address-table</td><td>أي عنوان <bdi>MAC</bdi> على أي منفذ</td></tr>
+  </table></div>
+
+  <div class="box mem"><span class="lbl">حيل توفر الوقت</span>
+    <code>?</code> يُظهر الأوامر المسموحة · زر <bdi>Tab</bdi> يكمل الأمر · يمكن الاختصار: <code>conf t</code>، <code>sh run</code>، <code>sh ip int br</code>، <code>copy run start</code> · السهم ↑ يرجع آخر أمر · <code>do show …</code> داخل وضع الإعداد · <bdi>Strg+Shift+6</bdi> يوقف البحث العالق <bdi>„Translating…“</bdi>.
+  </div>
+  <div class="box trap"><span class="lbl">فخاخ الامتحان</span>
+    <ul>
+      <li>نسيت <code>login</code> تحت <code>line console 0</code> → لا يُسأل عن كلمة السر.</li>
+      <li>نسيت <code>no shutdown</code> → الواجهة <bdi>VLAN 1</bdi> تبقى <bdi>down</bdi>.</li>
+      <li>نسيت <code>copy running-config startup-config</code> → كل شيء يضيع بعد إعادة التشغيل.</li>
+      <li>كلمات السر واسم الجهاز حساسة لحالة الأحرف: <code>Cisco</code> ≠ <code>cisco</code>.</li>
+      <li>اسم الجهاز: يبدأ بحرف، بدون مسافات.</li>
+    </ul>
+  </div>
+  <button class="done-btn" data-id="l3"></button>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section id="l4">
+  <h2><span class="n">4</span>توصيل وإعداد أجهزة كمبيوتر جديدة<bdi>Neue PCs einbinden · LS 3.1 Auftrag 3</bdi></h2>
+  <p>القصة: ثلاثة موظفين جدد. أجهزتهم <bdi>PC-Neu1</bdi> إلى <bdi>PC-Neu3</bdi> يجب أن تُوصل بالسويتش وتأخذ عناوين وتُختبر.</p>
+
+  <h3>أربعة إعدادات في كل كمبيوتر</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>الإعداد</th><th>المعنى</th><th>تشبيه</th></tr>
+    <tr><td>die IP-Adresse</td><td>عنوان الجهاز في الشبكة، مثل <bdi>192.168.1.21</bdi></td><td>رقم البيت</td></tr>
+    <tr><td>die Subnetzmaske</td><td>تقول: أي جزء من العنوان هو الشبكة وأي جزء هو الجهاز. مثل <bdi>255.255.255.0</bdi></td><td>اسم الشارع مقابل رقم البيت</td></tr>
+    <tr><td>das Standardgateway (Default Gateway)</td><td>عنوان الراوتر. يُستخدم للوصول إلى شبكات <b>أخرى</b></td><td>باب البيت إلى الخارج</td></tr>
+    <tr><td>der DNS-Server</td><td>يحوّل الأسماء (مثل <bdi>www.bsi.bund.de</bdi>) إلى عناوين <bdi>IP</bdi></td><td>دليل الهاتف</td></tr>
+  </table></div>
+
+  <h3>عنوان IPv4 ببساطة</h3>
+  <ul>
+    <li>عنوان <bdi>IPv4</bdi> له <b>32 بت</b>، مقسّمة إلى 4 أجزاء (<bdi>Oktette</bdi>)، كل جزء من 0 إلى 255.</li>
+    <li>القناع <bdi>255.255.255.0</bdi> = <bdi>/24</bdi>: أول 3 أجزاء = الشبكة، الجزء الأخير = الجهاز.</li>
+    <li><bdi>192.168.1.10</bdi> و <bdi>192.168.1.200</bdi> مع <bdi>/24</bdi> → نفس الشبكة <bdi>192.168.1.0</bdi> ✓</li>
+    <li><bdi>192.168.1.10</bdi> و <bdi>192.168.2.10</bdi> مع <bdi>/24</bdi> → شبكتان مختلفتان ✗ (يلزم راوتر)</li>
+  </ul>
+  <div class="de">Liegt das Ziel im eigenen Netz, sendet der PC direkt. Liegt es in einem anderen Netz, sendet er an das Default Gateway.</div>
+  <div class="tr">إذا كان الهدف في نفس الشبكة، يرسل الكمبيوتر مباشرة. إذا كان في شبكة أخرى، يرسل إلى البوابة (الراوتر).</div>
+
+  <h3>ثابت أم تلقائي؟</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>statisch</bdi> (ثابت)</th><th><bdi>DHCP</bdi> (تلقائي)</th></tr>
+    <tr><td>من يكتب العنوان؟</td><td>أنت، يدوياً</td><td>خادم <bdi>DHCP</bdi> يعطيه تلقائياً</td></tr>
+    <tr><td>لمن؟</td><td>الخوادم، الطابعات، الراوتر، السويتش</td><td>أجهزة الموظفين والهواتف</td></tr>
+    <tr><td>في <bdi>Packet Tracer</bdi></td><td><bdi>Desktop → IP Configuration → Static</bdi></td><td><bdi>Desktop → IP Configuration → DHCP</bdi></td></tr>
+  </table></div>
+
+  <h3>الاختبار: <bdi>ipconfig</bdi> و <bdi>ping</bdi></h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>ipconfig</td><td>يُظهر <bdi>IP</bdi> والقناع والبوابة</td></tr>
+    <tr><td>ipconfig /all</td><td>يُظهر أيضاً عنوان <bdi>MAC</bdi> (<bdi>Physische Adresse</bdi>) وخادم <bdi>DNS</bdi> و <bdi>DHCP</bdi></td></tr>
+    <tr><td>ping 192.168.1.1</td><td>يرسل رسالة اختبار وينتظر جواباً</td></tr>
+  </table></div>
+  <div class="tbl"><table class="voc">
+    <tr><th>ماذا يظهر؟</th><th>المعنى</th></tr>
+    <tr><td>Reply from 192.168.1.1 …</td><td>✓ الجهاز يجيب. الاتصال يعمل.</td></tr>
+    <tr><td>Request timed out.</td><td>✗ لم يأتِ أي جواب. تحقق من العنوان، القناع، الكابل، وهل الجهاز يعمل.</td></tr>
+    <tr><td>Destination host unreachable.</td><td>✗ لا يوجد طريق إلى الهدف (غالباً البوابة خطأ أو ناقصة).</td></tr>
+    <tr><td>.!!!!</td><td>على السويتش أو الراوتر: النقطة = ضاع أول طلب، والعلامة ! = نجح. هذا طبيعي، لأن الجهاز يبحث أولاً عن عنوان <bdi>MAC</bdi> (<bdi>ARP</bdi>).</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">الكابل</span>
+    من الكمبيوتر إلى السويتش: كابل <bdi>Kupfer Straight-Through</bdi> (خط أسود متصل في <bdi>Packet Tracer</bdi>).
+  </div>
+  <button class="done-btn" data-id="l4"></button>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section id="l5">
+  <h2><span class="n">5</span>البروتوكولات ونماذج الطبقات<bdi>Protokolle und Modelle · Modul 3</bdi></h2>
+  <p><bdi>Protokoll</bdi> = قواعد الاتصال. مثل اللغة: لكي يفهم الشخصان بعضهما يجب أن يتكلما نفس اللغة ونفس القواعد.</p>
+  <div class="de">Ein Protokoll ist eine Regel, wie Geräte miteinander kommunizieren.</div>
+  <div class="tr">البروتوكول قاعدة تحدد كيف تتواصل الأجهزة مع بعضها.</div>
+
+  <h3>ثلاث طرق للإرسال</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>Unicast</td><td>من جهاز إلى جهاز واحد (1 → 1)</td></tr>
+    <tr><td>Multicast</td><td>من جهاز إلى مجموعة أجهزة (1 → مجموعة)</td></tr>
+    <tr><td>Broadcast</td><td>من جهاز إلى <b>كل</b> الأجهزة في الشبكة (1 → الكل)</td></tr>
+  </table></div>
+
+  <h3>نموذج <bdi>OSI</bdi>: سبع طبقات</h3>
+  <p>كل طبقة لها عمل واحد. مثل مصنع: كل عامل يقوم بخطوة واحدة.</p>
+  <div class="layers">
+    <div><b>7</b><span><bdi>Anwendungsschicht</bdi> (<bdi>Application</bdi>) – طبقة التطبيقات: البرنامج يتكلم مع الشبكة. أمثلة: <bdi>HTTP, DNS, E-Mail</bdi></span></div>
+    <div><b>6</b><span><bdi>Darstellungsschicht</bdi> (<bdi>Presentation</bdi>) – طبقة العرض: شكل البيانات، تشفير، ضغط. مثال: <bdi>JPEG</bdi></span></div>
+    <div><b>5</b><span><bdi>Sitzungsschicht</bdi> (<bdi>Session</bdi>) – طبقة الجلسة: تبدأ المحادثة وتنهيها</span></div>
+    <div><b>4</b><span><bdi>Transportschicht</bdi> (<bdi>Transport</bdi>) – طبقة النقل: <bdi>TCP/UDP</bdi>، أرقام المنافذ <bdi>Ports</bdi>. الوحدة: <bdi>Segment</bdi></span></div>
+    <div class="hl"><b>3</b><span><bdi>Vermittlungsschicht</bdi> (<bdi>Network</bdi>) – طبقة الشبكة: عنوان <bdi>IP</bdi>، الراوتر يختار الطريق. الوحدة: <bdi>Paket</bdi></span></div>
+    <div class="hl"><b>2</b><span><bdi>Sicherungsschicht</bdi> (<bdi>Data Link</bdi>) – طبقة ربط البيانات: عنوان <bdi>MAC</bdi>، السويتش. الوحدة: <bdi>Frame</bdi> (<bdi>Rahmen</bdi>)</span></div>
+    <div class="hl"><b>1</b><span><bdi>Bitübertragungsschicht</bdi> (<bdi>Physical</bdi>) – الطبقة المادية: الكابل، الإشارات، البتات، الـ <bdi>Hub</bdi>. الوحدة: <bdi>Bits</bdi></span></div>
+  </div>
+  <div class="box mem"><span class="lbl">جملة للحفظ (من 7 إلى 1)</span>
+    <bdi>„<b>A</b>lle <b>D</b>eutschen <b>S</b>chüler <b>T</b>rinken <b>V</b>erschiedene <b>S</b>orten <b>B</b>ier“</bdi><br>
+    = <bdi>Anwendung · Darstellung · Sitzung · Transport · Vermittlung · Sicherung · Bitübertragung</bdi><br>
+    وبالإنجليزية من 1 إلى 7: <bdi>„Please Do Not Throw Salami Pizza Away“</bdi>.
+  </div>
+
+  <h3>نموذج <bdi>TCP/IP</bdi>: أربع طبقات</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th><bdi>TCP/IP</bdi></th><th>يقابل في <bdi>OSI</bdi></th><th>مثال</th></tr>
+    <tr><td><bdi>Anwendungsschicht</bdi></td><td>7 + 6 + 5</td><td><bdi>HTTP, DNS, DHCP</bdi></td></tr>
+    <tr><td><bdi>Transportschicht</bdi></td><td>4</td><td><bdi>TCP, UDP</bdi></td></tr>
+    <tr><td><bdi>Internetschicht</bdi></td><td>3</td><td><bdi>IP, ICMP</bdi></td></tr>
+    <tr><td><bdi>Netzzugangsschicht</bdi></td><td>2 + 1</td><td><bdi>Ethernet, WLAN</bdi></td></tr>
+  </table></div>
+
+  <h3>التغليف <bdi>Kapselung</bdi></h3>
+  <p>مثل رسالة توضع في ظرف، ثم الظرف في ظرف أكبر. كل طبقة تضيف رأساً <bdi>Header</bdi> فيه معلوماتها. عند المستقبِل يحدث العكس: <bdi>Entkapselung</bdi> (فك التغليف).</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>اسم الوحدة <bdi>PDU</bdi></th><th>الطبقة</th><th>ماذا أُضيف؟</th></tr>
+    <tr><td>die Daten</td><td>التطبيقات</td><td>المحتوى نفسه</td></tr>
+    <tr><td>das Segment</td><td>النقل (4)</td><td>أرقام المنافذ <bdi>Ports</bdi></td></tr>
+    <tr><td>das Paket</td><td>الشبكة (3)</td><td>عنوان <bdi>IP</bdi> للمرسل والمستقبل</td></tr>
+    <tr><td>der Frame (Rahmen)</td><td>ربط البيانات (2)</td><td>عنوان <bdi>MAC</bdi> للمرسل والمستقبل + ذيل <bdi>Trailer (FCS)</bdi> للتحقق من الأخطاء</td></tr>
+    <tr><td>die Bits</td><td>المادية (1)</td><td>إشارات على الكابل</td></tr>
+  </table></div>
+
+  <h3>من يقرأ ماذا؟ <bdi>„Kapselung: Wer liest was?“</bdi></h3>
+  <div class="trio">
+    <div><b class="big"><bdi>Switch</bdi> · طبقة 2</b>يقرأ <b>عنوان <bdi>MAC</bdi> الهدف</b> في الـ <bdi>Frame</bdi>.</div>
+    <div><b class="big"><bdi>Router</bdi> · طبقة 3</b>يقرأ <b>عنوان <bdi>IP</bdi> الهدف</b> في الـ <bdi>Paket</bdi>.</div>
+    <div><b class="big"><bdi>Hub</bdi> · طبقة 1</b>لا يقرأ شيئاً. ينسخ البتات إلى كل المنافذ.</div>
+  </div>
+  <div class="box idea"><span class="lbl">مهم للامتحان</span>
+    عنوان <bdi>IP</bdi> يبقى نفسه من البداية إلى النهاية. أما عنوان <bdi>MAC</bdi> فيتغيّر عند كل راوتر، لأن كل راوتر يصنع <bdi>Frame</bdi> جديداً للشبكة التالية.
+  </div>
+  <div class="de">Die IP-Adressen bleiben von Ende zu Ende gleich. Die MAC-Adressen ändern sich an jedem Router.</div>
+  <div class="tr">عناوين IP تبقى نفسها من البداية للنهاية. عناوين MAC تتغير عند كل راوتر.</div>
+
+  <h3>من يكتب المعايير؟</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>IEEE</td><td>معايير <bdi>Ethernet</bdi> = <bdi>802.3</bdi> و <bdi>WLAN</bdi> = <bdi>802.11</bdi></td></tr>
+    <tr><td>IETF</td><td>بروتوكولات الإنترنت (<bdi>TCP/IP</bdi>)، في وثائق اسمها <bdi>RFC</bdi></td></tr>
+    <tr><td>ISO</td><td>نموذج <bdi>OSI</bdi></td></tr>
+  </table></div>
+  <button class="done-btn" data-id="l5"></button>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section id="l6">
+  <h2><span class="n">6</span>ملخص LS 3.2: تمديد الكابلات في الطابق الثاني<bdi>Die zweite Etage verkabeln · Teil A–E</bdi></h2>
+  <p>الشرح الكامل للوحدات 4–7 (الكابلات، الأنظمة العددية، الـ <bdi>Frame</bdi>، السويتش) موجود في صفحة <a href="NetAcad-Module-4-7-Arabisch.html"><bdi>NetAcad Module 4–7</bdi></a>. هنا فقط ما تحتاجه من مشروع الفريق.</p>
+
+  <h3>أجزاء التمديد في المبنى</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>die Dose</td><td>مأخذ الحائط بفتحة <bdi>RJ45</bdi>. هنا تضع كابل الكمبيوتر.</td></tr>
+    <tr><td>das Verlegekabel</td><td>الكابل الثابت داخل الحائط، من المأخذ إلى الخزانة. لا يتحرك أبداً.</td></tr>
+    <tr><td>das Patchfeld</td><td>لوحة في الخزانة. كل مأخذ في المبنى له رقم فيها.</td></tr>
+    <tr><td>das Patchkabel</td><td>كابل قصير متحرك: من الكمبيوتر إلى المأخذ، ومن اللوحة إلى السويتش.</td></tr>
+    <tr><td>der Verteiler / Wandschrank</td><td>الخزانة (19 إنش) فيها اللوحة والسويتش.</td></tr>
+    <tr><td>die Steigleitung</td><td>طريق الكابلات العمودي بين الطوابق.</td></tr>
+    <tr><td>der Uplink / die Anbindung</td><td>الكابل الذي يربط سويتش الطابق ببقية الشبكة: <bdi>SW-2OG Gi0/1 ↔ SW-OG Gi0/2</bdi>.</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">أهم قاعدة: 90 + 10 = 100</span>
+    كابل الحائط <bdi>Verlegekabel</bdi> ≤ 90 متر · كابلات <bdi>Patchkabel</bdi> معاً ≤ 10 متر · المجموع ≤ 100 متر. أكثر من 100 متر أو بين مبنيين → <bdi>Glasfaser</bdi>.
+  </div>
+  <div class="box trap"><span class="lbl">فخ</span>
+    حسب تعليمات <bdi>Schwanenburg IT</bdi>: التمديد الجديد كله <bdi>Cat 6A</bdi>. المآخذ ولوحات التوزيع بـ <bdi>RJ45</bdi> موجودة حتى <bdi>Cat 6A</bdi> فقط. من يكتب «<bdi>Dose Cat 7</bdi>» يخسر نقاطاً.
+  </div>
+
+  <h3>جدول المنافذ <bdi>Portplan</bdi> (الجزء C)</h3>
+  <p>سطر واحد لكل مأخذ، من مكان العمل حتى منفذ السويتش:</p>
+  <div class="tbl"><table>
+    <tr><th class="l">Patchfeld</th><th class="l">Dose</th><th class="l">Raum</th><th class="l">Gerät</th><th class="l">Switchport</th><th class="l">Kabel</th></tr>
+    <tr><td class="l">1</td><td class="l">2.01-1</td><td class="l">2.01</td><td class="l">PC-Lohn1</td><td class="l">SW-2OG Fa0/1</td><td class="l">Patchkabel Cat 6A, 1 m</td></tr>
+    <tr><td class="l">2</td><td class="l">2.01-2</td><td class="l">2.01</td><td class="l">Reserve</td><td class="l">–</td><td class="l">–</td></tr>
+    <tr><td class="l">–</td><td class="l">Uplink</td><td class="l">Verteiler</td><td class="l">SW-OG Gi0/2</td><td class="l">SW-2OG Gi0/1</td><td class="l">Cat 6A, 7 m</td></tr>
+  </table></div>
+
+  <h3>زمن النقل <bdi>Übertragungszeit</bdi> (الجزء D)</h3>
+  <p>ثلاث خطوات: (1) ضرب الـ <bdi>Byte</bdi> في 8 لتصبح <bdi>Bit</bdi>. (2) نفس الوحدة: <bdi>Mbit</bdi> مع <bdi>Mbit/s</bdi>. (3) الزمن = كمية البيانات ÷ السرعة.</p>
+<pre class="cli">45 MB · 8 = 360 Mbit
+t = 360 Mbit : 10 Mbit/s   = 36 s
+t = 360 Mbit : 100 Mbit/s  = 3,6 s
+t = 360 Mbit : 1000 Mbit/s = 0,36 s</pre>
+  <div class="de">Übertragungszeit = Datenmenge : Geschwindigkeit</div>
+  <div class="tr">زمن النقل = كمية البيانات ÷ السرعة</div>
+  <p><b>تدرّب:</b></p>
+  <div id="d-time"></div>
+
+  <h3>تقرير العطل في الماسح الضوئي (الجزء E) في 5 خطوات</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>الخطوة</th><th>ماذا تكتب؟</th></tr>
+    <tr><td>1 · Port</td><td>في <code>show mac address-table</code>: الماسح <bdi>001b.a94c.7e21</bdi> والكمبيوتر <bdi>PC-Neu3</bdi> كلاهما على <bdi>Fa0/4</bdi>. جهازان على منفذ واحد = يوجد جهاز بينهما.</td></tr>
+    <tr><td>2 · Befund</td><td>الملاحظات: <bdi>Fa0/4</bdi> يعمل بـ <bdi>a-half a-10</bdi>، الباقي <bdi>a-full a-100</bdi>. <bdi>2471 collisions</bdi> و <bdi>318 deferred</bdi>.</td></tr>
+    <tr><td>3 · Ursache</td><td>السبب: الصندوق الرمادي هو <bdi>Hub</bdi> قديم (10 <bdi>Mbit/s</bdi>، <bdi>Halbduplex</bdi> فقط، مجال تصادم واحد).</td></tr>
+    <tr><td>4 · Maßnahme</td><td>الإصلاح: أزل الـ <bdi>Hub</bdi>. كل جهاز يأخذ منفذاً خاصاً، مثلاً الماسح على <bdi>Fa0/5</bdi>.</td></tr>
+    <tr><td>5 · Prüfung</td><td>التحقق: <code>clear counters fa0/4</code> ثم <code>show interfaces status</code> (<bdi>a-full a-100</bdi>)، <code>show mac address-table</code> (عنوان واحد لكل منفذ)، <code>show interfaces fa0/4</code> (0 تصادمات).</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="l6"></button>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section id="l7">
+  <h2><span class="n">7</span>تمهيد LS 3.3: طابقان واتصال إنترنت واحد<bdi>Zwei Etagen, ein Internetzugang · Module 8–10</bdi></h2>
+  <div class="box idea"><span class="lbl">ملاحظة</span>
+    هذا الدرس يبدأ في المدرسة من 11.01. هنا فقط الأساسيات لكي لا تبدأ من الصفر.
+  </div>
+
+  <h3>طبقة الشبكة <bdi>Vermittlungsschicht</bdi> (الوحدة 8)</h3>
+  <ul>
+    <li>تعطي كل جهاز عنواناً منطقياً: <bdi>IP</bdi>.</li>
+    <li>تغلّف البيانات في <bdi>Paket</bdi> فيه <bdi>Quell-IP</bdi> (المرسل) و <bdi>Ziel-IP</bdi> (الهدف).</li>
+    <li>تختار الطريق بين الشبكات: <bdi>Routing</bdi>.</li>
+    <li>في الرأس حقل <bdi>TTL</bdi> (<bdi>Time to Live</bdi>): ينقص 1 عند كل راوتر. إذا وصل إلى 0 يُرمى الـ <bdi>Paket</bdi>. هكذا لا يدور إلى الأبد.</li>
+    <li><bdi>IPv4</bdi> = 32 بت · <bdi>IPv6</bdi> = 128 بت.</li>
+  </ul>
+
+  <h3>الراوتر وجدول التوجيه <bdi>Routingtabelle</bdi></h3>
+  <p>الراوتر يربط شبكات مختلفة. يقرأ <bdi>Ziel-IP</bdi> ويبحث في جدوله: إلى أين أرسل؟ تعرضه بالأمر <code>show ip route</code>.</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>الرمز</th><th>المعنى</th></tr>
+    <tr><td>C (connected)</td><td>شبكة متصلة مباشرة بواجهة من واجهات الراوتر</td></tr>
+    <tr><td>L (local)</td><td>العنوان الخاص بالواجهة نفسها</td></tr>
+    <tr><td>S (static)</td><td>طريق ثابت كتبه المسؤول يدوياً</td></tr>
+    <tr><td>S* (Standardroute)</td><td>الطريق الافتراضي: «كل ما لا أعرفه أرسله إلى هنا» (غالباً الإنترنت)</td></tr>
+  </table></div>
+
+  <h3><bdi>ARP</bdi>: من عنوان IP إلى عنوان MAC (الوحدة 9)</h3>
+  <p>الكمبيوتر يعرف عنوان <bdi>IP</bdi> للهدف، لكنه يحتاج عنوان <bdi>MAC</bdi> لكي يصنع الـ <bdi>Frame</bdi>. لذلك يسأل الجميع:</p>
+  <div class="de">ARP-Request (Broadcast): „Wer hat 192.168.1.1? Sag es 192.168.1.21.“<br>ARP-Reply (Unicast): „192.168.1.1 hat die MAC-Adresse 00d0.97a5.3b01.“</div>
+  <div class="tr">طلب ARP (للجميع): «من صاحب 192.168.1.1؟» — جواب ARP (لواحد فقط): «أنا، وعنواني MAC هو …».</div>
+  <ul>
+    <li>الأجوبة تُحفظ في <bdi>ARP-Cache</bdi>. على <bdi>Windows</bdi>: <code>arp -a</code>.</li>
+    <li>إذا كان الهدف في شبكة أخرى، يسأل الكمبيوتر عن <bdi>MAC</bdi> <b>البوابة</b> (الراوتر)، وليس عن الهدف.</li>
+    <li>في <bdi>IPv6</bdi> لا يوجد <bdi>ARP</bdi>، بل <bdi>Neighbor Discovery (ND)</bdi>.</li>
+  </ul>
+
+  <h3>الإعداد الأساسي للراوتر (الوحدة 10)</h3>
+<pre class="cli"><span class="p">Router&gt;</span> enable
+<span class="p">Router#</span> configure terminal
+hostname GW-Rheinblick
+no ip domain-lookup
+enable secret class
+line console 0
+ password cisco
+ login
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+service password-encryption
+banner motd #Zutritt nur fuer Befugte#
+interface g0/0/0
+ description LAN Erdgeschoss
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ exit
+end
+copy running-config startup-config
+show ip interface brief
+show ip route</pre>
+  <div class="box trap"><span class="lbl">الفرق المهم</span>
+    منافذ السويتش تعمل تلقائياً. أما واجهات الراوتر فهي <b>مطفأة افتراضياً</b> (<bdi>administratively down</bdi>) — لازم <code>no shutdown</code>.
+  </div>
+  <div class="de">Router-Schnittstellen sind standardmäßig deaktiviert. Man aktiviert sie mit „no shutdown“.</div>
+  <div class="tr">واجهات الراوتر معطّلة افتراضياً. نشغّلها بالأمر no shutdown.</div>
+  <button class="done-btn" data-id="l7"></button>
+</section>
+
+<!-- ===================== 8 ===================== -->
+<section id="l8">
+  <h2><span class="n">8</span>الجزء العملي في Packet Tracer<bdi>Teil B · Packet-Tracer-Aktivität</bdi></h2>
+  <h3>قائمة الخطوات</h3>
+  <ol>
+    <li><b>اقرأ جدول المهمة</b> (<bdi>Adresstabelle</bdi>) كاملاً قبل أن تبدأ. انسخ الأسماء والعناوين بالضبط.</li>
+    <li><b>وصّل الكابلات</b> بالنوع الصحيح: <bdi>Straight-Through</bdi> بين أجهزة مختلفة (<bdi>PC ↔ Switch</bdi>)، <bdi>Cross-Over</bdi> بين أجهزة متشابهة (<bdi>Switch ↔ Switch</bdi>)، <bdi>Console</bdi> للإعداد.</li>
+    <li><b>انتظر الأضواء</b>: برتقالي ثم أخضر بعد دقيقة تقريباً. أحمر = كابل خطأ أو جهاز مطفأ.</li>
+    <li><b>اضبط الأجهزة بالترتيب</b>: الاسم ← كلمات السر ← البانر ← العناوين ← <code>no shutdown</code>.</li>
+    <li><b>احفظ</b>: <code>copy running-config startup-config</code> على كل جهاز.</li>
+    <li><b>أعطِ أجهزة الكمبيوتر</b> عنوان <bdi>IP</bdi> والقناع والبوابة.</li>
+    <li><b>اختبر</b>: <code>ping</code> من الكمبيوتر، و <code>show ip interface brief</code> على السويتش أو الراوتر.</li>
+    <li><b>انظر إلى <bdi>Check Results</bdi></b> في نافذة النشاط: ما الذي ينقص بعد؟</li>
+  </ol>
+
+  <h3>أخطاء شائعة وحلولها</h3>
+  <div class="tbl"><table>
+    <tr><th>المشكلة 🔴</th><th>الحل 🟢</th></tr>
+    <tr><td>نقطة حمراء على الكابل</td><td>نوع الكابل خطأ، أو الجهاز مطفأ</td></tr>
+    <tr><td><bdi>Request timed out</bdi></td><td>تحقق من <bdi>IP</bdi> والقناع على الطرفين، والأضواء خضراء</td></tr>
+    <tr><td><bdi>VLAN 1</bdi> أو واجهة الراوتر <bdi>down</bdi></td><td>نسيت <code>no shutdown</code></td></tr>
+    <tr><td>لا يوجد اتصال بشبكة أخرى</td><td>البوابة <bdi>Default Gateway</bdi> ناقصة أو خطأ</td></tr>
+    <tr><td><bdi>% Invalid input detected</bdi></td><td>أنت في الوضع الخطأ. انظر إلى المحث</td></tr>
+    <tr><td>الجهاز عالق: <bdi>Translating…</bdi></td><td><bdi>Strg+Shift+6</bdi>، ووقاية: <code>no ip domain-lookup</code></td></tr>
+    <tr><td><bdi>Check Results</bdi> لا يعطي النقطة رغم أن الإعداد صحيح</td><td>تحقق من الأحرف الكبيرة والصغيرة في الاسم وكلمة السر</td></tr>
+    <tr><td>الشاشة فارغة في <bdi>Terminal</bdi></td><td>اضغط <bdi>Enter</bdi>، وتأكد أن كابل الكونسول في منفذ <bdi>CONSOLE</bdi></td></tr>
+    <tr><td>بعد إعادة التشغيل اختفت الإعدادات</td><td>نسيت <code>copy running-config startup-config</code></td></tr>
+  </table></div>
+  <div class="box idea"><span class="lbl">التدريب قبل الامتحان</span>
+    أعد النشاط <bdi>2.9.2 „Basic Switch and End Device Configuration“</bdi> في <bdi>NetAcad</bdi> مرة أخرى بدون مساعدة. ثم أعد ملف <bdi>Packet Tracer</bdi> الخاص بـ <bdi>LS 3.1</bdi>. إذا نجحت فيهما وحدك، فأنت جاهز للجزء B.
+  </div>
+  <button class="done-btn" data-id="l8"></button>
+</section>
+
+<!-- ===================== 9 ===================== -->
+<section id="l9">
+  <h2><span class="n">9</span>لغة الامتحان الألمانية<bdi>Prüfungsdeutsch für LF 3</bdi></h2>
+  <p>هذه الجمل تظهر كثيراً في اختبار <bdi>Moodle</bdi>. إذا فهمتها، فهمت نصف السؤال.</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>Welche Aussage trifft zu?</td><td>أي عبارة صحيحة؟</td></tr>
+    <tr><td>Welche Aussagen treffen zu? (Wählen Sie zwei.)</td><td>أي العبارات صحيحة؟ (اختر اثنتين)</td></tr>
+    <tr><td>Welche Aussage trifft <u>nicht</u> zu?</td><td>أي عبارة <b>غير</b> صحيحة؟ ⚠️ انتبه لكلمة <bdi>nicht</bdi></td></tr>
+    <tr><td>Wählen Sie eine Antwort:</td><td>اختر إجابة واحدة</td></tr>
+    <tr><td>Wahr oder falsch?</td><td>صح أم خطأ؟</td></tr>
+    <tr><td>Ordnen Sie … zu.</td><td>طابِق / صِل كل شيء بما يناسبه</td></tr>
+    <tr><td>Ergänzen Sie die Lücke.</td><td>أكمل الفراغ</td></tr>
+    <tr><td>Bringen Sie die Befehle in die richtige Reihenfolge.</td><td>رتّب الأوامر بالترتيب الصحيح</td></tr>
+    <tr><td>Welcher Befehl …?</td><td>أي أمر …؟</td></tr>
+    <tr><td>Welches Gerät …?</td><td>أي جهاز …؟</td></tr>
+    <tr><td>Auf welcher Schicht arbeitet …?</td><td>في أي طبقة يعمل …؟</td></tr>
+    <tr><td>Wozu dient …? / Wofür braucht man …?</td><td>ما فائدة …؟ / لماذا نحتاج …؟</td></tr>
+    <tr><td>Was passiert, wenn …?</td><td>ماذا يحدث إذا …؟</td></tr>
+    <tr><td>Wie viele …?</td><td>كم عدد …؟</td></tr>
+    <tr><td>Berechnen Sie …</td><td>احسب …</td></tr>
+    <tr><td>Nennen Sie …</td><td>اذكر …</td></tr>
+    <tr><td>Begründen Sie Ihre Antwort.</td><td>علّل إجابتك</td></tr>
+    <tr><td>Konfigurieren Sie den Switch.</td><td>اضبط إعدادات السويتش</td></tr>
+    <tr><td>Verbinden Sie … mit …</td><td>وصّل … مع …</td></tr>
+    <tr><td>Überprüfen Sie die Verbindung.</td><td>تحقق من الاتصال</td></tr>
+    <tr><td>Speichern Sie die Konfiguration.</td><td>احفظ الإعدادات</td></tr>
+  </table></div>
+  <h3>كلمات صغيرة تغيّر المعنى</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>nicht / kein</td><td>لا / ليس — تقلب معنى السؤال!</td></tr>
+    <tr><td>immer / nie</td><td>دائماً / أبداً</td></tr>
+    <tr><td>nur / alle</td><td>فقط / كل</td></tr>
+    <tr><td>mindestens / höchstens</td><td>على الأقل / على الأكثر</td></tr>
+    <tr><td>gleichzeitig</td><td>في نفس الوقت</td></tr>
+    <tr><td>standardmäßig</td><td>افتراضياً (من المصنع)</td></tr>
+    <tr><td>automatisch / manuell</td><td>تلقائياً / يدوياً</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="l9"></button>
+</section>
+
+<!-- ===================== Test ===================== -->
+<section id="test">
+  <h2><span class="n">✓</span>اختبر نفسك<bdi>Übungstest im Stil von Moodle und NetAcad</bdi></h2>
+  <p>الأسئلة بالألمانية كما في الامتحان. حاول أولاً بدون ترجمة. إذا لم تفهم، اضغط «ترجمة عربية». بعد الإجابة يظهر الشرح.</p>
+  <div id="quiz"></div>
+</section>
+
+<!-- ===================== Karten ===================== -->
+<section id="karten">
+  <h2><span class="n">Aa</span>بطاقات المفردات<bdi>Karteikarten · Fachwörter LF 3</bdi></h2>
+  <p>الكلمة الألمانية على الوجه الأمامي. اضغط على البطاقة لترى المعنى بالعربية ومثالاً. راجعها كل يوم 10 دقائق.</p>
+  <div id="cards"></div>
+</section>
+
+<footer>
+  المصادر: مساق <bdi>Moodle LF 3 · Clients in Netzwerke einbinden · TBSSI26A</bdi>، دليل <bdi>LS 3.2 Leitfaden für Einsteiger</bdi>، ومساق <bdi>NetAcad CCNA: Einführung in Netzwerke (ITN v7.02)</bdi>. مكتب <bdi>Kanzlei Rheinblick</bdi> وشركة <bdi>Schwanenburg IT</bdi> خياليان (من قصة الدرس). العناوين في الأمثلة للتوضيح فقط.
+</footer>
+</main>
+
+<script src="study.js"></script>
+<script>
+Study.drill('#d-time', ['ttime']);
+
+Study.quiz('#quiz', [
+  /* ---------- Modul 1 ---------- */
+  {tag:"M1", de:"Welches Gerät verbindet verschiedene Netze miteinander, z. B. das LAN der Kanzlei mit dem Internet?",
+   ar:"أي جهاز يربط شبكات مختلفة، مثل شبكة المكتب مع الإنترنت؟",
+   o:["Router","Switch","Hub","Access Point"], oar:["راوتر","سويتش","هب","نقطة وصول لاسلكية"], c:0,
+   why:"الـ <bdi>Router</bdi> يربط شبكات <b>مختلفة</b>. الـ <bdi>Switch</bdi> يربط الأجهزة داخل <b>نفس</b> الشبكة."},
+  {tag:"M1", de:"Welche Geräte sind Endgeräte?",
+   ar:"أي الأجهزة أجهزة طرفية؟",
+   o:["PC","Server","Switch","Router"], oar:["كمبيوتر","خادم","سويتش","راوتر"], c:[0,1],
+   why:"الجهاز الطرفي <bdi>Endgerät</bdi> هو بداية الرسالة أو نهايتها: <bdi>PC</bdi>، <bdi>Server</bdi>، طابعة. السويتش والراوتر أجهزة وسيطة <bdi>Zwischengeräte</bdi>."},
+  {tag:"M1", de:"Was ist ein LAN?",
+   ar:"ما هي الـ LAN؟",
+   o:["ein Netz in einem begrenzten Bereich, z. B. in einem Gebäude","ein Netz, das Länder und Kontinente verbindet","ein anderes Wort für das Internet","ein Kabeltyp"],
+   oar:["شبكة في مكان محدود، مثل مبنى","شبكة تربط الدول والقارات","اسم آخر للإنترنت","نوع من الكابلات"], c:0,
+   why:"<bdi>LAN = Local Area Network</bdi> = شبكة محلية في مبنى أو شركة. الشبكة الواسعة اسمها <bdi>WAN</bdi>."},
+  {tag:"M1", de:"In einem Peer-to-Peer-Netz …",
+   ar:"في شبكة نظير إلى نظير …",
+   o:["ist jedes Gerät gleichzeitig Client und Server.","gibt es immer einen zentralen Server.","braucht man mindestens zwei Router.","sind alle Geräte nur über WLAN verbunden."],
+   oar:["كل جهاز يكون عميلاً وخادماً في نفس الوقت","يوجد دائماً خادم مركزي","تحتاج راوترين على الأقل","كل الأجهزة متصلة فقط عبر WLAN"], c:0,
+   why:"في <bdi>Peer-to-Peer</bdi> لا يوجد خادم مركزي: كل جهاز يطلب ويخدم. رخيص وسهل، لكنه غير آمن ولا يصلح لشبكة كبيرة."},
+  {tag:"M1", de:"Fällt ein Weg im Netz aus, finden die Daten einen anderen Weg. Wie heißt diese Eigenschaft?",
+   ar:"إذا انقطع طريق في الشبكة، تجد البيانات طريقاً آخر. ما اسم هذه الصفة؟",
+   o:["Fehlertoleranz","Skalierbarkeit","Dienstgüte (QoS)","Sicherheit"], oar:["تحمّل الأعطال","قابلية التوسع","جودة الخدمة","الأمان"], c:0,
+   why:"<bdi>Fehlertoleranz</bdi> = تحمّل الأعطال، بفضل طرق إضافية (احتياطية)."},
+  {tag:"M1", de:"Ein Netz kann wachsen, ohne dass die Leistung für die bisherigen Nutzer schlechter wird. Wie heißt das?",
+   ar:"الشبكة تكبر بدون أن يسوء الأداء للمستخدمين الحاليين. ما اسم ذلك؟",
+   o:["Skalierbarkeit","Fehlertoleranz","Redundanz","Kapselung"], oar:["قابلية التوسع","تحمّل الأعطال","الاحتياط","التغليف"], c:0,
+   why:"<bdi>Skalierbarkeit</bdi> = قابلية التوسّع."},
+
+  /* ---------- Modul 2 ---------- */
+  {tag:"M2", de:"Mit welchem Befehl wechselt man von Switch&gt; in den privilegierten EXEC-Modus?",
+   ar:"بأي أمر تنتقل من Switch&gt; إلى الوضع المميّز؟",
+   o:["enable","configure terminal","exit","login"], c:0,
+   why:"<code>enable</code> ينقلك من <code>&gt;</code> إلى <code>#</code>. أما <code>configure terminal</code> فيأتي بعده."},
+  {tag:"M2", de:"Welcher Prompt zeigt den globalen Konfigurationsmodus?",
+   ar:"أي محث يدل على وضع الإعداد العام؟",
+   o:["Switch(config)#","Switch#","Switch&gt;","Switch(config-if)#"], c:0,
+   why:"<code>(config)#</code> = الإعداد العام. <code>(config-if)#</code> = إعداد واجهة واحدة."},
+  {tag:"M2", de:"Mit welchem Befehl setzt man ein verschlüsseltes Passwort für den privilegierten EXEC-Modus?",
+   ar:"بأي أمر تضع كلمة سر مشفّرة للوضع المميّز؟",
+   o:["enable secret class","enable password class","password class","login class"], c:0,
+   why:"<code>enable secret</code> يحفظ كلمة السر مشفّرة. <code>enable password</code> يحفظها كنص واضح."},
+  {tag:"M2", de:"Wo ist die running-config gespeichert?",
+   ar:"أين تُحفظ الإعدادات الحالية running-config؟",
+   o:["im RAM","im NVRAM","im Flash","im ROM"], oar:["في ذاكرة RAM (مؤقتة)","في NVRAM (دائمة)","في Flash","في ROM"], c:0,
+   why:"<bdi>running-config</bdi> في الـ <bdi>RAM</bdi> وتضيع عند الإطفاء. <bdi>startup-config</bdi> في الـ <bdi>NVRAM</bdi>."},
+  {tag:"M2", de:"Welcher Befehl speichert die aktuelle Konfiguration dauerhaft?",
+   ar:"أي أمر يحفظ الإعدادات الحالية بشكل دائم؟",
+   o:["copy running-config startup-config","copy startup-config running-config","show running-config","erase startup-config"], c:0,
+   why:"من الذاكرة المؤقتة <bdi>running</bdi> إلى الدائمة <bdi>startup</bdi>. انتبه للترتيب!"},
+  {tag:"M2", de:"Warum bekommt „interface vlan 1“ auf einem Switch eine IP-Adresse?",
+   ar:"لماذا نعطي interface vlan 1 على السويتش عنوان IP؟",
+   o:["damit man den Switch aus der Ferne verwalten kann","damit der Switch Frames weiterleiten kann","damit die PCs automatisch eine IP-Adresse bekommen","damit der Switch ins Internet routet"],
+   oar:["لكي نستطيع إدارة السويتش عن بُعد","لكي يستطيع السويتش تمرير الإطارات","لكي تأخذ الأجهزة عناوين تلقائياً","لكي يوجّه السويتش إلى الإنترنت"], c:0,
+   why:"السويتش يمرر البيانات بعناوين <bdi>MAC</bdi> بدون <bdi>IP</bdi>. عنوان <bdi>IP</bdi> على <bdi>SVI</bdi> هو للإدارة عن بُعد فقط."},
+  {tag:"M2", de:"Wozu dient der Befehl „no ip domain-lookup“?",
+   ar:"ما فائدة الأمر no ip domain-lookup؟",
+   o:["Ein Tippfehler wird nicht als Hostname gesucht, der Switch hängt nicht.","Er löscht alle Domänennamen.","Er schaltet DNS auf allen PCs aus.","Er verschlüsselt alle Passwörter."],
+   oar:["خطأ الكتابة لا يُبحث عنه كاسم جهاز، فلا يعلق السويتش","يحذف كل أسماء النطاقات","يطفئ DNS على كل الأجهزة","يشفّر كل كلمات السر"], c:0,
+   why:"بدونه: إذا كتبت أمراً خطأ، يظن الجهاز أنه اسم ويبحث عنه طويلاً (<bdi>Translating…</bdi>)."},
+  {tag:"M2", de:"Welcher Befehl verschlüsselt alle Klartext-Passwörter in der Konfigurationsdatei?",
+   ar:"أي أمر يشفّر كل كلمات السر المكتوبة كنص واضح في ملف الإعدادات؟",
+   o:["service password-encryption","enable secret","login","transport input ssh"], c:0,
+   why:"<code>service password-encryption</code> يشفّر كلمات سر الكونسول و <bdi>VTY</bdi> وغيرها في <bdi>show running-config</bdi>."},
+  {tag:"M2", de:"Unter „line console 0“ wurde „password cisco“ eingegeben, aber nicht „login“. Was passiert?",
+   ar:"تحت line console 0 كُتب password cisco، لكن بدون login. ماذا يحدث؟",
+   o:["Das Passwort wird beim Anmelden nicht abgefragt.","Das Passwort wird abgefragt.","Der Switch startet neu.","Die Konsole ist komplett gesperrt."],
+   oar:["لا يُسأل عن كلمة السر عند الدخول","يُسأل عن كلمة السر","السويتش يعيد التشغيل","الكونسول مقفل تماماً"], c:0,
+   why:"<code>login</code> هو الأمر الذي يفعّل السؤال عن كلمة السر."},
+  {tag:"M2", de:"Welcher Fernzugriff überträgt die Daten verschlüsselt?",
+   ar:"أي طريقة دخول عن بُعد ترسل البيانات مشفّرة؟",
+   o:["SSH","Telnet","HTTP","FTP"], c:0,
+   why:"<bdi>SSH</bdi> مشفّر. <bdi>Telnet</bdi> يرسل كل شيء كنص واضح، حتى كلمة السر."},
+  {tag:"M2", keep:true, de:"Eine nicht gespeicherte running-config ist nach einem Neustart verloren.",
+   ar:"الإعدادات الحالية غير المحفوظة تضيع بعد إعادة التشغيل.",
+   o:["Wahr","Falsch"], oar:["صح","خطأ"], c:0,
+   why:"صح. لأن <bdi>running-config</bdi> في ذاكرة <bdi>RAM</bdi> المؤقتة."},
+  {tag:"M2", de:"Welche Tastenkombination bricht eine hängende Namenssuche („Translating…“) ab?",
+   ar:"أي أزرار توقف البحث العالق Translating…؟",
+   o:["Strg+Shift+6","Strg+C","Alt+F4","Tab"], c:0,
+   why:"<bdi>Strg+Shift+6</bdi> (بالإنجليزية <bdi>Ctrl+Shift+6</bdi>)."},
+  {tag:"M2", de:"Welcher Befehl zeigt kurz alle Schnittstellen mit IP-Adresse und Status up/down?",
+   ar:"أي أمر يعرض باختصار كل الواجهات مع عنوانها وحالتها؟",
+   o:["show ip interface brief","show running-config","show version","show mac address-table"], c:0,
+   why:"<code>show ip interface brief</code> (اختصاراً <code>sh ip int br</code>)."},
+
+  /* ---------- LS 3.1 / PCs ---------- */
+  {tag:"LS 3.1", de:"Ein PC soll einen Server in einem anderen Netz erreichen. Welche Einstellung braucht er dafür unbedingt?",
+   ar:"كمبيوتر يريد الوصول لخادم في شبكة أخرى. أي إعداد يحتاجه حتماً؟",
+   o:["Default Gateway","DNS-Server","Hostname","Bildschirmschoner"], oar:["البوابة الافتراضية","خادم DNS","اسم الجهاز","شاشة التوقف"], c:0,
+   why:"الطريق إلى شبكة أخرى يمر عبر الراوتر، وعنوانه هو <bdi>Default Gateway</bdi>."},
+  {tag:"LS 3.1", de:"Wofür ist ein DNS-Server zuständig?",
+   ar:"ما وظيفة خادم DNS؟",
+   o:["Er übersetzt Namen in IP-Adressen.","Er vergibt IP-Adressen automatisch.","Er verbindet zwei Netze.","Er speichert die Mandantenakten."],
+   oar:["يحوّل الأسماء إلى عناوين IP","يعطي عناوين IP تلقائياً","يربط شبكتين","يحفظ ملفات العملاء"], c:0,
+   why:"<bdi>DNS</bdi> = دليل الهاتف. أما توزيع العناوين تلقائياً فهو عمل <bdi>DHCP</bdi>."},
+  {tag:"LS 3.1", de:"Welcher Dienst vergibt IP-Adressen automatisch?",
+   ar:"أي خدمة تعطي عناوين IP تلقائياً؟",
+   o:["DHCP","DNS","ARP","HTTP"], c:0,
+   why:"<bdi>DHCP</bdi> يعطي الجهاز العنوان والقناع والبوابة وخادم <bdi>DNS</bdi> تلقائياً."},
+  {tag:"LS 3.1", de:"Mit welchem Befehl zeigt ein Windows-PC IP-Adresse, MAC-Adresse und DNS-Server an?",
+   ar:"بأي أمر يعرض كمبيوتر Windows عنوان IP وعنوان MAC وخادم DNS؟",
+   o:["ipconfig /all","ping","show ip interface brief","tracert"], c:0,
+   why:"<code>ipconfig</code> وحده لا يُظهر <bdi>MAC</bdi> ولا <bdi>DNS</bdi>. لذلك <code>/all</code>."},
+  {tag:"LS 3.1", de:"Der Ping zeigt „Request timed out“. Was bedeutet das?",
+   ar:"الأمر ping يُظهر Request timed out. ماذا يعني ذلك؟",
+   o:["Vom Ziel kam keine Antwort.","Das Ziel hat geantwortet.","Die Verbindung ist schnell.","Der DNS-Server funktioniert."],
+   oar:["لم يأتِ جواب من الهدف","الهدف أجاب","الاتصال سريع","خادم DNS يعمل"], c:0,
+   why:"<bdi>timed out</bdi> = انتهى وقت الانتظار بدون جواب. تحقق من العنوان والقناع والكابل."},
+  {tag:"M1–3", de:"Wie viele Bit hat eine IPv4-Adresse?",
+   ar:"كم بت في عنوان IPv4؟",
+   o:["32","48","64","128"], c:0,
+   why:"<bdi>IPv4</bdi> = 32 بت (4 × 8). عنوان <bdi>MAC</bdi> = 48 بت. <bdi>IPv6</bdi> = 128 بت."},
+  {tag:"LS 3.1", de:"PC-A hat 192.168.1.10/24, PC-B hat 192.168.1.200/24. Welche Aussage trifft zu?",
+   ar:"PC-A عنوانه 192.168.1.10/24 و PC-B عنوانه 192.168.1.200/24. أي عبارة صحيحة؟",
+   o:["Beide liegen im selben Netz 192.168.1.0/24.","Sie liegen in verschiedenen Netzen.","Sie brauchen einen Router, um sich zu erreichen.","Die Adresse 192.168.1.200 ist ungültig."],
+   oar:["كلاهما في نفس الشبكة 192.168.1.0/24","هما في شبكتين مختلفتين","يحتاجان راوتراً ليتصلا","العنوان 192.168.1.200 غير صالح"], c:0,
+   why:"مع <bdi>/24</bdi> أول ثلاثة أجزاء هي الشبكة: <bdi>192.168.1</bdi> عند الاثنين. إذن نفس الشبكة."},
+  {tag:"LS 3.1", de:"Welches Kabel verbindet einen PC mit einem Switch?",
+   ar:"أي كابل يربط كمبيوتر بسويتش؟",
+   o:["Straight-Through","Cross-Over","Konsolenkabel","Koaxialkabel"], oar:["كابل مستقيم","كابل متقاطع","كابل الكونسول","كابل محوري"], c:0,
+   why:"أجهزة مختلفة (<bdi>PC ↔ Switch</bdi>) = <bdi>Straight-Through</bdi>. أجهزة متشابهة (<bdi>Switch ↔ Switch</bdi>) = <bdi>Cross-Over</bdi>."},
+
+  /* ---------- Modul 3 ---------- */
+  {tag:"M3", de:"Welche OSI-Schicht ist für die Wegwahl zwischen Netzen (Routing) zuständig?",
+   ar:"أي طبقة في نموذج OSI مسؤولة عن اختيار الطريق بين الشبكات؟",
+   o:["Vermittlungsschicht (Schicht 3)","Sicherungsschicht (Schicht 2)","Transportschicht (Schicht 4)","Bitübertragungsschicht (Schicht 1)"],
+   oar:["طبقة الشبكة (3)","طبقة ربط البيانات (2)","طبقة النقل (4)","الطبقة المادية (1)"], c:0,
+   why:"الطبقة 3 = <bdi>Vermittlungsschicht</bdi> = <bdi>IP</bdi> والراوتر."},
+  {tag:"M3", de:"Wie heißt die PDU auf der Sicherungsschicht (Schicht 2)?",
+   ar:"ما اسم وحدة البيانات في الطبقة 2؟",
+   o:["Frame (Rahmen)","Paket","Segment","Bit"], oar:["إطار","حزمة","مقطع","بت"], c:0,
+   why:"الطبقة 4 = <bdi>Segment</bdi> · الطبقة 3 = <bdi>Paket</bdi> · الطبقة 2 = <bdi>Frame</bdi> · الطبقة 1 = <bdi>Bits</bdi>."},
+  {tag:"M3", de:"Wie heißt die PDU auf der Transportschicht?",
+   ar:"ما اسم وحدة البيانات في طبقة النقل؟",
+   o:["Segment","Frame","Paket","Bit"], oar:["مقطع","إطار","حزمة","بت"], c:0,
+   why:"طبقة النقل تضيف أرقام المنافذ وتصنع <bdi>Segment</bdi>."},
+  {tag:"M3", de:"Was liest ein Switch, um einen Frame weiterzuleiten?",
+   ar:"ماذا يقرأ السويتش ليمرّر الإطار؟",
+   o:["die Ziel-MAC-Adresse im Frame","die Ziel-IP-Adresse im Paket","die Portnummer im Segment","den Hostnamen"],
+   oar:["عنوان MAC الهدف في الإطار","عنوان IP الهدف في الحزمة","رقم المنفذ في المقطع","اسم الجهاز"], c:0,
+   why:"السويتش جهاز طبقة 2: يعمل بعناوين <bdi>MAC</bdi>."},
+  {tag:"M3", de:"Was liest ein Router, um ein Paket weiterzuleiten?",
+   ar:"ماذا يقرأ الراوتر ليمرّر الحزمة؟",
+   o:["die Ziel-IP-Adresse","die Quell-MAC-Adresse","die Kabelkategorie","die Portnummer des Switches"],
+   oar:["عنوان IP الهدف","عنوان MAC المرسل","فئة الكابل","رقم منفذ السويتش"], c:0,
+   why:"الراوتر جهاز طبقة 3: يقرأ عنوان <bdi>IP</bdi> الهدف ويبحث في جدول التوجيه."},
+  {tag:"M3", de:"Wie viele Schichten hat das OSI-Modell?",
+   ar:"كم طبقة في نموذج OSI؟",
+   o:["7","4","5","3"], c:0,
+   why:"<bdi>OSI</bdi> = 7 طبقات. <bdi>TCP/IP</bdi> = 4 طبقات."},
+  {tag:"M3", de:"Welche Schicht des TCP/IP-Modells entspricht den OSI-Schichten 5, 6 und 7?",
+   ar:"أي طبقة في نموذج TCP/IP تقابل طبقات OSI 5 و 6 و 7؟",
+   o:["Anwendungsschicht","Transportschicht","Internetschicht","Netzzugangsschicht"],
+   oar:["طبقة التطبيقات","طبقة النقل","طبقة الإنترنت","طبقة الوصول للشبكة"], c:0,
+   why:"في <bdi>TCP/IP</bdi> طبقة التطبيقات وحدها تجمع الطبقات 5 و 6 و 7 من <bdi>OSI</bdi>."},
+  {tag:"M3", de:"Was versteht man unter Kapselung?",
+   ar:"ما المقصود بالتغليف Kapselung؟",
+   o:["Beim Senden fügt jede Schicht ihre Steuerinformationen (Header) hinzu.","Die Daten werden immer verschlüsselt.","Die Kabel werden abgeschirmt.","Der Router löscht die IP-Adresse."],
+   oar:["عند الإرسال كل طبقة تضيف معلومات التحكم (الرأس)","البيانات تُشفّر دائماً","الكابلات تُعزل","الراوتر يحذف عنوان IP"], c:0,
+   why:"مثل ظرف داخل ظرف: كل طبقة تضيف <bdi>Header</bdi>. عند المستقبِل: <bdi>Entkapselung</bdi>."},
+  {tag:"M3", de:"Eine Nachricht an alle Geräte im lokalen Netz heißt …",
+   ar:"الرسالة إلى كل الأجهزة في الشبكة المحلية اسمها …",
+   o:["Broadcast","Unicast","Multicast","Anycast"], c:0,
+   why:"<bdi>Unicast</bdi> = لواحد · <bdi>Multicast</bdi> = لمجموعة · <bdi>Broadcast</bdi> = للجميع."},
+  {tag:"M3", de:"Welche Organisation veröffentlicht die Ethernet-Norm 802.3?",
+   ar:"أي منظمة تنشر معيار Ethernet رقم 802.3؟",
+   o:["IEEE","IETF","ISO","ICANN"], c:0,
+   why:"<bdi>IEEE</bdi>: <bdi>802.3</bdi> = <bdi>Ethernet</bdi>، <bdi>802.11</bdi> = <bdi>WLAN</bdi>."},
+  {tag:"M3", de:"Ein Paket geht vom PC über zwei Router zum Server. Welche Adressen werden an jedem Router neu gesetzt?",
+   ar:"حزمة تذهب من الكمبيوتر عبر راوترين إلى الخادم. أي عناوين تتغير عند كل راوتر؟",
+   o:["die Quell- und Ziel-MAC-Adresse","die Quell- und Ziel-IP-Adresse","beide Adressarten","keine Adresse"],
+   oar:["عنوانا MAC (المرسل والهدف)","عنوانا IP (المرسل والهدف)","النوعان معاً","لا شيء"], c:0,
+   why:"عناوين <bdi>IP</bdi> تبقى من البداية للنهاية. كل راوتر يصنع <bdi>Frame</bdi> جديداً بعناوين <bdi>MAC</bdi> جديدة."},
+
+  /* ---------- LS 3.2 ---------- */
+  {tag:"LS 3.2", de:"Wie lang darf das Verlegekabel von der Dose zum Patchfeld höchstens sein?",
+   ar:"كم يمكن أن يكون أقصى طول لكابل الحائط من المأخذ إلى اللوحة؟",
+   o:["90 m","100 m","10 m","55 m"], c:0,
+   why:"القاعدة: 90 م كابل حائط + 10 م كابلات <bdi>Patch</bdi> = 100 م المجموع."},
+  {tag:"LS 3.2", de:"Wie lange dauert die Übertragung einer 45-MB-Datei bei 100 Mbit/s (theoretisch)?",
+   ar:"كم يستغرق نقل ملف 45 ميغابايت بسرعة 100 ميغابت/ثانية (نظرياً)؟",
+   o:["3,6 s","0,45 s","36 s","4,5 s"], c:0,
+   why:"45 × 8 = 360 <bdi>Mbit</bdi>. ثم 360 ÷ 100 = 3,6 ثانية. لا تنسَ الضرب في 8!"},
+  {tag:"LS 3.2", de:"Welche Kategorie sieht die Vorgabe der Schwanenburg IT für die neue Verkabelung (Dosen, Patchfeld, Patchkabel) vor?",
+   ar:"أي فئة تحددها Schwanenburg IT للتمديد الجديد (المآخذ، اللوحة، كابلات Patch)؟",
+   o:["Cat 6A","Cat 5e","Cat 7 für die Dosen","Koaxialkabel"], c:0,
+   why:"كل التمديد الجديد <bdi>Cat 6A</bdi>. <bdi>Cat 7</bdi> فقط ككابل داخل الحائط، والمآخذ تبقى <bdi>Cat 6A</bdi>."},
+  {tag:"LS 3.2", de:"In der MAC-Adresstabelle stehen zwei MAC-Adressen an Fa0/4. Der Port läuft mit a-half und a-10. Was ist die wahrscheinlichste Ursache?",
+   ar:"في جدول MAC يوجد عنوانان على Fa0/4، والمنفذ يعمل a-half و a-10. ما السبب الأرجح؟",
+   o:["Zwischen Switch und Geräten hängt ein Hub.","Der Router ist defekt.","Die IP-Adresse des Scanners ist falsch.","Der DNS-Server ist ausgefallen."],
+   oar:["يوجد Hub بين السويتش والأجهزة","الراوتر معطل","عنوان IP للماسح خطأ","خادم DNS متوقف"], c:0,
+   why:"جهازان على منفذ واحد + <bdi>Halbduplex</bdi> + 10 <bdi>Mbit/s</bdi> + تصادمات = <bdi>Hub</bdi> قديم."},
+  {tag:"LS 3.2", de:"Mit welchem Befehl sieht man, welche MAC-Adresse an welchem Switchport gelernt wurde?",
+   ar:"بأي أمر ترى أي عنوان MAC تعلّمه السويتش على أي منفذ؟",
+   o:["show mac address-table","show ip route","show version","ipconfig /all"], c:0,
+   why:"<code>show mac address-table</code> يعرض: <bdi>VLAN</bdi> · عنوان <bdi>MAC</bdi> · <bdi>DYNAMIC</bdi> · المنفذ."},
+
+  /* ---------- Module 8–10 ---------- */
+  {tag:"M8–10", de:"Was bedeutet der Code „C“ in der Routingtabelle (show ip route)?",
+   ar:"ماذا يعني الرمز C في جدول التوجيه؟",
+   o:["direkt verbundenes Netz","statische Route","lokale Adresse der Schnittstelle","Standardroute"],
+   oar:["شبكة متصلة مباشرة","طريق ثابت","العنوان المحلي للواجهة","الطريق الافتراضي"], c:0,
+   why:"<bdi>C = connected</bdi> · <bdi>L = local</bdi> · <bdi>S = static</bdi> · <bdi>S*</bdi> = الطريق الافتراضي."},
+  {tag:"M9", de:"Welches Protokoll ermittelt zu einer bekannten IPv4-Adresse die passende MAC-Adresse?",
+   ar:"أي بروتوكول يجد عنوان MAC المناسب لعنوان IPv4 معروف؟",
+   o:["ARP","DNS","DHCP","ICMP"], c:0,
+   why:"<bdi>ARP</bdi>: «من صاحب هذا الـ <bdi>IP</bdi>؟ أعطني الـ <bdi>MAC</bdi>». <bdi>DNS</bdi> يحوّل الاسم إلى <bdi>IP</bdi>."},
+  {tag:"M9", de:"Wie wird ein ARP-Request gesendet?",
+   ar:"كيف يُرسل طلب ARP؟",
+   o:["als Broadcast an alle Geräte im LAN","als Unicast an den Router","als Multicast ins Internet","gar nicht, ARP ist statisch"],
+   oar:["كبث للجميع في الشبكة المحلية","لجهاز واحد هو الراوتر","لمجموعة في الإنترنت","لا يُرسل، ARP ثابت"], c:0,
+   why:"الطلب للجميع (<bdi>Broadcast</bdi>) لأن الجهاز لا يعرف بعدُ عنوان <bdi>MAC</bdi> للهدف. الجواب لواحد فقط (<bdi>Unicast</bdi>)."},
+  {tag:"M10", de:"Welche Aussage über Router-Schnittstellen trifft zu?",
+   ar:"أي عبارة عن واجهات الراوتر صحيحة؟",
+   o:["Sie sind standardmäßig deaktiviert und brauchen „no shutdown“.","Sie sind immer eingeschaltet.","Sie bekommen ihre IP-Adresse automatisch vom Switch.","Sie funktionieren nur über WLAN."],
+   oar:["معطّلة افتراضياً وتحتاج no shutdown","تعمل دائماً","تأخذ عنوانها تلقائياً من السويتش","تعمل فقط عبر WLAN"], c:0,
+   why:"منافذ السويتش تعمل تلقائياً، أما واجهات الراوتر فلا: <code>no shutdown</code>."},
+  {tag:"M8", de:"Was passiert an jedem Router mit dem TTL-Wert eines IPv4-Pakets?",
+   ar:"ماذا يحدث لقيمة TTL في حزمة IPv4 عند كل راوتر؟",
+   o:["Er wird um 1 verringert.","Er wird um 1 erhöht.","Er bleibt gleich.","Er wird auf 0 gesetzt."],
+   oar:["تنقص 1","تزيد 1","تبقى كما هي","تصبح 0"], c:0,
+   why:"<bdi>TTL</bdi> ينقص 1 عند كل راوتر. إذا وصل إلى 0 يُرمى الـ <bdi>Paket</bdi>."},
+  {tag:"M8–9", de:"Ein PC sendet ein Paket an einen Server in einem anderen Netz. Welche Ziel-MAC-Adresse steht im Frame, den der PC verschickt?",
+   ar:"كمبيوتر يرسل حزمة إلى خادم في شبكة أخرى. أي عنوان MAC هدف يكتبه في الإطار؟",
+   o:["die MAC-Adresse des Default Gateways (Router)","die MAC-Adresse des Servers","die MAC-Adresse des Switches","FFFF.FFFF.FFFF"],
+   oar:["عنوان MAC للبوابة (الراوتر)","عنوان MAC للخادم","عنوان MAC للسويتش","عنوان البث"], c:0,
+   why:"الإطار يصل فقط إلى نهاية الشبكة المحلية، أي إلى الراوتر. لذلك <bdi>Ziel-MAC</bdi> = الراوتر، أما <bdi>Ziel-IP</bdi> = الخادم."}
+]);
+
+Study.cards('#cards', [
+  {de:"das Netzwerk", ar:"الشبكة", en:"network", ex:"Ein Netzwerk verbindet Geräte zum Datenaustausch."},
+  {de:"das Endgerät", ar:"الجهاز الطرفي", en:"end device", ex:"Ein PC ist ein Endgerät."},
+  {de:"das Zwischengerät", ar:"الجهاز الوسيط", en:"intermediary device", ex:"Switch und Router sind Zwischengeräte."},
+  {de:"der Switch", ar:"السويتش (المبدّل)", en:"switch", ex:"Der Switch leitet Frames anhand der MAC-Adresse weiter."},
+  {de:"der Hub", ar:"الموزّع القديم (هب)", en:"hub", ex:"Ein Hub sendet jede Nachricht an alle Ports."},
+  {de:"der Router", ar:"الموجّه (راوتر)", en:"router", ex:"Der Router verbindet das LAN mit dem Internet."},
+  {de:"der Access Point", ar:"نقطة الوصول اللاسلكية", en:"access point", ex:"Der Access Point stellt WLAN bereit."},
+  {de:"der Server", ar:"الخادم", en:"server", ex:"Der Server speichert die Dateien der Kanzlei."},
+  {de:"der Client", ar:"العميل (الجهاز الذي يطلب)", en:"client", ex:"Der Client fragt, der Server antwortet."},
+  {de:"das Medium", ar:"وسط النقل (كابل/ضوء/راديو)", en:"medium", ex:"Kupfer, Glasfaser und Funk sind Medien."},
+  {de:"die Fehlertoleranz", ar:"تحمّل الأعطال", en:"fault tolerance", ex:"Ein zweiter Weg erhöht die Fehlertoleranz."},
+  {de:"die Skalierbarkeit", ar:"قابلية التوسّع", en:"scalability", ex:"Das Netz muss skalierbar sein."},
+  {de:"die Dienstgüte (QoS)", ar:"جودة الخدمة", en:"quality of service", ex:"QoS gibt Telefonie Vorrang."},
+  {de:"der Netzplan", ar:"مخطط الشبكة", en:"network diagram", ex:"Der Netzplan zeigt alle Geräte."},
+  {de:"die Topologie", ar:"شكل/بنية الشبكة", en:"topology", ex:"Die logische Topologie zeigt die Adressen."},
+  {de:"die Adresstabelle", ar:"جدول العناوين", en:"addressing table", ex:"In der Adresstabelle steht die IP-Adresse jedes Geräts."},
+  {de:"die Schnittstelle", ar:"الواجهة / المنفذ", en:"interface", ex:"Die Schnittstelle Gi0/1 ist up."},
+  {de:"der Anschluss / der Port", ar:"المنفذ", en:"port", ex:"Der PC hängt an Port Fa0/4."},
+  {de:"das Betriebssystem", ar:"نظام التشغيل", en:"operating system", ex:"Cisco-Geräte nutzen das Betriebssystem IOS."},
+  {de:"die Konsole", ar:"منفذ/وصلة الكونسول", en:"console", ex:"Über die Konsole konfiguriert man den Switch."},
+  {de:"der privilegierte Modus", ar:"الوضع المميّز (#)", en:"privileged EXEC mode", ex:"Mit enable kommt man in den privilegierten Modus."},
+  {de:"der Konfigurationsmodus", ar:"وضع الإعداد", en:"configuration mode", ex:"Mit configure terminal öffnet man den Konfigurationsmodus."},
+  {de:"der Befehl", art:"Pl. die Befehle", ar:"الأمر", en:"command", ex:"Der Befehl show version zeigt die IOS-Version."},
+  {de:"das Passwort", ar:"كلمة السر", en:"password", ex:"Das Passwort für die Konsole ist cisco."},
+  {de:"verschlüsseln", ar:"يشفّر", en:"to encrypt", ex:"enable secret speichert das Passwort verschlüsselt."},
+  {de:"der Hostname", ar:"اسم الجهاز", en:"hostname", ex:"Der Hostname des Switches ist SW-EG."},
+  {de:"speichern", ar:"يحفظ", en:"to save", ex:"Speichern Sie die Konfiguration mit copy run start."},
+  {de:"die laufende Konfiguration", ar:"الإعدادات الحالية (running-config)", en:"running configuration", ex:"Die running-config liegt im RAM."},
+  {de:"die Startkonfiguration", ar:"إعدادات التشغيل المحفوظة (startup-config)", en:"startup configuration", ex:"Die startup-config liegt im NVRAM."},
+  {de:"der Neustart", ar:"إعادة التشغيل", en:"reload / restart", ex:"Nach dem Neustart lädt der Switch die startup-config."},
+  {de:"die IP-Adresse", ar:"عنوان IP", en:"IP address", ex:"Der PC hat die IP-Adresse 192.168.1.21."},
+  {de:"die Subnetzmaske", ar:"قناع الشبكة الفرعية", en:"subnet mask", ex:"Die Subnetzmaske ist 255.255.255.0."},
+  {de:"das Standardgateway", ar:"البوابة الافتراضية", en:"default gateway", ex:"Das Standardgateway ist der Router."},
+  {de:"der DNS-Server", ar:"خادم أسماء النطاقات", en:"DNS server", ex:"Der DNS-Server übersetzt Namen in IP-Adressen."},
+  {de:"die MAC-Adresse", ar:"العنوان الفيزيائي MAC", en:"MAC address", ex:"Die MAC-Adresse ist in der Netzwerkkarte gespeichert."},
+  {de:"statisch", ar:"ثابت (يدوي)", en:"static", ex:"Der Server hat eine statische IP-Adresse."},
+  {de:"die Antwort", ar:"الجواب / الرد", en:"reply", ex:"Der Ping bekommt eine Antwort."},
+  {de:"erreichbar", ar:"يمكن الوصول إليه", en:"reachable", ex:"Der Server ist erreichbar."},
+  {de:"das Protokoll", ar:"البروتوكول (قواعد الاتصال)", en:"protocol", ex:"HTTP ist ein Protokoll der Anwendungsschicht."},
+  {de:"das Schichtenmodell", ar:"نموذج الطبقات", en:"layered model", ex:"Das OSI-Modell ist ein Schichtenmodell mit 7 Schichten."},
+  {de:"die Bitübertragungsschicht", ar:"الطبقة المادية (1)", en:"physical layer", ex:"Die Bitübertragungsschicht überträgt Bits als Signale."},
+  {de:"die Sicherungsschicht", ar:"طبقة ربط البيانات (2)", en:"data link layer", ex:"Auf der Sicherungsschicht arbeitet der Switch."},
+  {de:"die Vermittlungsschicht", ar:"طبقة الشبكة (3)", en:"network layer", ex:"Auf der Vermittlungsschicht arbeitet der Router."},
+  {de:"die Transportschicht", ar:"طبقة النقل (4)", en:"transport layer", ex:"TCP und UDP gehören zur Transportschicht."},
+  {de:"die Anwendungsschicht", ar:"طبقة التطبيقات (7)", en:"application layer", ex:"DNS arbeitet auf der Anwendungsschicht."},
+  {de:"die Kapselung", ar:"التغليف", en:"encapsulation", ex:"Bei der Kapselung fügt jede Schicht einen Header hinzu."},
+  {de:"der Rahmen / der Frame", ar:"الإطار", en:"frame", ex:"Der Frame enthält die Ziel-MAC-Adresse."},
+  {de:"das Paket", ar:"الحزمة", en:"packet", ex:"Das Paket enthält die Ziel-IP-Adresse."},
+  {de:"das Segment", ar:"المقطع", en:"segment", ex:"Ein Segment enthält Portnummern."},
+  {de:"der Header", ar:"الرأس (معلومات التحكم)", en:"header", ex:"Der IP-Header enthält Quell- und Ziel-IP."},
+  {de:"der Broadcast", ar:"البث للجميع", en:"broadcast", ex:"Ein ARP-Request ist ein Broadcast."},
+  {de:"die Routingtabelle", ar:"جدول التوجيه", en:"routing table", ex:"Der Router schaut in seine Routingtabelle."},
+  {de:"die Adressauflösung (ARP)", ar:"تحويل IP إلى MAC", en:"address resolution", ex:"ARP findet die MAC-Adresse zu einer IP-Adresse."},
+  {de:"die Verkabelung", ar:"تمديد الكابلات", en:"cabling", ex:"Die Verkabelung im 2. OG ist Cat 6A."},
+  {de:"die Dose", ar:"مأخذ الحائط", en:"wall outlet", ex:"Jede Dose hat eine Nummer, z. B. 2.03-2."},
+  {de:"das Patchfeld", ar:"لوحة التوزيع", en:"patch panel", ex:"Das Patchfeld hängt im Verteiler."},
+  {de:"das Patchkabel", ar:"كابل التوصيل القصير", en:"patch cable", ex:"Die Patchkabel sind zusammen höchstens 10 m lang."},
+  {de:"das Verlegekabel", ar:"الكابل داخل الحائط", en:"installation cable", ex:"Das Verlegekabel ist höchstens 90 m lang."},
+  {de:"der Verteiler", ar:"خزانة التوزيع", en:"wiring closet", ex:"Im Verteiler stehen Patchfeld und Switch."},
+  {de:"die Übertragungszeit", ar:"زمن النقل", en:"transfer time", ex:"Die Übertragungszeit beträgt 3,6 Sekunden."},
+  {de:"der Fehlerbericht", ar:"تقرير العطل", en:"troubleshooting report", ex:"Im Fehlerbericht stehen Befund, Ursache und Maßnahme."},
+  {de:"die Ursache", ar:"السبب", en:"root cause", ex:"Die Ursache ist ein alter Hub."},
+  {de:"die Maßnahme", ar:"الإجراء / الإصلاح", en:"corrective action", ex:"Maßnahme: Hub entfernen."}
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LF 4 · IT-Sicherheit – شرح بالعربية</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <a class="back" href="index.html">→ كل الدروس</a>
+  <p class="kick">LF 4 · TBSSI26A · Schutzbedarfsanalyse im eigenen Arbeitsbereich</p>
+  <h1>أمن المعلومات من الصفر – <bdi>LF 4</bdi></h1>
+  <p class="sub">شرح بسيط جداً بالعربية لكل ما تحتاجه في امتحان <bdi>LF 4</bdi>: أهداف الحماية، تحليل البنية، الحاجة إلى الحماية، مصفوفة المخاطر، حماية البيانات، وتقوية جهاز العمل. كل كلمة مهمة مكتوبة بالألمانية أيضاً، لأن الامتحان بالألمانية.</p>
+  <span class="when">Klassenarbeit 1: الاثنين 25.01.2027 (اختبار <bdi>Moodle</bdi> في الصف)</span>
+  <div class="prog"><i></i></div><div class="prog-l"></div>
+</header>
+
+<nav class="top" aria-label="الدروس">
+  <a href="#l1">1 لماذا؟</a>
+  <a href="#l2">2 أهداف الحماية</a>
+  <a href="#l3">3 المصطلحات</a>
+  <a href="#l4">4 طريق BSI</a>
+  <a href="#l5">5 تحليل البنية</a>
+  <a href="#l6">6 الفئات</a>
+  <a href="#l7">7 مبدأ الحد الأقصى</a>
+  <a href="#l8">8 مصفوفة المخاطر</a>
+  <a href="#l9">9 حماية البيانات</a>
+  <a href="#l10">10 تقوية الجهاز</a>
+  <a href="#l11">11 لغة الامتحان</a>
+  <a href="#test">اختبار</a>
+  <a href="#karten">بطاقات</a>
+</nav>
+
+<div class="box idea">
+  <span class="lbl">كيف تدرس هذه الصفحة؟</span>
+  <ol>
+    <li>اقرأ الدروس بالترتيب. كل درس قصير.</li>
+    <li>في آخر كل درس اضغط الزر الأخضر عندما تفهمه.</li>
+    <li>ثم حلّ <a href="#test">الاختبار</a> (الأسئلة بالألمانية مثل الامتحان، والترجمة عند الحاجة).</li>
+    <li>كل يوم 10 دقائق مع <a href="#karten">البطاقات</a> لتحفظ الكلمات الألمانية.</li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="l1">
+  <h2><span class="n">1</span>لماذا نحتاج أمن المعلومات؟<bdi>Warum IT-Sicherheit?</bdi></h2>
+  <p>في كل دروس <bdi>LF 4</bdi> نعمل مع شركة خيالية: مكتب الاستشارات الضريبية <bdi>Steuerkanzlei Rheinblick</bdi>. صاحبة المكتب هي <bdi>Frau Lensing</bdi>. قرأت عن تسريب بيانات (<bdi>Datenpanne</bdi>) عند شركة خدمات لمكاتب الضرائب، فخافت وسألت: ماذا يجب أن نحمي؟</p>
+  <p>العملاء في المكتب اسمهم بالألمانية <bdi>Mandanten</bdi> (المفرد: <bdi>der Mandant / die Mandantin</bdi>). هم يعطون المكتب بيانات حساسة جداً: الرواتب، الضرائب، الأموال.</p>
+
+  <div class="trio">
+    <div><b class="big">🤐 <bdi>Schweigepflicht</bdi></b>واجب كتمان السر المهني. المستشار الضريبي لا يجوز له أن يخبر أحداً بأسرار العميل. القانون: <bdi>§ 203 StGB</bdi> (قانون العقوبات).</div>
+    <div><b class="big">🛡️ <bdi>Datenschutz</bdi></b>حماية البيانات الشخصية للناس. القانون الأوروبي: <bdi>DSGVO</bdi>.</div>
+    <div><b class="big">⏰ <bdi>Fristen</bdi></b>المواعيد النهائية عند مصلحة الضرائب (<bdi>Finanzamt</bdi>). إذا تعطل الحاسوب يوم التسليم، يتأخر المكتب.</div>
+  </div>
+
+  <p>إذا حدث خطأ، فالعواقب كبيرة:</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>das Bußgeld</td><td>غرامة مالية</td></tr>
+    <tr><td>die Haftung</td><td>المسؤولية: المكتب يدفع تعويضاً للعميل</td></tr>
+    <tr><td>der Verlust der Zulassung</td><td>سحب ترخيص المكتب (نهاية المكتب)</td></tr>
+    <tr><td>der Imageschaden / das Ansehen</td><td>ضرر السمعة: العملاء لا يثقون بالمكتب بعد الآن</td></tr>
+  </table></div>
+
+  <h3>ثلاث كلمات متشابهة – لا تخلط بينها</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>المصطلح</th><th>ماذا يحمي؟</th><th>مثال</th></tr>
+    <tr><td><bdi>Informationssicherheit</bdi><br>أمن المعلومات</td><td>كل المعلومات: على الحاسوب <b>وعلى الورق</b> وفي الرأس. هدفها الأهداف الثلاثة (الدرس 2).</td><td>ملفات العملاء الورقية في الأرشيف + ملفات الخادم</td></tr>
+    <tr><td><bdi>Datenschutz</bdi><br>حماية البيانات</td><td><b>الإنسان</b>: بياناته الشخصية لا يجوز أن تُستعمل بشكل خاطئ. هذا قانون (<bdi>DSGVO</bdi>).</td><td>عنوان العميل وراتبه لا يصلان لأشخاص غرباء</td></tr>
+    <tr><td><bdi>Datensicherheit</bdi><br>أمن البيانات</td><td><b>البيانات نفسها</b> تقنياً: لا تضيع، لا تتغير، لا تُسرق.</td><td>نسخة احتياطية (<bdi>Backup</bdi>)، تشفير</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">احفظ</span><bdi>Datenschutz</bdi> = حماية <b>الإنسان</b>. <bdi>Datensicherheit</bdi> = حماية <b>البيانات</b>. <bdi>Informationssicherheit</bdi> = الأوسع: كل المعلومات.</div>
+
+  <div class="de">Die Kanzlei muss die Daten ihrer Mandanten schützen, weil sie unter die Schweigepflicht und den Datenschutz fallen.</div>
+  <div class="tr">يجب على المكتب أن يحمي بيانات عملائه، لأنها تخضع لواجب كتمان السر ولحماية البيانات.</div>
+  <button class="done-btn" data-id="l1"></button>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="l2">
+  <h2><span class="n">2</span>أهداف الحماية الثلاثة<bdi>Die drei Schutzziele (Grundwerte) · CIA</bdi></h2>
+  <p>هذا أهم درس في <bdi>LF 4</bdi>. كل شيء بعده يعتمد عليه. الهيئة الألمانية لأمن المعلومات (<bdi>BSI</bdi>) تسمي الأهداف الثلاثة <bdi>Grundwerte</bdi> (القيم الأساسية). المدرسة تقول أيضاً <bdi>Schutzziele</bdi>. بالإنجليزية: <bdi>CIA</bdi>.</p>
+
+  <div class="trio">
+    <div><b class="big">🔒 <bdi>Vertraulichkeit</bdi></b><b>السرية</b><br>السؤال: <bdi>Wer darf es lesen?</bdi> من يُسمح له أن يقرأ؟<br>فقط الأشخاص المسموح لهم يرون البيانات.<br><span class="small">مثل: رسالة في ظرف مغلق ✉️</span></div>
+    <div><b class="big">✅ <bdi>Integrität</bdi></b><b>السلامة (عدم التلاعب)</b><br>السؤال: <bdi>Ist es richtig und unverändert?</bdi> هل البيانات صحيحة ولم تتغير؟<br>لا أحد يغيّر البيانات دون أن نلاحظ.<br><span class="small">مثل: ختم على زجاجة دواء 🧴</span></div>
+    <div><b class="big">🟢 <bdi>Verfügbarkeit</bdi></b><b>التوفر</b><br>السؤال: <bdi>Ist es da, wenn man es braucht?</bdi> هل هي موجودة عندما نحتاجها؟<br>النظام يعمل في الوقت المطلوب.<br><span class="small">مثل: صراف آلي يعمل دائماً 🏧</span></div>
+  </div>
+
+  <div class="box mem"><span class="lbl">طريقة سهلة للحفظ: سِرّ – سليم – موجود</span>
+    <bdi>Vertraulichkeit</bdi> = <b>سِرّ</b> (لا يراه الغرباء) ·
+    <bdi>Integrität</bdi> = <b>سليم</b> (لم يتغير) ·
+    <bdi>Verfügbarkeit</bdi> = <b>موجود</b> (يعمل الآن)
+  </div>
+
+  <div class="tbl"><table class="cmp">
+    <tr><th>الهدف</th><th>ينكسر عندما…</th><th>مثال من المكتب</th></tr>
+    <tr><td><bdi>Vertraulichkeit</bdi></td><td>شخص غريب يقرأ البيانات</td><td>غرباء يقرؤون بيانات الرواتب (<bdi>Lohndaten</bdi>)</td></tr>
+    <tr><td><bdi>Integrität</bdi></td><td>البيانات تتغير أو تصبح خاطئة دون أن نلاحظ</td><td>شخص يغيّر حوالة بنكية (<bdi>Überweisung</bdi>) سراً</td></tr>
+    <tr><td><bdi>Verfügbarkeit</bdi></td><td>النظام أو البيانات لا تعمل في وقت الحاجة</td><td>الخادم يتعطل يوم التسليم (<bdi>Abgabetag</bdi>)</td></tr>
+  </table></div>
+
+  <h3>تمرين: أي هدف انكسر؟ <bdi>Welches Schutzziel ist verletzt?</bdi></h3>
+  <p class="small">فكّر أولاً، ثم اضغط على الزر لترى الجواب.</p>
+  <div class="box"><span class="lbl">الحالة 1</span><div class="qd">Ein Besucher am Empfang sieht auf dem Bildschirm die Termine von Mandanten.</div>زائر عند الاستقبال يرى على الشاشة مواعيد العملاء.
+    <details><summary>الجواب</summary><bdi>Vertraulichkeit</bdi> – شخص غير مسموح له رأى البيانات.</details></div>
+  <div class="box"><span class="lbl">الحالة 2</span><div class="qd">Nach einem fehlerhaften Update rechnet die Kanzleisoftware die Löhne falsch.</div>بعد تحديث فيه خطأ، برنامج المكتب يحسب الرواتب بشكل خاطئ.
+    <details><summary>الجواب</summary><bdi>Integrität</bdi> – البيانات أصبحت خاطئة.</details></div>
+  <div class="box"><span class="lbl">الحالة 3</span><div class="qd">Eine Schadsoftware (Ransomware) verschlüsselt alle Akten auf dem Server. Niemand kann arbeiten.</div>برنامج خبيث (فدية) يشفّر كل الملفات على الخادم. لا أحد يستطيع العمل.
+    <details><summary>الجواب</summary><bdi>Verfügbarkeit</bdi> – الملفات موجودة لكن لا يمكن استعمالها.</details></div>
+  <div class="box"><span class="lbl">الحالة 4</span><div class="qd">Das dienstliche Smartphone von Frau Lensing wird im Zug gestohlen.</div>هاتف العمل الخاص بالسيدة Lensing يُسرق في القطار.
+    <details><summary>الجواب</summary><bdi>Vertraulichkeit</bdi> (السارق قد يقرأ البريد) – وأيضاً <bdi>Verfügbarkeit</bdi> (الهاتف لم يعد موجوداً).</details></div>
+  <div class="box"><span class="lbl">الحالة 5</span><div class="qd">Am Abgabetag fällt der Internetanschluss aus. ELSTER funktioniert nicht.</div>يوم التسليم ينقطع الإنترنت. برنامج إرسال الضرائب <bdi>ELSTER</bdi> لا يعمل.
+    <details><summary>الجواب</summary><bdi>Verfügbarkeit</bdi>.</details></div>
+  <div class="box"><span class="lbl">الحالة 6</span><div class="qd">Im Archiv im Keller werden zwei Akten vertauscht. Eine Steuererklärung enthält falsche Belege.</div>في الأرشيف في القبو تُبدَّل ملفّان. إقرار ضريبي فيه أوراق خاطئة.
+    <details><summary>الجواب</summary><bdi>Integrität</bdi>.</details></div>
+
+  <div class="box idea"><span class="lbl">هدف إضافي (للمعرفة فقط)</span><bdi>Authentizität</bdi> = الأصالة: هل الرسالة حقاً من الشخص الذي يدّعي أنه أرسلها؟ مثال: بريد يقول إنه من البنك، لكنه في الحقيقة من محتال (<bdi>Phishing</bdi>). في الامتحان الأهداف الأساسية هي <b>الثلاثة</b> فقط.</div>
+
+  <div class="de">Vertraulichkeit, Integrität und Verfügbarkeit sind die drei Grundwerte der Informationssicherheit.</div>
+  <div class="tr">السرية والسلامة والتوفر هي القيم الأساسية الثلاث لأمن المعلومات.</div>
+  <button class="done-btn" data-id="l2"></button>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="l3">
+  <h2><span class="n">3</span>المصطلحات المهمة<bdi>Zielobjekt · Gefährdung · Schaden · Schutzbedarf · Risiko · Maßnahme</bdi></h2>
+  <p>تخيّل بيتك. هذا المثال يشرح كل الكلمات:</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الكلمة الألمانية</th><th>المعنى</th><th>في البيت 🏠</th><th>في المكتب</th></tr>
+    <tr><td><bdi>das Zielobjekt</bdi></td><td>الشيء الذي نحميه</td><td>التلفاز في البيت</td><td>برنامج المكتب، الخادم، الأرشيف</td></tr>
+    <tr><td><bdi>die Gefährdung</bdi></td><td>شيء سيئ <b>يمكن</b> أن يحدث (تهديد)</td><td>لص</td><td>بريد احتيالي، سرقة، ماء في القبو</td></tr>
+    <tr><td><bdi>die Schwachstelle</bdi></td><td>نقطة ضعف (ثغرة) تسمح للتهديد بالنجاح</td><td>نافذة مفتوحة</td><td>تحديثات متوقفة، كلمة سر قصيرة</td></tr>
+    <tr><td><bdi>der Schaden</bdi></td><td>النتيجة السيئة إذا حدث التهديد</td><td>التلفاز مسروق</td><td>بيانات الرواتب وصلت لغرباء</td></tr>
+    <tr><td><bdi>der Schutzbedarf</bdi></td><td>كم سيكون الضرر سيئاً: <bdi>normal / hoch / sehr hoch</bdi></td><td>تلفاز قديم = عادي، مجوهرات = عالٍ جداً</td><td>برنامج المكتب: السرية <bdi>sehr hoch</bdi></td></tr>
+    <tr><td><bdi>das Risiko</bdi></td><td>الاحتمال × شدة الضرر</td><td>لص يأتي كثيراً × ضرر كبير = خطر عالٍ</td><td>تصيّد: كثير × عالٍ جداً = <bdi>hoch</bdi></td></tr>
+    <tr><td><bdi>die Maßnahme</bdi></td><td>ما نفعله ضد التهديد (الإجراء)</td><td>إغلاق النافذة، جرس إنذار</td><td>جدار حماية، كلمة سر، نسخ احتياطي، تدريب</td></tr>
+  </table></div>
+
+  <h3>الأنواع الأربعة للأشياء المحمية <bdi>Zielobjekte</bdi></h3>
+  <div class="trio">
+    <div><b class="big"><bdi>Anwendungen</bdi></b>التطبيقات / البرامج<br><span class="small">البريد، برنامج المكتب، <bdi>ELSTER</bdi></span></div>
+    <div><b class="big"><bdi>IT-Systeme</bdi></b>الأجهزة<br><span class="small">الخادم، الحواسيب، الراوتر، الطابعة، الهواتف</span></div>
+    <div><b class="big"><bdi>Räume</bdi></b>الغرف<br><span class="small">الاستقبال، غرفة الخادم، الأرشيف</span></div>
+    <div><b class="big"><bdi>Kommunikations&shy;verbindungen</bdi></b>وصلات الاتصال<br><span class="small">الشبكة المحلية، الإنترنت، الصيانة عن بعد</span></div>
+  </div>
+
+  <div class="box trap"><span class="lbl">خطأ شائع 1</span><bdi>Firewall</bdi> (جدار الحماية) أو <bdi>Passwort</bdi> (كلمة السر) هي <b>إجراءات</b> (<bdi>Maßnahmen</bdi>)، وليست تهديدات (<bdi>Gefährdungen</bdi>). التهديد هو الشيء السيئ، مثل: <bdi>Phishing</bdi>، <bdi>Diebstahl</bdi>، <bdi>Wasserschaden</bdi>.</div>
+  <div class="box trap"><span class="lbl">خطأ شائع 2</span><bdi>Schutzbedarf</bdi> ليس الحماية الموجودة! السؤال هو: <b>كم سيكون الضرر سيئاً؟</b> حتى لو يوجد كلمة سر. الجملة «<bdi>normal, weil es ein Passwort gibt</bdi>» خاطئة دائماً.</div>
+
+  <div class="de">Eine Gefährdung trifft ein Zielobjekt. Dann entsteht ein Schaden. Der Schutzbedarf sagt, wie schlimm dieser Schaden wäre.</div>
+  <div class="tr">التهديد يصيب شيئاً محمياً. عندها يحدث ضرر. الحاجة إلى الحماية تقول كم سيكون هذا الضرر سيئاً.</div>
+  <button class="done-btn" data-id="l3"></button>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="l4">
+  <h2><span class="n">4</span>الطريق حسب BSI<bdi>Der Weg nach BSI IT-Grundschutz</bdi></h2>
+  <p><bdi>BSI</bdi> = <bdi>Bundesamt für Sicherheit in der Informationstechnik</bdi>: الهيئة الاتحادية الألمانية لأمن المعلومات. كتبت دليلاً اسمه <bdi>IT-Grundschutz</bdi>: كيف تحمي شركة خطوة بخطوة. المكتب يتبع المستوى الأساسي <bdi>Basis-Absicherung</bdi> (الحماية الأساسية).</p>
+  <p>كل وضعية تعلّم (<bdi>LS</bdi>) في <bdi>LF 4</bdi> هي خطوة على هذا الطريق:</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الخطوة</th><th>بالعربية</th><th>في الصف</th></tr>
+    <tr><td><bdi>Sicherheitsleitlinie</bdi></td><td>سياسة الأمن: الوثيقة العليا</td><td>معطاة من المكتب</td></tr>
+    <tr><td><bdi>Strukturanalyse</bdi></td><td>تحليل البنية: ماذا يوجد عندنا؟ (جرد)</td><td><bdi>LS 4.1</bdi></td></tr>
+    <tr><td><bdi>Schutzbedarfsfeststellung</bdi></td><td>تحديد الحاجة إلى الحماية: كم هو مهم؟</td><td><bdi>LS 4.2</bdi></td></tr>
+    <tr><td><bdi>Risiko und Reihenfolge</bdi></td><td>المخاطر والترتيب: بماذا نبدأ؟</td><td><bdi>LS 4.2</bdi></td></tr>
+    <tr><td><bdi>Maßnahmen (TOM, Härtung)</bdi></td><td>الإجراءات: الحماية الفعلية</td><td><bdi>LS 4.3</bdi> و <bdi>LS 4.4</bdi></td></tr>
+    <tr><td><bdi>Schulung, Überprüfung</bdi></td><td>تدريب الموظفين والمراجعة كل سنة</td><td><bdi>LS 4.5</bdi></td></tr>
+  </table></div>
+  <div class="box idea"><span class="lbl">مثل تأمين أثاث البيت</span>أولاً القائمة (ماذا أملك؟) ← ثم القيمة (كم سيكون فقدانه سيئاً؟) ← ثم الحماية (قفل، إنذار).</div>
+
+  <h3>سياسة الأمن في المكتب <bdi>Sicherheitsleitlinie</bdi></h3>
+  <ul>
+    <li>قصيرة، موقّعة من المديرة، <b>ملزمة لكل الموظفين</b> (<bdi>verbindlich für alle</bdi>).</li>
+    <li>الأهداف: بيانات العملاء سرية (<bdi>Vertraulichkeit</bdi>)، الحسابات والرواتب صحيحة (<bdi>Integrität</bdi>)، البرنامج والملفات والبريد تعمل في أوقات التسليم (<bdi>Verfügbarkeit</bdi>).</li>
+    <li>المعيار الأدنى: <bdi>Basis-Absicherung nach BSI</bdi>.</li>
+    <li>المسؤولة: صاحبة المكتب <bdi>Birgit Lensing</bdi>. جهة الاتصال: مدير المكتب <bdi>Tim Arts</bdi>. شركة <bdi>Schwanenburg IT</bdi> تنصح وتنفّذ.</li>
+    <li>كل موظف يبلّغ فوراً عن أي شيء غريب، ويحضر تدريباً كل سنة. السياسة تُراجع كل سنة وبعد كل حادثة.</li>
+  </ul>
+  <div class="de">Die Sicherheitsleitlinie ist das oberste Dokument der Informationssicherheit. Sie ist von der Leitung unterschrieben und für alle verbindlich.</div>
+  <div class="tr">سياسة الأمن هي الوثيقة العليا لأمن المعلومات. هي موقّعة من الإدارة وملزمة للجميع.</div>
+  <button class="done-btn" data-id="l4"></button>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="l5">
+  <h2><span class="n">5</span>تحليل البنية<bdi>Strukturanalyse (LS 4.1)</bdi></h2>
+  <p>قبل أن نحمي شيئاً، يجب أن نعرف ماذا يوجد. <bdi>Strukturanalyse</bdi> = قائمة بكل الأشياء المحمية في <b>أربعة جداول</b>. مصادر المعلومات: مخطط الشبكة من <bdi>LF 3</bdi> (<bdi>Netzplan</bdi>) وجولة في المكتب.</p>
+  <p>أعمدة كل جدول: <bdi>Nr. · Zielobjekt · Beschreibung · Wer nutzt es? · Gefährdungen · Schutzziel</bdi><br><span class="small">(رقم · الشيء · الوصف · من يستعمله؟ · التهديدات · هدف الحماية). الأجهزة المتشابهة يمكن أن تكون في سطر واحد.</span></p>
+
+  <div class="tbl"><table>
+    <tr><th>النوع</th><th>الأشياء في مكتب Rheinblick</th></tr>
+    <tr><td><b>A</b> <bdi>Anwendungen</bdi></td><td class="l">A1 E-Mail und Kalender · A2 Kanzleisoftware · A3 Dateiablage mit Mandantenakten · A4 ELSTER · A5 Onlinebanking · A6 Webseite der Kanzlei</td></tr>
+    <tr><td><b>S</b> <bdi>IT-Systeme</bdi></td><td class="l">S1 PC-Empfang · S2 Server-Kanzlei · S3 PCs Sachbearbeitung und Lohn (EG) · S4 PCs Beratung (1. OG) · S5 Router GW-Rheinblick · S6 Switches SW-EG und SW-OG · S7 Drucker-EG · S8 Dienstliche Smartphones</td></tr>
+    <tr><td><b>R</b> <bdi>Räume</bdi></td><td class="l">R1 Empfang (EG) · R2 Technikschrank / Serverraum (EG) · R3 Büros Sachbearbeitung und Lohn · R4 Büros Beratung (1. OG) · R5 Besprechungsraum · R6 Archiv im Keller</td></tr>
+    <tr><td><b>K</b> <bdi>Kommunikations&shy;verbindungen</bdi></td><td class="l">K1 LAN im EG und E-Mail nach außen · K2 Verbindung SW-EG ↔ SW-OG · K3 Internetanschluss über den Router · K4 Datenaustausch mit dem Rechenzentrum · K5 Fernwartung über das Internet</td></tr>
+  </table></div>
+  <p class="small">كلمات: <bdi>EG = Erdgeschoss</bdi> الطابق الأرضي · <bdi>1. OG = Obergeschoss</bdi> الطابق الأول · <bdi>Keller</bdi> القبو · <bdi>Fernwartung</bdi> الصيانة عن بعد · <bdi>Rechenzentrum</bdi> مركز البيانات.</p>
+
+  <h3>التهديدات النموذجية <bdi>typische Gefährdungen</bdi></h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th><th>الهدف المتضرر غالباً</th></tr>
+    <tr><td>die Phishing-Mail</td><td>بريد احتيالي يسرق كلمات السر</td><td><bdi>Vertraulichkeit</bdi></td></tr>
+    <tr><td>die Schadsoftware / Ransomware</td><td>برنامج خبيث / برنامج فدية يشفّر الملفات</td><td><bdi>Verfügbarkeit</bdi>, <bdi>Integrität</bdi></td></tr>
+    <tr><td>der Diebstahl</td><td>سرقة (جهاز، هاتف)</td><td><bdi>Vertraulichkeit</bdi>, <bdi>Verfügbarkeit</bdi></td></tr>
+    <tr><td>der Einbruch</td><td>اقتحام / سطو على المكان</td><td><bdi>Vertraulichkeit</bdi></td></tr>
+    <tr><td>der Wasserschaden</td><td>ضرر بسبب الماء</td><td><bdi>Verfügbarkeit</bdi>, <bdi>Integrität</bdi></td></tr>
+    <tr><td>der Brand / das Feuer</td><td>حريق</td><td><bdi>Verfügbarkeit</bdi></td></tr>
+    <tr><td>der Stromausfall</td><td>انقطاع الكهرباء</td><td><bdi>Verfügbarkeit</bdi></td></tr>
+    <tr><td>der Bedienfehler</td><td>خطأ في الاستعمال من الموظف</td><td><bdi>Integrität</bdi></td></tr>
+    <tr><td>das Social Engineering</td><td>خداع الناس بالكلام ليعطوا معلومات</td><td><bdi>Vertraulichkeit</bdi></td></tr>
+    <tr><td>das Shoulder Surfing</td><td>النظر فوق الكتف إلى الشاشة</td><td><bdi>Vertraulichkeit</bdi></td></tr>
+    <tr><td>der Ausfall des Internets</td><td>انقطاع الإنترنت</td><td><bdi>Verfügbarkeit</bdi></td></tr>
+    <tr><td>das Abhören</td><td>التنصّت على اتصال غير محمي</td><td><bdi>Vertraulichkeit</bdi></td></tr>
+  </table></div>
+
+  <h3>أمثلة: تهديد + هدف الحماية</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الجدول</th><th>التهديد</th><th>الهدف</th></tr>
+    <tr><td><bdi>Anwendungen</bdi></td><td class="l">Phishing-Mail lockt auf eine falsche Anmeldeseite, Zugangsdaten werden gestohlen</td><td><bdi>Vertraulichkeit</bdi></td></tr>
+    <tr><td><bdi>Anwendungen</bdi></td><td class="l">Fehler beim Update der Kanzleisoftware rechnet Löhne falsch</td><td><bdi>Integrität</bdi></td></tr>
+    <tr><td><bdi>IT-Systeme</bdi></td><td class="l">Ransomware verschlüsselt den Server</td><td><bdi>Verfügbarkeit</bdi></td></tr>
+    <tr><td><bdi>Räume</bdi></td><td class="l">Wasserschaden im Keller weicht Akten auf</td><td><bdi>Verfügbarkeit</bdi>, <bdi>Integrität</bdi></td></tr>
+    <tr><td><bdi>Verbindungen</bdi></td><td class="l">Fremde hören eine ungesicherte Fernwartung mit</td><td><bdi>Vertraulichkeit</bdi></td></tr>
+  </table></div>
+
+  <h3>«تهديد بكلماتك» – نموذج جاهز</h3>
+  <div class="de">Eine Mitarbeiterin öffnet den Anhang einer gefälschten Mail. Eine Schadsoftware verschlüsselt die Mandantenakten auf dem Server, und niemand kann mehr arbeiten. Betroffen ist die Verfügbarkeit. Eine Maßnahme: tägliche Datensicherung, die getrennt vom Netz aufbewahrt wird.</div>
+  <div class="tr">موظفة تفتح مرفق بريد مزيّف. برنامج خبيث يشفّر ملفات العملاء على الخادم، ولا أحد يستطيع العمل. المتضرر هو التوفر. إجراء مناسب: نسخ احتياطي يومي يُحفظ منفصلاً عن الشبكة.</div>
+  <div class="box mem"><span class="lbl">القالب</span>ماذا يحدث؟ ← أي هدف تضرر؟ ← إجراء واحد. <bdi>Was passiert? → Welches Schutzziel? → Eine Maßnahme.</bdi></div>
+  <button class="done-btn" data-id="l5"></button>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="l6">
+  <h2><span class="n">6</span>فئات الحاجة إلى الحماية<bdi>Schutzbedarfskategorien (LS 4.2)</bdi></h2>
+  <p>ليس كل شيء بنفس الأهمية. لذلك نعطي لكل شيء ولكل هدف من الأهداف الثلاثة فئة: <span class="tag ok">normal</span> عادي · <span class="tag nb">hoch</span> عالٍ · <span class="tag no">sehr hoch</span> عالٍ جداً.</p>
+  <p>الحدود بين الفئات <b>تحددها كل شركة بنفسها</b>. هذه حدود مكتب Rheinblick:</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>إذا…</th><th><bdi>normal</bdi></th><th><bdi>hoch</bdi></th><th><bdi>sehr hoch</bdi></th></tr>
+    <tr><td>القوانين والعقود<br><bdi>Gesetze, Verträge</bdi></td><td>عواقب صغيرة، مثل رسوم تأخير صغيرة</td><td>غرامة (<bdi>Bußgeld</bdi>)، تعويض للعملاء، يجب الإبلاغ عن تسريب</td><td>كسر واجب كتمان السر (<bdi>§ 203 StGB</bdi>)، ترخيص المكتب في خطر</td></tr>
+    <tr><td>بيانات العملاء<br><bdi>Daten von Mandanten</bdi></td><td>لا بيانات أشخاص، أو بيانات عامة فقط (مثل الموقع الإلكتروني)</td><td><b>أسماء، عناوين، مواعيد</b> العملاء تصل لغرباء</td><td>بيانات <b>الرواتب أو الضرائب أو الأموال</b> تصل لغرباء</td></tr>
+    <tr><td>إنجاز العمل<br><bdi>Aufgabenerfüllung</bdi></td><td>يمكن الاستغناء عنه <b>أكثر من يوم عمل</b></td><td>أكثر من ساعتين، لكن <b>يوم عمل واحد على الأكثر</b></td><td><b>ساعتان على الأكثر</b> (مثل يوم التسليم أو حساب الرواتب آخر الشهر)</td></tr>
+    <tr><td>الضرر المالي<br><bdi>Finanzieller Schaden</bdi></td><td>أقل من 5.000 €</td><td>من 5.000 € حتى 50.000 € (مع الحدّين)</td><td>أكثر من 50.000 € (يهدد وجود المكتب)</td></tr>
+  </table></div>
+
+  <div class="box mem"><span class="lbl">القواعد الذهبية للحدود – تأتي كثيراً في الامتحان!</span>
+    <ul>
+      <li>بالضبط <b>5.000 €</b> = <bdi>hoch</bdi></li>
+      <li>بالضبط <b>50.000 €</b> = <bdi>hoch</bdi> · أكثر من 50.000 € = <bdi>sehr hoch</bdi></li>
+      <li>بالضبط <b>يوم عمل واحد</b> (<bdi>ein Arbeitstag</bdi>) = <bdi>hoch</bdi></li>
+      <li>بالضبط <b>ساعتان</b> (<bdi>zwei Stunden</bdi>) = <bdi>sehr hoch</bdi></li>
+      <li>إذا الضرر يلمس عدة أسطر في الجدول، نأخذ <b>أعلى فئة</b>.</li>
+    </ul>
+  </div>
+  <div class="box idea"><span class="lbl">ملاحظة عن الوقت</span>كلما كان الوقت <b>أقصر</b> (لا نستطيع الانتظار)، كانت الحاجة <b>أعلى</b>. ساعتان فقط = عالٍ جداً. أكثر من يوم = عادي.</div>
+
+  <h3>الأسئلة الستة للضرر حسب BSI <bdi>Schadensszenarien</bdi></h3>
+  <ol>
+    <li><bdi>Verstoß gegen Gesetze, Vorschriften oder Verträge</bdi> – مخالفة القوانين أو العقود</li>
+    <li><bdi>Beeinträchtigung des Datenschutzes</bdi> – ضرر لحماية البيانات الشخصية</li>
+    <li><bdi>Beeinträchtigung der persönlichen Unversehrtheit</bdi> – ضرر لسلامة الإنسان الجسدية</li>
+    <li><bdi>Beeinträchtigung der Aufgabenerfüllung</bdi> – تعطّل العمل</li>
+    <li><bdi>negative Innen- oder Außenwirkung (Ansehen)</bdi> – ضرر للسمعة</li>
+    <li><bdi>finanzielle Auswirkungen</bdi> – عواقب مالية</li>
+  </ol>
+
+  <h3>كيف نصنّف تطبيقاً؟ ثلاثة أسئلة</h3>
+  <div class="trio">
+    <div><b><bdi>V</bdi> السرية</b><br><bdi>Was wäre, wenn Fremde es lesen?</bdi><br>ماذا لو قرأه غرباء؟</div>
+    <div><b><bdi>I</bdi> السلامة</b><br><bdi>Was wäre, wenn es falsch ist und niemand es merkt?</bdi><br>ماذا لو كان خاطئاً ولم يلاحظ أحد؟</div>
+    <div><b><bdi>A</bdi> التوفر</b><br><bdi>Was wäre, wenn es ausfällt? Wie lange ginge es ohne?</bdi><br>ماذا لو تعطّل؟ كم نستطيع العمل بدونه؟</div>
+  </div>
+  <p class="small">في الجداول: <bdi>V</bdi> = <bdi>Vertraulichkeit</bdi>، <bdi>I</bdi> = <bdi>Integrität</bdi>، <bdi>A</bdi> = <bdi>Verfügbarkeit</bdi> (من الإنجليزية <bdi>Availability</bdi>).</p>
+
+  <div class="tbl"><table class="cmp">
+    <tr><th>التطبيق</th><th>V</th><th>I</th><th>A</th><th>السبب (الضرر)</th></tr>
+    <tr><td><bdi>A2 Kanzleisoftware</bdi></td><td>sehr hoch</td><td>hoch</td><td>sehr hoch</td><td>V: بيانات الرواتب والضرائب تصل لغرباء. I: كشف راتب خاطئ، المكتب يدفع تعويضاً. A: عند حساب الرواتب آخر الشهر ساعتان فقط.</td></tr>
+    <tr><td><bdi>A3 Dateiablage</bdi></td><td>sehr hoch</td><td>hoch</td><td>hoch</td><td>A: يمكن العمل بدونه أكثر من ساعتين لكن يوماً واحداً على الأكثر.</td></tr>
+    <tr><td><bdi>A4 ELSTER</bdi></td><td>sehr hoch</td><td>hoch</td><td>sehr hoch</td><td>A: يوم التسليم ساعتان على الأكثر.</td></tr>
+    <tr><td><bdi>A5 Onlinebanking</bdi></td><td>sehr hoch</td><td>sehr hoch</td><td>normal</td><td>I: حوالة مزوّرة قد تكلف أكثر من 50.000 €. A: الحوالة يمكن أن تخرج غداً.</td></tr>
+    <tr><td><bdi>A6 Webseite</bdi></td><td>normal</td><td>hoch</td><td>normal</td><td>V: بيانات عامة فقط. I: محتوى مزوّر يضر السمعة عند عملاء كثيرين.</td></tr>
+  </table></div>
+
+  <h3>كيف تكتب السبب؟ <bdi>Begründung</bdi></h3>
+  <p><span class="tag no">✗ خطأ</span> <bdi>hoch, weil die Software wichtig ist</bdi> · <bdi>sehr hoch, weil sehr hoch</bdi> · <bdi>normal, weil es ein Passwort gibt</bdi></p>
+  <p><span class="tag ok">✓ صحيح</span> اذكر <b>الضرر</b> الذي يطابق حدود المكتب:</p>
+  <div class="de">sehr hoch: Lohndaten gelangen an Fremde, Bruch der Schweigepflicht.</div>
+  <div class="tr">عالٍ جداً: بيانات الرواتب تصل لغرباء، كسر واجب كتمان السر.</div>
+  <div class="de">hoch: Der Ausfall lässt sich mehr als zwei Stunden, aber höchstens einen Arbeitstag überbrücken.</div>
+  <div class="tr">عالٍ: يمكن تحمّل التعطّل أكثر من ساعتين، لكن يوم عمل واحد على الأكثر.</div>
+  <button class="done-btn" data-id="l6"></button>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="l7">
+  <h2><span class="n">7</span>مبدأ الحد الأقصى، التراكم، التوزيع<bdi>Maximumprinzip · Kumulationseffekt · Verteilungseffekt</bdi></h2>
+  <p>الخادم وحده ليس له «قيمة». قيمته تأتي من البرامج والبيانات التي عليه. لذلك:</p>
+  <div class="box idea"><span class="lbl"><bdi>Maximumprinzip</bdi> = مبدأ الحد الأقصى</span>الجهاز يأخذ <b>أعلى قيمة</b> من التطبيقات التي تعمل عليه، <b>لكل هدف وحده</b> (V وحده، I وحده، A وحده).<br>مثل الخزنة 🔐: قيمتها = قيمة أغلى شيء بداخلها.</div>
+
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th>V</th><th>I</th><th>A</th></tr>
+    <tr><td><bdi>A2 Kanzleisoftware</bdi></td><td>sehr hoch</td><td>hoch</td><td>sehr hoch</td></tr>
+    <tr><td><bdi>A3 Dateiablage</bdi></td><td>sehr hoch</td><td>hoch</td><td>hoch</td></tr>
+    <tr><td>← <bdi>S2 Server-Kanzlei</bdi> (الحد الأقصى)</td><td><b>sehr hoch</b></td><td><b>hoch</b> → مع التراكم: <b>sehr hoch</b></td><td><b>sehr hoch</b></td></tr>
+  </table></div>
+
+  <div class="trio">
+    <div><b class="big">⬆️ <bdi>Kumulationseffekt</bdi></b><b>أثر التراكم</b>: أشياء كثيرة في مكان واحد. الأضرار تُجمع، فتصبح الحاجة <b>أعلى</b> من كل تطبيق وحده.<br><span class="small">مثال: كل الحسابات وكل الملفات على خادم واحد. خطأ واحد يصيب كل العملاء معاً ← I من <bdi>hoch</bdi> إلى <bdi>sehr hoch</bdi>.</span></div>
+    <div><b class="big">⬇️ <bdi>Verteilungseffekt</bdi></b><b>أثر التوزيع</b>: يوجد بديل، أو جزء فقط على الجهاز. الحاجة يمكن أن تكون <b>أقل</b>.<br><span class="small">مثال: حاسوب يتعطل ← الزميلة تعمل على الحاسوب المجاور ← A <bdi>hoch</bdi> بدل <bdi>sehr hoch</bdi>.</span></div>
+  </div>
+
+  <div class="tbl"><table class="cmp">
+    <tr><th>الجهاز</th><th>التطبيقات عليه</th><th>V</th><th>I</th><th>A</th><th>السبب</th></tr>
+    <tr><td><bdi>S2 Server</bdi></td><td>A2, A3</td><td>sehr hoch</td><td>sehr hoch</td><td>sehr hoch</td><td>الحد الأقصى + تراكم عند I</td></tr>
+    <tr><td><bdi>S3 PCs Sachbearbeitung</bdi></td><td>A1–A5</td><td>sehr hoch</td><td>sehr hoch</td><td>hoch</td><td>توزيع عند A: الحاسوب المجاور</td></tr>
+    <tr><td><bdi>S5 Router</bdi></td><td>A1, A2, A4, A5</td><td>sehr hoch</td><td>sehr hoch</td><td>sehr hoch</td><td>البريد و<bdi>ELSTER</bdi> والبنك تمر عبره</td></tr>
+    <tr><td><bdi>S7 Drucker-EG</bdi></td><td>A2, A3</td><td>sehr hoch</td><td>hoch</td><td>normal</td><td>تطبع كشوف الرواتب. توزيع عند A: الطباعة يمكن أن تنتظر</td></tr>
+    <tr><td><bdi>S8 Smartphones</bdi></td><td>A1</td><td>hoch</td><td>hoch</td><td>normal</td><td>الحد الأقصى من A1</td></tr>
+  </table></div>
+
+  <h3>الغرف والوصلات ترث أيضاً</h3>
+  <p>الحاجة «تنتقل» من التطبيقات ← إلى الأجهزة ← إلى الغرف والوصلات:</p>
+  <ul>
+    <li><b>الغرفة</b> تأخذ على الأقل أعلى قيمة لما <b>بداخلها</b>. مثال: <bdi>R2 Technikschrank</bdi> فيها الخادم والراوتر ← كلها <bdi>sehr hoch</bdi>.</li>
+    <li><b>الوصلة</b> تأخذ على الأقل أعلى قيمة لما <b>يمر عبرها</b>. مثال: <bdi>K3 Internetanschluss</bdi> عبره البريد و<bdi>ELSTER</bdi> والبنك ← <bdi>sehr hoch</bdi>.</li>
+    <li>مثال للأرشيف <bdi>R6</bdi>: V <bdi>sehr hoch</bdi> (أوراق ضرائب)، I <bdi>hoch</bdi>، A <bdi>normal</bdi> (نادراً ما نحتاج الملفات).</li>
+  </ul>
+  <div class="de">Ein IT-System bekommt je Grundwert den höchsten Schutzbedarf der Anwendungen, die darauf laufen.</div>
+  <div class="tr">الجهاز يأخذ لكل قيمة أساسية أعلى حاجة حماية من التطبيقات التي تعمل عليه.</div>
+  <button class="done-btn" data-id="l7"></button>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="l8">
+  <h2><span class="n">8</span>مصفوفة المخاطر والترتيب<bdi>Risiko-Matrix und Reihenfolge</bdi></h2>
+  <p>المكتب لا يستطيع حماية كل شيء في نفس الوقت. بماذا يبدأ؟ بالخطر الأكبر.</p>
+  <div class="box mem"><span class="lbl">القاعدة</span><bdi>Risiko = Eintrittswahrscheinlichkeit × Schaden</bdi><br>الخطر = احتمال الحدوث × شدة الضرر</div>
+
+  <div class="trio">
+    <div><b>الاحتمال <bdi>Wahrscheinlichkeit</bdi></b><br><bdi>selten</bdi> = 1 (نادراً: مرة كل بضع سنوات)<br><bdi>gelegentlich</bdi> = 2 (أحياناً: مرة في السنة تقريباً)<br><bdi>häufig</bdi> = 3 (كثيراً: عدة مرات في السنة)</div>
+    <div><b>الضرر <bdi>Schaden</bdi></b><br>= الحاجة إلى الحماية من جدولك<br><bdi>normal</bdi> = 1<br><bdi>hoch</bdi> = 2<br><bdi>sehr hoch</bdi> = 3</div>
+    <div><b>النتيجة <bdi>Risiko</bdi></b><br>1–2 = <bdi>gering</bdi> (منخفض)<br>3–4 = <bdi>mittel</bdi> (متوسط)<br>6 أو 9 = <bdi>hoch</bdi> (عالٍ)</div>
+  </div>
+
+  <div class="tbl"><table class="cmp">
+    <tr><th>الاحتمال ↓ · الضرر →</th><th><bdi>normal (1)</bdi></th><th><bdi>hoch (2)</bdi></th><th><bdi>sehr hoch (3)</bdi></th></tr>
+    <tr><td><bdi>häufig (3)</bdi></td><td>3 · <span class="tag nb">mittel</span></td><td>6 · <span class="tag no">hoch</span></td><td>9 · <span class="tag no">hoch</span></td></tr>
+    <tr><td><bdi>gelegentlich (2)</bdi></td><td>2 · <span class="tag ok">gering</span></td><td>4 · <span class="tag nb">mittel</span></td><td>6 · <span class="tag no">hoch</span></td></tr>
+    <tr><td><bdi>selten (1)</bdi></td><td>1 · <span class="tag ok">gering</span></td><td>2 · <span class="tag ok">gering</span></td><td>3 · <span class="tag nb">mittel</span></td></tr>
+  </table></div>
+  <p class="small">أعلى اليمين في الجدول الألماني (هنا: أعلى اليسار) = الخطر الأكبر = نبدأ به.</p>
+
+  <h3>أمثلة محلولة</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>التهديد</th><th>يصيب · الهدف</th><th>الاحتمال</th><th>الضرر</th><th>الحساب</th><th>الخطر</th></tr>
+    <tr><td class="l">Schadsoftware oder Phishing über die Verbindung nach außen</td><td><bdi>K1</bdi> · <bdi>Integrität</bdi></td><td><bdi>häufig</bdi></td><td><bdi>sehr hoch</bdi></td><td>3×3=9</td><td><bdi>hoch</bdi></td></tr>
+    <tr><td class="l">Besucher sehen am Empfang Termine von Mandanten</td><td><bdi>A1</bdi> · <bdi>Vertraulichkeit</bdi></td><td><bdi>häufig</bdi></td><td><bdi>hoch</bdi></td><td>3×2=6</td><td><bdi>hoch</bdi></td></tr>
+    <tr><td class="l">Schlüssel zum Archiv geht verloren</td><td><bdi>R6</bdi> · <bdi>Vertraulichkeit</bdi></td><td><bdi>selten</bdi></td><td><bdi>sehr hoch</bdi></td><td>1×3=3</td><td><bdi>mittel</bdi></td></tr>
+    <tr><td class="l">Kaffee über die Tastatur am Empfang</td><td><bdi>S1</bdi> · <bdi>Verfügbarkeit</bdi></td><td><bdi>gelegentlich</bdi></td><td><bdi>normal</bdi></td><td>2×1=2</td><td><bdi>gering</bdi></td></tr>
+    <tr><td class="l">Diebstahl des PC am Empfang</td><td><bdi>S1</bdi> · <bdi>Vertraulichkeit</bdi></td><td><bdi>selten</bdi></td><td><bdi>hoch</bdi></td><td>1×2=2</td><td><bdi>gering</bdi></td></tr>
+  </table></div>
+  <div class="box trap"><span class="lbl">انتبه</span>قيمة الضرر <b>لا تخترعها</b>. خذها من جدولك: حاجة الحماية لهذا الشيء ولهذا الهدف بالضبط.</div>
+
+  <h3>الترتيب – نموذج جملة</h3>
+  <div class="de">Wir fangen mit Schadsoftware und Phishing an, weil sie mehrmals im Jahr vorkommen und eine Verbindung mit sehr hohem Schutzbedarf treffen. Das ist das höchste Risiko unserer Matrix (9).</div>
+  <div class="tr">نبدأ بالبرامج الخبيثة والتصيد، لأنها تحدث عدة مرات في السنة وتصيب وصلة حاجتها للحماية عالية جداً. هذا هو أعلى خطر في مصفوفتنا (9).</div>
+  <button class="done-btn" data-id="l8"></button>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="l9">
+  <h2><span class="n">9</span>حماية بيانات العملاء<bdi>LS 4.3 · Mandantendaten schützen · TOM · Datenpanne</bdi></h2>
+  <p class="small"><bdi>LS 4.3</bdi> في Moodle: 18.01. و 01.02. – المنتج: جدول <bdi>TOM</bdi> وخطوات الإبلاغ عن تسريب بيانات بعد بريد تصيّد.</p>
+
+  <h3>البيانات الشخصية و DSGVO</h3>
+  <p><bdi>personenbezogene Daten</bdi> = بيانات شخصية: كل معلومة عن إنسان معروف. مثل: الاسم، العنوان، تاريخ الميلاد، الراتب، رقم الضريبة، البريد الإلكتروني.</p>
+  <p><bdi>DSGVO = Datenschutz-Grundverordnung</bdi> = اللائحة الأوروبية العامة لحماية البيانات (بالإنجليزية <bdi>GDPR</bdi>). في ألمانيا يوجد أيضاً <bdi>BDSG</bdi>.</p>
+
+  <h3>الإجراءات التقنية والتنظيمية <bdi>TOM</bdi></h3>
+  <p><bdi>TOM = technische und organisatorische Maßnahmen</bdi>. <b>تقنية</b> = بالجهاز والبرنامج. <b>تنظيمية</b> = بالقواعد والناس.</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الإجراء</th><th>النوع</th><th>بالعربية ومثال</th></tr>
+    <tr><td><bdi>Zutrittskontrolle</bdi></td><td>غالباً تقني/مادي</td><td>من يدخل <b>الغرفة</b>؟ قفل، بطاقة، غرفة الخادم مغلقة</td></tr>
+    <tr><td><bdi>Zugangskontrolle</bdi></td><td>تقني</td><td>من يدخل <b>النظام</b>؟ تسجيل الدخول بكلمة سر وعامل ثانٍ</td></tr>
+    <tr><td><bdi>Zugriffskontrolle</bdi></td><td>تقني</td><td>من يرى <b>أي بيانات</b>؟ صلاحيات: الاستقبال لا يرى ملفات الرواتب</td></tr>
+    <tr><td><bdi>Verschlüsselung</bdi></td><td>تقني</td><td>تشفير: <bdi>BitLocker</bdi>، اتصال <bdi>VPN</bdi>، بريد مشفّر</td></tr>
+    <tr><td><bdi>Pseudonymisierung</bdi></td><td>تقني</td><td>استبدال الاسم برقم، فلا نعرف الشخص مباشرة</td></tr>
+    <tr><td><bdi>Datensicherung (Backup)</bdi></td><td>تقني</td><td>نسخ احتياطي يومي، محفوظ منفصلاً عن الشبكة</td></tr>
+    <tr><td><bdi>Schulung</bdi></td><td>تنظيمي</td><td>تدريب الموظفين: كيف أعرف بريد التصيد؟</td></tr>
+    <tr><td><bdi>Clean-Desk-Regel</bdi></td><td>تنظيمي</td><td>مكتب نظيف: لا أوراق عملاء على الطاولة عند المغادرة</td></tr>
+    <tr><td><bdi>Rechte- und Rollenkonzept</bdi></td><td>تنظيمي</td><td>من له أي صلاحية؟ مكتوب ومتفق عليه</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">لا تخلط: Zutritt – Zugang – Zugriff</span>
+    <bdi>Zutritt</bdi> = <b>الباب</b> 🚪 (الغرفة) · <bdi>Zugang</bdi> = <b>تسجيل الدخول</b> 💻 (النظام) · <bdi>Zugriff</bdi> = <b>البيانات</b> 📁 (الصلاحيات)
+  </div>
+
+  <h3>خطوات الإبلاغ عن تسريب بيانات <bdi>Meldeablauf Datenpanne</bdi></h3>
+  <p>مثال: موظف ضغط على رابط في بريد تصيّد وأدخل كلمة السر. ماذا نفعل؟</p>
+  <ol>
+    <li><b>إبلاغ داخلي فوراً</b> <bdi>sofort intern melden</bdi>: للمدير (<bdi>Tim Arts</bdi>) ولشركة الـ IT.</li>
+    <li><b>تقليل الضرر</b> <bdi>Schaden begrenzen</bdi>: تغيير كلمة السر، فصل الجهاز عن الشبكة، إيقاف الحساب.</li>
+    <li><b>التوثيق</b> <bdi>dokumentieren</bdi>: ماذا حدث؟ متى؟ أي بيانات؟ ماذا فعلنا؟</li>
+    <li><b>الإبلاغ للجهة الرقابية خلال 72 ساعة</b> <bdi>Meldung an die Aufsichtsbehörde innerhalb von 72 Stunden</bdi> (<bdi>Art. 33 DSGVO</bdi>).</li>
+    <li><b>إخبار الأشخاص المتضررين</b> إذا كان الخطر عليهم عالياً <bdi>Betroffene informieren</bdi> (<bdi>Art. 34 DSGVO</bdi>).</li>
+  </ol>
+  <div class="box mem"><span class="lbl">رقم مهم جداً</span><b>72 ساعة</b> (= 3 أيام) من وقت معرفة التسريب. <bdi>innerhalb von 72 Stunden</bdi>.</div>
+
+  <h3>كيف تعرف بريد التصيد؟ <bdi>Merkmale einer Phishing-Mail</bdi></h3>
+  <ul>
+    <li>عنوان المرسل غريب أو لا يطابق الشركة <bdi>falsche Absenderadresse</bdi></li>
+    <li>ضغط وتهديد: «حسابك سيُغلق اليوم!» <bdi>Zeitdruck, Drohung</bdi></li>
+    <li>رابط يذهب إلى موقع آخر <bdi>Link führt auf eine fremde Seite</bdi></li>
+    <li>طلب كلمة السر أو بيانات البنك <bdi>Abfrage von Zugangsdaten</bdi></li>
+    <li>مرفق غريب، مثل <bdi>Rechnung.pdf.exe</bdi> <bdi>verdächtiger Anhang</bdi></li>
+    <li>تحية عامة وأخطاء لغوية <bdi>allgemeine Anrede, Rechtschreibfehler</bdi></li>
+  </ul>
+  <div class="de">Eine Datenpanne muss in der Regel innerhalb von 72 Stunden an die Aufsichtsbehörde gemeldet werden.</div>
+  <div class="tr">تسريب البيانات يجب في العادة أن يُبلَّغ عنه للجهة الرقابية خلال 72 ساعة.</div>
+  <button class="done-btn" data-id="l9"></button>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="l10">
+  <h2><span class="n">10</span>تقوية جهاز العمل<bdi>LS 4.4 · Den Arbeitsplatz absichern · Härtung</bdi></h2>
+  <p><bdi>Härtung</bdi> = تقوية النظام: نغلق نقاط الضعف في الحاسوب. في الصف لكل طالب حاسوب مكتب افتراضي (<bdi>PC-KANZLEI-…</bdi>). الخطوات:</p>
+  <ol>
+    <li><bdi>Prüfbericht vorher</bdi>: تقرير الفحص قبل التغيير (يُظهر القيم السيئة).</li>
+    <li><bdi>Maßnahmentabelle</bdi>: جدول من 9 أسطر <bdi>S1–S9</bdi>: نقطة الضعف مع القيمة، التهديد، الإجراء مع القيمة الجديدة، هدف الحماية.</li>
+    <li><bdi>Prüfbericht nachher</bdi>: تقرير الفحص بعد الإصلاح (يثبت أن الإجراء نجح).</li>
+    <li><bdi>Regeln für Anmeldung und Home-Office</bdi>: قواعد تسجيل الدخول والعمل من البيت.</li>
+  </ol>
+  <div class="box idea"><span class="lbl">كلمات مهمة</span>
+    <bdi>Prinzip der minimalen Rechte</bdi> (<bdi>Least Privilege</bdi>) = كل شخص يأخذ فقط الصلاحيات التي يحتاجها لعمله، لا أكثر.<br>
+    <bdi>Brute-Force-Angriff</bdi> = تجربة كل كلمات السر الممكنة واحدة بعد الأخرى بسرعة.<br>
+    <bdi>Wörterbuchangriff</bdi> = تجربة كلمات معروفة من قائمة (مثل <bdi>Sommer2026</bdi>).
+  </div>
+
+  <h3>المتطلبات التسع من BSI</h3>
+  <div class="box"><span class="lbl"><bdi>S1 · SYS.2.1.A3 Aktivieren von Autoupdate-Mechanismen</bdi></span>
+    المعنى: التحديثات التلقائية يجب أن تعمل.<br>
+    الضعف: <code>Updates pausiert bis 2027-02-15</code> · آخر تحديث قبل أكثر من سنة.<br>
+    التهديد: ثغرات معروفة تبقى مفتوحة، والمهاجم يستغلها ببرنامج خبيث (<bdi>Exploit</bdi>).<br>
+    الإجراء: <b>مخطط</b> (<bdi>geplant</bdi>): إلغاء الإيقاف وتثبيت كل التحديثات خارج أوقات التسليم.<br>
+    الهدف: <bdi>Vertraulichkeit, Integrität, Verfügbarkeit</bdi></div>
+  <div class="box"><span class="lbl"><bdi>S2 · ORP.4.A7 Vergabe von Zugriffsrechten</bdi></span>
+    المعنى: إعطاء الصلاحيات بشكل صحيح.<br>
+    الضعف: <code>Administratoren … praktikant</code> – المتدرب مدير للجهاز!<br>
+    التهديد: إذا فتح مرفقاً خبيثاً، يعمل البرنامج الخبيث بصلاحيات المدير.<br>
+    الإجراء: إخراج المتدرب من مجموعة المديرين ← مستخدم عادي (<bdi>Standardbenutzer</bdi>). مبدأ الصلاحيات الدنيا.<br>
+    الهدف: <bdi>Vertraulichkeit, Integrität</bdi></div>
+  <div class="box"><span class="lbl"><bdi>S3 · ORP.4.A22 Regelung zur Passwortqualität</bdi></span>
+    المعنى: قواعد لجودة كلمة السر.<br>
+    الضعف: <code>Mindestlaenge Kennwort 0</code> · <code>Komplexitaet verlangt 0</code> · <code>Kennwortchronik 0</code> · <code>Kontosperre nach Fehlversuchen 0</code><br>
+    التهديد: هجوم <bdi>Brute-Force</bdi> أو <bdi>Wörterbuchangriff</bdi> يخمّن كلمة السر بسرعة.<br>
+    الإجراء: طول أدنى 12، التعقيد مطلوب، تاريخ كلمات السر 5، قفل الحساب بعد 10 محاولات خاطئة.<br>
+    انتبه: حسب BSI لا نغيّر كلمة السر بانتظام، بل فقط عند <b>الشك</b> أنها سُرقت.<br>
+    الهدف: <bdi>Vertraulichkeit, Integrität</bdi></div>
+  <div class="box"><span class="lbl"><bdi>S4 · SYS.2.1.A31 Einrichtung lokaler Paketfilter</bdi></span>
+    المعنى: جدار الحماية على الجهاز (<bdi>Firewall</bdi> = <bdi>Paketfilter</bdi>).<br>
+    الضعف: <code>Firewall Public zu pruefen</code> (الملف العام غير مفعّل).<br>
+    التهديد: في شبكة عامة (مثل WLAN في القطار) يهاجم أحدٌ الخدمات المفتوحة مثل <bdi>SMB</bdi>.<br>
+    الإجراء: تشغيل جدار الحماية للملف العام ← <code>Firewall Public ok</code>.<br>
+    الهدف: <bdi>Vertraulichkeit, Integrität</bdi></div>
+  <div class="box"><span class="lbl"><bdi>S5 · SYS.2.1.A28 Verschlüsselung der Clients + CON.3.A5 Regelmäßige Datensicherung</bdi></span>
+    المعنى: تشفير الجهاز + نسخ احتياطي منتظم.<br>
+    الضعف: <code>BitLocker Laufwerk C FullyEncrypted / Schutz Off</code> · <code>Computerschutz 0 Punkte</code><br>
+    التهديد: الحاسوب يُسرق والسارق يقرأ القرص. / برنامج فدية ولا توجد نقطة استعادة.<br>
+    الإجراء: تشغيل حماية <bdi>BitLocker</bdi> مع <bdi>TPM</bdi> ومفتاح الاستعادة · تشغيل حماية النظام وإنشاء نقطة استعادة.<br>
+    الهدف: التشفير ← <bdi>Vertraulichkeit</bdi> · النسخ ← <bdi>Verfügbarkeit, Integrität</bdi></div>
+  <div class="box"><span class="lbl"><bdi>S6 · SYS.2.2.3.A20 Einsatz der Benutzerkontensteuerung (UAC)</bdi></span>
+    المعنى: نافذة التحكم بحساب المستخدم تسأل قبل أن يأخذ برنامج صلاحيات المدير.<br>
+    الضعف: <code>UAC Stufe (Admin) 0</code> (مطفأة).<br>
+    التهديد: برنامج خبيث يغيّر النظام دون أن يلاحظ أحد.<br>
+    الإجراء: <bdi>UAC</bdi> على «<bdi>immer benachrichtigen</bdi>» (أعلِم دائماً) ← <code>UAC Stufe 2</code>.<br>
+    الهدف: <bdi>Integrität, Vertraulichkeit</bdi></div>
+  <div class="box"><span class="lbl"><bdi>S7 · SYS.2.1.A24 Wechseldatenträger + OPS.1.1.4.A2 Schutzmechanismen</bdi></span>
+    المعنى: التعامل مع وسائط التخزين الخارجية (USB) + استعمال وسائل الحماية في النظام.<br>
+    الضعف: <code>Autoplay gesperrt 0</code> · <code>Dateiendungen ausgeblendet 1</code><br>
+    التهديد: فلاشة USB مجهّزة تشغّل برنامجاً خبيثاً تلقائياً. / ملف <bdi>Rechnung.pdf.exe</bdi> يبدو مثل <bdi>PDF</bdi> بريء.<br>
+    الإجراء: منع التشغيل التلقائي ← <code>255</code> · إظهار امتدادات الملفات ← <code>0</code>.<br>
+    الهدف: <bdi>Integrität, Verfügbarkeit, Vertraulichkeit</bdi></div>
+  <div class="box"><span class="lbl"><bdi>S8 · SYS.2.1.A1 Sichere Authentisierung von Benutzenden</bdi></span>
+    المعنى: تسجيل دخول آمن للمستخدمين.<br>
+    الضعف: <code>Kontosperre nach Fehlversuchen 0</code> · <code>Bildschirmschoner mit Kennwort aktiv=0</code><br>
+    التهديد: شخص يجرب كلمات سر بلا حدود، أو يجلس على حاسوب مفتوح عندما يذهب الموظف.<br>
+    الإجراء: قفل الحساب بعد محاولات خاطئة · قفل الشاشة بكلمة سر بعد بضع دقائق.<br>
+    الهدف: <bdi>Vertraulichkeit, Integrität</bdi></div>
+  <div class="box"><span class="lbl"><bdi>S9 · SYS.2.1.A16 Deaktivierung und Deinstallation nicht benötigter Komponenten</bdi></span>
+    المعنى: إيقاف وحذف الأجزاء التي لا نحتاجها.<br>
+    الضعف: <code>SMB 1.0 installiert Enabled</code> · <code>SMB-1-Server aktiv True</code><br>
+    التهديد: <bdi>SMB1</bdi> بروتوكول قديم فيه ثغرات معروفة؛ ديدان مثل <bdi>WannaCry</bdi> استغلته.<br>
+    الإجراء: إزالة <bdi>SMB 1.0</bdi> ← <code>Disabled</code>.<br>
+    الهدف: <bdi>Vertraulichkeit, Integrität, Verfügbarkeit</bdi></div>
+
+  <h3>قواعد تسجيل الدخول والعمل من البيت</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الموضوع</th><th>القاعدة (بالألمانية)</th><th>السبب بالعربية</th></tr>
+    <tr><td><bdi>Kennwort</bdi></td><td class="l">Mindestens 12 Zeichen mit Groß- und Kleinbuchstaben, Ziffern und Sonderzeichen. Wechsel nur bei Verdacht.</td><td>كلمة طويلة ومعقدة صعبة التخمين في هجوم <bdi>Brute-Force</bdi>.</td></tr>
+    <tr><td><bdi>Passwortmanager</bdi></td><td class="l">Für jedes Konto ein eigenes Kennwort, gespeichert im Passwortmanager der Kanzlei.</td><td>إذا سُرقت كلمة سر واحدة، تبقى الحسابات الأخرى آمنة.</td></tr>
+    <tr><td><bdi>Zweiter Faktor / Passkey</bdi></td><td class="l">E-Mail und Fernzugriff nur mit zweitem Faktor (App-Code) oder Passkey.</td><td>حتى لو عرف المهاجم كلمة السر، لا يدخل بدون العامل الثاني.</td></tr>
+    <tr><td><bdi>Verbindung</bdi></td><td class="l">Im Home-Office nur über das VPN der Kanzlei arbeiten.</td><td><bdi>VPN</bdi> يشفّر الاتصال، فلا أحد يتنصّت.</td></tr>
+    <tr><td><bdi>Bildschirm und Sichtschutz</bdi></td><td class="l">Beim Verlassen Bildschirm sperren (Windows + L), Sichtschutzfolie, niemand schaut mit.</td><td>ضد النظر فوق الكتف (<bdi>Shoulder Surfing</bdi>) والحاسوب المفتوح.</td></tr>
+    <tr><td><bdi>Verschlüsselung</bdi></td><td class="l">BitLocker ist an. Der Wiederherstellungsschlüssel liegt nicht beim Laptop, sondern sicher bei der Kanzlei (z. B. im Passwortmanager oder Tresor).</td><td>إذا سُرق الحاسوب لا تُقرأ البيانات. والمفتاح لا يكون مع الجهاز نفسه.</td></tr>
+  </table></div>
+  <div class="de">Der Praktikant arbeitet als Standardbenutzer, weil jede Person nur die Rechte bekommt, die sie für ihre Arbeit braucht.</div>
+  <div class="tr">المتدرب يعمل كمستخدم عادي، لأن كل شخص يأخذ فقط الصلاحيات التي يحتاجها لعمله.</div>
+  <button class="done-btn" data-id="l10"></button>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="l11">
+  <h2><span class="n">11</span>لغة الامتحان<bdi>Prüfungsdeutsch für LF 4</bdi></h2>
+  <p>في امتحان <bdi>Moodle</bdi> الأسئلة بالألمانية. هذه الجمل تتكرر كثيراً. احفظها:</p>
+  <div class="tbl"><table class="voc">
+    <tr><th>بالألمانية</th><th>بالعربية</th></tr>
+    <tr><td>Welches Schutzziel ist verletzt?</td><td>أي هدف حماية تم انتهاكه؟</td></tr>
+    <tr><td>Welcher Grundwert ist betroffen?</td><td>أي قيمة أساسية متضررة؟</td></tr>
+    <tr><td>Wählen Sie eine Antwort.</td><td>اختر إجابة واحدة.</td></tr>
+    <tr><td>Wählen Sie zwei Antworten.</td><td>اختر إجابتين.</td></tr>
+    <tr><td>Welche Aussage ist richtig?</td><td>أي عبارة صحيحة؟</td></tr>
+    <tr><td>Welche Aussage trifft <b>nicht</b> zu?</td><td>أي عبارة <b>غير</b> صحيحة؟ ⚠️ انتبه لكلمة <bdi>nicht</bdi></td></tr>
+    <tr><td>Wahr oder falsch?</td><td>صحيح أم خطأ؟</td></tr>
+    <tr><td>Ordnen Sie … zu.</td><td>طابِق / صِل بين…</td></tr>
+    <tr><td>Ergänzen Sie die Lücke.</td><td>أكمل الفراغ.</td></tr>
+    <tr><td>Stufen Sie den Schutzbedarf ein.</td><td>صنّف الحاجة إلى الحماية.</td></tr>
+    <tr><td>Welche Kategorie gilt?</td><td>أي فئة تنطبق؟</td></tr>
+    <tr><td>Wie hoch ist das Risiko?</td><td>ما مقدار الخطر؟</td></tr>
+    <tr><td>Was versteht man unter …?</td><td>ماذا يُقصد بـ…؟</td></tr>
+    <tr><td>Wie heißt dieser Effekt?</td><td>ما اسم هذا الأثر؟</td></tr>
+    <tr><td>Welche Gefährdung droht?</td><td>أي تهديد محتمل؟</td></tr>
+    <tr><td>Welche Maßnahme ist geeignet?</td><td>أي إجراء مناسب؟</td></tr>
+    <tr><td>Nennen Sie … / Begründen Sie …</td><td>اذكر… / علّل (اذكر السبب)…</td></tr>
+    <tr><td>Innerhalb welcher Frist …?</td><td>خلال أي مهلة…؟</td></tr>
+    <tr><td>mindestens / höchstens / genau</td><td>على الأقل / على الأكثر / بالضبط</td></tr>
+    <tr><td>mehr als / weniger als (unter)</td><td>أكثر من / أقل من</td></tr>
+  </table></div>
+  <div class="box trap"><span class="lbl">فخاخ لغوية</span><bdi>nicht</bdi> و <bdi>kein</bdi> = «لا / ليس». سؤال فيه <bdi>nicht</bdi> يطلب الجواب <b>الخاطئ</b>. اقرأ السؤال مرتين!</div>
+  <button class="done-btn" data-id="l11"></button>
+</section>
+
+<!-- ============ Test ============ -->
+<section id="test">
+  <h2><span class="n">✓</span>اختبر نفسك<bdi>Teste dich selbst · Moodle-Stil</bdi></h2>
+  <p>الأسئلة بالألمانية مثل الامتحان. حاول أولاً بدون ترجمة. إذا لم تفهم، اضغط «ترجمة عربية». بعد الجواب يظهر الشرح. الهدف: <b>70% أو أكثر</b>.</p>
+  <div id="quiz"></div>
+</section>
+
+<!-- ============ Karten ============ -->
+<section id="karten">
+  <h2><span class="n">🃏</span>بطاقات الكلمات<bdi>Karteikarten LF 4</bdi></h2>
+  <p>الكلمة الألمانية على الوجه الأمامي. اضغط على البطاقة لترى المعنى العربي والمثال. اقرأ الكلمة بصوت عالٍ مع أداة التعريف (<bdi>der / die / das</bdi>).</p>
+  <div id="cards"></div>
+</section>
+
+<footer>
+  المصادر: مقرر <bdi>LF 4</bdi> في <bdi>Moodle</bdi> (TBSSI26A)، دليل <bdi>LF 4 Leitfaden für Einsteiger</bdi>، قالب <bdi>Vorlage Arbeitsplatz LS 4.4</bdi> وتقرير الفحص، و <bdi>BSI IT-Grundschutz</bdi> (الحماية الأساسية، القطع <bdi>SYS.2.1</bdi>, <bdi>ORP.4</bdi>, <bdi>CON.3</bdi>). مكتب <bdi>Kanzlei Rheinblick</bdi> وشركة <bdi>Schwanenburg IT</bdi> خياليان (من الصف). تقسيم الفئات في الأمثلة اقتراح: تصنيف آخر صحيح أيضاً إذا كان السبب يطابق حدود المكتب.
+</footer>
+</main>
+
+<script src="study.js"></script>
+<script>
+var Q = [
+  {tag:"LS 4.1", de:"Fremde lesen die Lohndaten der Mandanten. Welches Schutzziel ist verletzt?", ar:"غرباء يقرؤون بيانات رواتب العملاء. أي هدف حماية انتُهك؟",
+   o:["Vertraulichkeit","Integrität","Verfügbarkeit","Authentizität"], oar:["السرية","السلامة","التوفر","الأصالة"], c:0,
+   why:"القراءة من شخص غير مسموح له = كسر <bdi>Vertraulichkeit</bdi>."},
+  {tag:"LS 4.1", de:"Eine Überweisung wird unbemerkt geändert. Welches Schutzziel ist verletzt?", ar:"حوالة بنكية تتغير دون أن يلاحظ أحد. أي هدف انتُهك؟",
+   o:["Vertraulichkeit","Integrität","Verfügbarkeit","Datenschutz"], oar:["السرية","السلامة","التوفر","حماية البيانات"], c:1,
+   why:"البيانات تغيّرت وأصبحت خاطئة = <bdi>Integrität</bdi>."},
+  {tag:"LS 4.1", de:"Der Server fällt am Abgabetag aus. Welches Schutzziel ist verletzt?", ar:"الخادم يتعطل يوم التسليم. أي هدف انتُهك؟",
+   o:["Verfügbarkeit","Vertraulichkeit","Integrität","Authentizität"], oar:["التوفر","السرية","السلامة","الأصالة"], c:0,
+   why:"النظام غير موجود وقت الحاجة = <bdi>Verfügbarkeit</bdi>."},
+  {tag:"LS 4.1", de:"Ransomware verschlüsselt alle Mandantenakten auf dem Server. Niemand kann arbeiten. Welches Schutzziel ist vor allem verletzt?", ar:"برنامج فدية يشفّر كل ملفات العملاء على الخادم. لا أحد يستطيع العمل. أي هدف انتُهك قبل كل شيء؟",
+   o:["Verfügbarkeit","Vertraulichkeit","Authentizität","keins"], oar:["التوفر","السرية","الأصالة","لا شيء"], c:0,
+   why:"الملفات موجودة لكن لا يمكن استعمالها = <bdi>Verfügbarkeit</bdi>."},
+  {tag:"LS 4.1", de:"Ein Besucher am Empfang sieht auf dem Bildschirm die Termine von Mandanten. Welches Schutzziel ist verletzt?", ar:"زائر عند الاستقبال يرى مواعيد العملاء على الشاشة. أي هدف انتُهك؟",
+   o:["Integrität","Verfügbarkeit","Vertraulichkeit","keins, Termine sind nicht wichtig"], oar:["السلامة","التوفر","السرية","لا شيء، المواعيد غير مهمة"], c:2,
+   why:"شخص غير مسموح له رأى بيانات = <bdi>Vertraulichkeit</bdi>. هذا مثال <bdi>Shoulder Surfing</bdi>."},
+  {tag:"LS 4.1", de:"Nach einem fehlerhaften Update rechnet die Kanzleisoftware die Löhne falsch. Welches Schutzziel ist verletzt?", ar:"بعد تحديث فيه خطأ يحسب البرنامج الرواتب بشكل خاطئ. أي هدف انتُهك؟",
+   o:["Vertraulichkeit","Integrität","Verfügbarkeit","Authentizität"], oar:["السرية","السلامة","التوفر","الأصالة"], c:1,
+   why:"النتائج خاطئة = <bdi>Integrität</bdi>."},
+  {tag:"Grundlagen", de:"Welche drei Grundwerte der Informationssicherheit nennt das BSI?", ar:"ما القيم الأساسية الثلاث لأمن المعلومات عند BSI؟",
+   o:["Vertraulichkeit","Integrität","Verfügbarkeit","Firewall","Datensicherung"], oar:["السرية","السلامة","التوفر","جدار الحماية","النسخ الاحتياطي"], c:[0,1,2],
+   why:"<bdi>CIA</bdi>: السرية، السلامة، التوفر. جدار الحماية والنسخ الاحتياطي إجراءات."},
+  {tag:"Wahr/Falsch", de:"Wahr oder falsch: Die Verfügbarkeit ist verletzt, wenn Fremde die Mandantenakten lesen.", ar:"صحيح أم خطأ: التوفر ينكسر عندما يقرأ غرباء ملفات العملاء.",
+   o:["Wahr","Falsch"], oar:["صحيح","خطأ"], c:1, keep:true,
+   why:"خطأ. القراءة من غرباء تكسر <bdi>Vertraulichkeit</bdi>، وليس التوفر."},
+  {tag:"LS 4.1", de:"Welche vier Arten von Zielobjekten gibt es in der Strukturanalyse?", ar:"ما الأنواع الأربعة للأشياء المحمية في تحليل البنية؟",
+   o:["Anwendungen, IT-Systeme, Räume, Kommunikationsverbindungen","Server, PCs, Drucker, Router","Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität","Hardware, Software, Personal, Geld"],
+   oar:["تطبيقات، أجهزة، غرف، وصلات اتصال","خادم، حواسيب، طابعة، راوتر","السرية، السلامة، التوفر، الأصالة","عتاد، برامج، موظفون، مال"], c:0,
+   why:"الجداول الأربعة: <bdi>Anwendungen</bdi>، <bdi>IT-Systeme</bdi>، <bdi>Räume</bdi>، <bdi>Kommunikationsverbindungen</bdi>."},
+  {tag:"Begriffe", de:"Ist „Firewall“ eine Gefährdung?", ar:"هل «جدار الحماية» تهديد؟",
+   o:["Nein, eine Maßnahme","Ja, eine Gefährdung","Nein, ein Schaden","Ja, ein Zielobjekt"], oar:["لا، إجراء","نعم، تهديد","لا، ضرر","نعم، شيء محمي"], c:0,
+   why:"جدار الحماية شيء نفعله ضد التهديدات = <bdi>Maßnahme</bdi>."},
+  {tag:"Begriffe", de:"Welche der folgenden ist eine Gefährdung?", ar:"أيّ مما يلي تهديد؟",
+   o:["Phishing-Mail","Passwort","Datensicherung","Schulung"], oar:["بريد تصيّد","كلمة سر","نسخ احتياطي","تدريب"], c:0,
+   why:"التهديد شيء سيئ يمكن أن يحدث. الباقي إجراءات."},
+  {tag:"Begriffe", de:"Welche zwei sind Maßnahmen?", ar:"أيّ اثنين منها إجراءات؟",
+   o:["tägliche Datensicherung","Wasserschaden","Schulung der Mitarbeitenden","Diebstahl"], oar:["نسخ احتياطي يومي","ضرر بالماء","تدريب الموظفين","سرقة"], c:[0,2],
+   why:"النسخ الاحتياطي والتدريب إجراءات. الماء والسرقة تهديدات."},
+  {tag:"Begriffe", de:"Was beschreibt der Schutzbedarf?", ar:"ماذا يصف «الحاجة إلى الحماية»؟",
+   o:["wie schlimm der Schaden werden kann","wie gut ein System schon geschützt ist","wie oft eine Gefährdung eintritt","wie teuer eine Maßnahme ist"],
+   oar:["كم يمكن أن يكون الضرر سيئاً","كم النظام محمي الآن","كم مرة يحدث التهديد","كم يكلف الإجراء"], c:0,
+   why:"<bdi>Schutzbedarf</bdi> = شدة الضرر المحتمل. ليس الحماية الموجودة."},
+  {tag:"LS 4.2", de:"Warum ist die Begründung „normal, weil es ein Passwort gibt“ falsch?", ar:"لماذا السبب «عادي لأن هناك كلمة سر» خاطئ؟",
+   o:["Der Schutzbedarf fragt nach dem möglichen Schaden, nicht nach vorhandenem Schutz.","Passwörter sind immer unsicher.","Es muss immer „sehr hoch“ sein.","Ein Passwort ist eine Gefährdung."],
+   oar:["الحاجة إلى الحماية تسأل عن الضرر المحتمل، لا عن الحماية الموجودة.","كلمات السر دائماً غير آمنة.","يجب أن يكون دائماً عالياً جداً.","كلمة السر تهديد."], c:0,
+   why:"الخطأ الشائع 2: <bdi>Schutzbedarf ist nicht Schutz</bdi>."},
+  {tag:"LS 4.2", de:"Welche Begründung ist richtig formuliert?", ar:"أي سبب مكتوب بشكل صحيح؟",
+   o:["sehr hoch: Lohndaten gelangen an Fremde, Bruch der Schweigepflicht","hoch, weil die Software wichtig ist","sehr hoch, weil sehr hoch","normal, weil es eine Firewall gibt"],
+   oar:["عالٍ جداً: بيانات الرواتب تصل لغرباء، كسر كتمان السر","عالٍ لأن البرنامج مهم","عالٍ جداً لأنه عالٍ جداً","عادي لأن هناك جدار حماية"], c:0,
+   why:"السبب الصحيح يذكر <b>الضرر</b> الذي يطابق حدود المكتب."},
+  {tag:"LS 4.2", de:"Ein Ausfall lässt sich genau zwei Stunden überbrücken. Welche Kategorie gilt?", ar:"يمكن تحمّل التعطّل ساعتين بالضبط. أي فئة؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:2, keep:true,
+   why:"«ساعتان على الأكثر» = <bdi>sehr hoch</bdi>. بالضبط ساعتان يدخل في هذه الفئة."},
+  {tag:"LS 4.2", de:"Ein Ausfall lässt sich genau einen Arbeitstag überbrücken. Welche Kategorie gilt?", ar:"يمكن تحمّل التعطّل يوم عمل واحداً بالضبط. أي فئة؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:1, keep:true,
+   why:"أكثر من ساعتين وحتى يوم عمل واحد = <bdi>hoch</bdi>. فقط «أكثر من يوم» = <bdi>normal</bdi>."},
+  {tag:"LS 4.2", de:"Ein Ausfall lässt sich drei Arbeitstage überbrücken. Welche Kategorie gilt?", ar:"يمكن تحمّل التعطّل ثلاثة أيام عمل. أي فئة؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:0, keep:true,
+   why:"أكثر من يوم عمل = <bdi>normal</bdi>."},
+  {tag:"LS 4.2", de:"Der mögliche Schaden beträgt genau 50.000 €. Welche Kategorie gilt in der Kanzlei?", ar:"الضرر المحتمل 50.000 € بالضبط. أي فئة في المكتب؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:1, keep:true,
+   why:"من 5.000 حتى 50.000 € <b>مع الحدّين</b> = <bdi>hoch</bdi>. فقط أكثر من 50.000 € = <bdi>sehr hoch</bdi>."},
+  {tag:"LS 4.2", de:"Der mögliche Schaden beträgt genau 5.000 €. Welche Kategorie gilt?", ar:"الضرر المحتمل 5.000 € بالضبط. أي فئة؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:1, keep:true,
+   why:"بالضبط 5.000 € = <bdi>hoch</bdi>. أقل من 5.000 € = <bdi>normal</bdi>."},
+  {tag:"LS 4.2", de:"Der mögliche Schaden beträgt 80.000 €. Welche Kategorie gilt?", ar:"الضرر المحتمل 80.000 €. أي فئة؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:2, keep:true,
+   why:"أكثر من 50.000 € = <bdi>sehr hoch</bdi> (يهدد وجود المكتب)."},
+  {tag:"LS 4.2", de:"Der mögliche Schaden beträgt 3.000 €. Welche Kategorie gilt?", ar:"الضرر المحتمل 3.000 €. أي فئة؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:0, keep:true,
+   why:"أقل من 5.000 € = <bdi>normal</bdi>."},
+  {tag:"LS 4.2", de:"Namen und Termine von Mandanten gelangen an Fremde. Welche Kategorie gilt?", ar:"أسماء ومواعيد العملاء تصل لغرباء. أي فئة؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:1, keep:true,
+   why:"أسماء وعناوين ومواعيد = <bdi>hoch</bdi>. بيانات الرواتب والضرائب والأموال = <bdi>sehr hoch</bdi>."},
+  {tag:"LS 4.2", de:"Steuerdaten von Mandanten gelangen an Fremde. Welche Kategorie gilt?", ar:"بيانات ضرائب العملاء تصل لغرباء. أي فئة؟",
+   o:["normal","hoch","sehr hoch"], oar:["عادي","عالٍ","عالٍ جداً"], c:2, keep:true,
+   why:"بيانات الضرائب = <bdi>sehr hoch</bdi>، وأيضاً كسر <bdi>Schweigepflicht</bdi>."},
+  {tag:"LS 4.2", de:"Wahr oder falsch: Die Grenzen zwischen normal, hoch und sehr hoch legt jedes Unternehmen selbst fest.", ar:"صحيح أم خطأ: كل شركة تحدد بنفسها الحدود بين عادي وعالٍ وعالٍ جداً.",
+   o:["Wahr","Falsch"], oar:["صحيح","خطأ"], c:0, keep:true,
+   why:"صحيح. لذلك يوجد جدول خاص لمكتب <bdi>Rheinblick</bdi>."},
+  {tag:"LS 4.2", de:"Was sagt das Maximumprinzip?", ar:"ماذا يقول مبدأ الحد الأقصى؟",
+   o:["Ein IT-System bekommt je Grundwert den höchsten Schutzbedarf der Anwendungen darauf.","Ein IT-System bekommt immer „sehr hoch“.","Man nimmt den Durchschnitt der Anwendungen.","Man nimmt den niedrigsten Wert der Anwendungen."],
+   oar:["الجهاز يأخذ لكل قيمة أساسية أعلى حاجة من التطبيقات عليه.","الجهاز دائماً عالٍ جداً.","نأخذ المتوسط.","نأخذ أدنى قيمة."], c:0,
+   why:"مثل الخزنة: قيمتها = أغلى شيء بداخلها. ولكل هدف وحده."},
+  {tag:"LS 4.2", de:"Auf einem Server laufen A2 (Verfügbarkeit sehr hoch) und A3 (Verfügbarkeit hoch). Welchen Schutzbedarf hat der Server für die Verfügbarkeit nach dem Maximumprinzip?", ar:"على خادم يعمل A2 (التوفر عالٍ جداً) و A3 (التوفر عالٍ). ما حاجة الخادم للتوفر حسب مبدأ الحد الأقصى؟",
+   o:["sehr hoch","hoch","normal"], oar:["عالٍ جداً","عالٍ","عادي"], c:0, keep:true,
+   why:"الأعلى بين <bdi>sehr hoch</bdi> و <bdi>hoch</bdi> هو <bdi>sehr hoch</bdi>."},
+  {tag:"LS 4.2", de:"Alle Buchungen und Akten liegen auf einem Server. Ein Fehler trifft alle Mandanten gleichzeitig, deshalb steigt der Schutzbedarf. Wie heißt dieser Effekt?", ar:"كل الحسابات والملفات على خادم واحد. خطأ واحد يصيب كل العملاء معاً، لذلك ترتفع الحاجة. ما اسم هذا الأثر؟",
+   o:["Kumulationseffekt","Verteilungseffekt","Maximumprinzip","Risiko-Matrix"], oar:["أثر التراكم","أثر التوزيع","مبدأ الحد الأقصى","مصفوفة المخاطر"], c:0,
+   why:"أشياء كثيرة في مكان واحد ← الحاجة <b>ترتفع</b> = <bdi>Kumulationseffekt</bdi>."},
+  {tag:"LS 4.2", de:"Fällt ein PC aus, arbeitet die Kollegin am Nachbar-PC weiter. Der Schutzbedarf für die Verfügbarkeit ist deshalb niedriger. Wie heißt dieser Effekt?", ar:"إذا تعطل حاسوب، تعمل الزميلة على الحاسوب المجاور. لذلك الحاجة للتوفر أقل. ما اسم هذا الأثر؟",
+   o:["Verteilungseffekt","Kumulationseffekt","Maximumprinzip","Basis-Absicherung"], oar:["أثر التوزيع","أثر التراكم","مبدأ الحد الأقصى","الحماية الأساسية"], c:0,
+   why:"يوجد بديل ← الحاجة <b>تنخفض</b> = <bdi>Verteilungseffekt</bdi>."},
+  {tag:"LS 4.2", de:"Welchen Schutzbedarf bekommt ein Raum mindestens?", ar:"ما أقل حاجة حماية تأخذها الغرفة؟",
+   o:["den höchsten Wert der IT-Systeme, die darin stehen","immer „normal“","den niedrigsten Wert der Geräte darin","den Wert der Kommunikationsverbindung"],
+   oar:["أعلى قيمة للأجهزة الموجودة فيها","دائماً عادي","أدنى قيمة للأجهزة فيها","قيمة وصلة الاتصال"], c:0,
+   why:"الغرفة ترث: على الأقل أعلى قيمة لما بداخلها."},
+  {tag:"LS 4.2", de:"Wie berechnet man das Risiko?", ar:"كيف نحسب الخطر؟",
+   o:["Eintrittswahrscheinlichkeit × Schaden","Schaden − Maßnahme","Anzahl der PCs × Preis","Schutzbedarf + Firewall"], oar:["احتمال الحدوث × الضرر","الضرر − الإجراء","عدد الحواسيب × السعر","الحاجة + جدار الحماية"], c:0,
+   why:"<bdi>Risiko = Wahrscheinlichkeit × Schaden</bdi>."},
+  {tag:"Risiko", de:"Wahrscheinlichkeit „gelegentlich“, Schaden „sehr hoch“. Wie hoch ist das Risiko?", ar:"الاحتمال «أحياناً»، الضرر «عالٍ جداً». ما مقدار الخطر؟",
+   o:["gering","mittel","hoch"], oar:["منخفض","متوسط","عالٍ"], c:2, keep:true,
+   why:"2 × 3 = 6 ← من 6 فما فوق = <bdi>hoch</bdi>."},
+  {tag:"Risiko", de:"Wahrscheinlichkeit „selten“, Schaden „sehr hoch“. Wie hoch ist das Risiko?", ar:"الاحتمال «نادراً»، الضرر «عالٍ جداً». ما مقدار الخطر؟",
+   o:["gering","mittel","hoch"], oar:["منخفض","متوسط","عالٍ"], c:1, keep:true,
+   why:"1 × 3 = 3 ← 3–4 = <bdi>mittel</bdi>."},
+  {tag:"Risiko", de:"Wahrscheinlichkeit „häufig“, Schaden „normal“. Wie hoch ist das Risiko?", ar:"الاحتمال «كثيراً»، الضرر «عادي». ما مقدار الخطر؟",
+   o:["gering","mittel","hoch"], oar:["منخفض","متوسط","عالٍ"], c:1, keep:true,
+   why:"3 × 1 = 3 ← <bdi>mittel</bdi>."},
+  {tag:"Risiko", de:"Wahrscheinlichkeit „selten“, Schaden „hoch“. Wie hoch ist das Risiko?", ar:"الاحتمال «نادراً»، الضرر «عالٍ». ما مقدار الخطر؟",
+   o:["gering","mittel","hoch"], oar:["منخفض","متوسط","عالٍ"], c:0, keep:true,
+   why:"1 × 2 = 2 ← 1–2 = <bdi>gering</bdi>."},
+  {tag:"Risiko", de:"Wahrscheinlichkeit „häufig“, Schaden „sehr hoch“. Welcher Wert ergibt sich?", ar:"الاحتمال «كثيراً»، الضرر «عالٍ جداً». ما الرقم؟",
+   o:["9","6","3","1"], c:0, keep:true,
+   why:"3 × 3 = 9 = أعلى خطر ممكن ← <bdi>hoch</bdi>."},
+  {tag:"Risiko", de:"Woher kommt in der Risiko-Matrix der Wert für den Schaden?", ar:"من أين تأتي قيمة الضرر في مصفوفة المخاطر؟",
+   o:["aus der eigenen Schutzbedarfstabelle: Schutzbedarf des getroffenen Zielobjekts für diesen Grundwert","man schätzt ihn frei","immer „sehr hoch“","aus dem Preis des Geräts"],
+   oar:["من جدولك: حاجة الحماية للشيء المصاب ولهذا الهدف","نقدّره بحرية","دائماً عالٍ جداً","من سعر الجهاز"], c:0,
+   why:"الضرر = الحاجة إلى الحماية من جدولك بالضبط."},
+  {tag:"Risiko", de:"Womit beginnt die Reihenfolge der Maßnahmen?", ar:"بماذا يبدأ ترتيب الإجراءات؟",
+   o:["mit der Gefährdung mit dem höchsten Risiko","mit der billigsten Maßnahme","mit dem Raum im Keller","mit der Gefährdung mit dem niedrigsten Risiko"],
+   oar:["بالتهديد صاحب أعلى خطر","بأرخص إجراء","بغرفة القبو","بالتهديد صاحب أقل خطر"], c:0,
+   why:"نبدأ بأعلى خطر، ونكتب جملة سبب."},
+  {tag:"BSI", de:"In welcher Reihenfolge geht man nach BSI IT-Grundschutz vor?", ar:"بأي ترتيب نعمل حسب BSI IT-Grundschutz؟",
+   o:["Strukturanalyse → Schutzbedarfsfeststellung → Maßnahmen","Maßnahmen → Strukturanalyse → Schutzbedarfsfeststellung","Schutzbedarfsfeststellung → Maßnahmen → Strukturanalyse","Schulung → Maßnahmen → Strukturanalyse"],
+   oar:["تحليل البنية ← تحديد الحاجة ← الإجراءات","الإجراءات ← تحليل البنية ← تحديد الحاجة","تحديد الحاجة ← الإجراءات ← تحليل البنية","التدريب ← الإجراءات ← تحليل البنية"], c:0,
+   why:"أولاً ماذا يوجد (<bdi>LS 4.1</bdi>)، ثم كم هو مهم (<bdi>LS 4.2</bdi>)، ثم الحماية (<bdi>LS 4.3/4.4</bdi>)."},
+  {tag:"BSI", de:"Was ist die Sicherheitsleitlinie?", ar:"ما هي سياسة الأمن؟",
+   o:["das oberste Dokument der Informationssicherheit, von der Leitung unterschrieben und für alle verbindlich","ein Virenscanner","eine Liste aller PCs","ein Vertrag mit dem Internetanbieter"],
+   oar:["الوثيقة العليا لأمن المعلومات، موقّعة من الإدارة وملزمة للجميع","برنامج مكافحة فيروسات","قائمة بكل الحواسيب","عقد مع مزوّد الإنترنت"], c:0,
+   why:"<bdi>Sicherheitsleitlinie</bdi> = أعلى وثيقة، قصيرة، ملزمة."},
+  {tag:"Grundlagen", de:"Welches Gesetz regelt die Schweigepflicht von Steuerberatern?", ar:"أي قانون ينظّم واجب كتمان السر عند المستشارين الضريبيين؟",
+   o:["§ 203 StGB","Art. 33 DSGVO","BBiG","JArbSchG"], c:0,
+   why:"<bdi>§ 203 StGB</bdi> = إفشاء الأسرار الخاصة (قانون العقوبات)."},
+  {tag:"LS 4.3", de:"Was bedeutet die Abkürzung TOM?", ar:"ماذا يعني الاختصار TOM؟",
+   o:["technische und organisatorische Maßnahmen","total offene Maßnahmen","Technik ohne Mängel","Telefon, Office, Mail"], oar:["إجراءات تقنية وتنظيمية","إجراءات مفتوحة كلياً","تقنية بلا عيوب","هاتف، أوفيس، بريد"], c:0,
+   why:"<bdi>TOM</bdi> = <bdi>technische und organisatorische Maßnahmen</bdi>."},
+  {tag:"LS 4.3", de:"Welche zwei sind organisatorische Maßnahmen?", ar:"أيّ اثنين منها إجراءات تنظيمية؟",
+   o:["Schulung der Mitarbeitenden","Clean-Desk-Regel","Festplattenverschlüsselung","Firewall"], oar:["تدريب الموظفين","قاعدة المكتب النظيف","تشفير القرص","جدار الحماية"], c:[0,1],
+   why:"تنظيمية = قواعد وناس. التشفير وجدار الحماية تقنيان."},
+  {tag:"LS 4.3", de:"Eine Chipkarte öffnet die Tür zum Serverraum. Welche Kontrolle ist das?", ar:"بطاقة إلكترونية تفتح باب غرفة الخادم. أي نوع من الرقابة؟",
+   o:["Zutrittskontrolle","Zugangskontrolle","Zugriffskontrolle","Weitergabekontrolle"], oar:["رقابة الدخول إلى المكان","رقابة الدخول إلى النظام","رقابة الوصول إلى البيانات","رقابة نقل البيانات"], c:0,
+   why:"<bdi>Zutritt</bdi> = الباب / الغرفة."},
+  {tag:"LS 4.3", de:"Der Empfang darf die Lohnakten nicht öffnen. Welche Kontrolle ist das?", ar:"الاستقبال لا يُسمح له بفتح ملفات الرواتب. أي نوع من الرقابة؟",
+   o:["Zugriffskontrolle","Zutrittskontrolle","Zugangskontrolle","Verfügbarkeitskontrolle"], oar:["رقابة الوصول إلى البيانات","رقابة الدخول إلى المكان","رقابة الدخول إلى النظام","رقابة التوفر"], c:0,
+   why:"<bdi>Zugriff</bdi> = البيانات والصلاحيات."},
+  {tag:"LS 4.3", de:"Innerhalb welcher Frist muss eine Datenpanne in der Regel an die Aufsichtsbehörde gemeldet werden?", ar:"خلال أي مهلة يجب في العادة الإبلاغ عن تسريب بيانات للجهة الرقابية؟",
+   o:["72 Stunden","24 Stunden","7 Tagen","30 Tagen"], oar:["72 ساعة","24 ساعة","7 أيام","30 يوماً"], c:0,
+   why:"<bdi>Art. 33 DSGVO</bdi>: خلال <b>72 ساعة</b>."},
+  {tag:"LS 4.3", de:"Welche EU-Verordnung schützt personenbezogene Daten?", ar:"أي لائحة أوروبية تحمي البيانات الشخصية؟",
+   o:["DSGVO","StGB","BSI","TOM"], c:0,
+   why:"<bdi>DSGVO = Datenschutz-Grundverordnung</bdi>."},
+  {tag:"LS 4.3", de:"Woran erkennt man eine Phishing-Mail?", ar:"كيف تعرف بريد التصيّد؟",
+   o:["seltsame oder falsche Absenderadresse","Zeitdruck und Drohung („Ihr Konto wird heute gesperrt“)","die Mail hat eine Signatur","die Mail ist auf Deutsch"],
+   oar:["عنوان مرسل غريب أو خاطئ","ضغط وتهديد («حسابك سيُغلق اليوم»)","البريد فيه توقيع","البريد بالألمانية"], c:[0,1],
+   why:"علامات التصيد: مرسل غريب، ضغط وتهديد، روابط غريبة، طلب كلمة السر."},
+  {tag:"LS 4.3", de:"Ein Mitarbeiter hat auf einer Phishing-Seite sein Kennwort eingegeben. Was ist der erste Schritt?", ar:"موظف أدخل كلمة سره في صفحة تصيّد. ما الخطوة الأولى؟",
+   o:["sofort intern melden","nichts tun und abwarten","die Mail an alle Kollegen weiterleiten","den PC verkaufen"],
+   oar:["الإبلاغ الداخلي فوراً","لا شيء والانتظار","إعادة إرسال البريد لكل الزملاء","بيع الحاسوب"], c:0,
+   why:"أولاً الإبلاغ فوراً، ثم تقليل الضرر (تغيير كلمة السر)، التوثيق، الإبلاغ خلال 72 ساعة."},
+  {tag:"LS 4.4", de:"Im Prüfbericht steht: „Updates pausiert bis 2027-02-15“. Welche BSI-Anforderung ist verletzt?", ar:"في تقرير الفحص: «التحديثات متوقفة حتى 2027-02-15». أي متطلب BSI انتُهك؟",
+   o:["SYS.2.1.A3 Aktivieren von Autoupdate-Mechanismen","ORP.4.A22 Regelung zur Passwortqualität","SYS.2.1.A31 Einrichtung lokaler Paketfilter","CON.3.A5 Regelmäßige Datensicherung"],
+   oar:["تفعيل التحديث التلقائي","قواعد جودة كلمة السر","إعداد جدار حماية محلي","نسخ احتياطي منتظم"], c:0,
+   why:"التحديثات = <bdi>SYS.2.1.A3</bdi>."},
+  {tag:"LS 4.4", de:"Der Praktikant ist Mitglied der Gruppe Administratoren. Welches Prinzip ist verletzt?", ar:"المتدرب عضو في مجموعة المديرين. أي مبدأ انتُهك؟",
+   o:["Prinzip der minimalen Rechte","Maximumprinzip","Verteilungseffekt","Vier-Augen-Prinzip"], oar:["مبدأ الصلاحيات الدنيا","مبدأ الحد الأقصى","أثر التوزيع","مبدأ الأعين الأربع"], c:0,
+   why:"كل شخص يأخذ فقط الصلاحيات التي يحتاجها (<bdi>ORP.4.A7</bdi>)."},
+  {tag:"LS 4.4", de:"„Mindestlaenge Kennwort 0“ und „Kontosperre nach Fehlversuchen 0“. Welche Gefährdung droht?", ar:"«الطول الأدنى لكلمة السر 0» و«قفل الحساب بعد محاولات خاطئة 0». أي تهديد محتمل؟",
+   o:["Ein Angreifer errät das Kennwort mit Brute-Force oder Wörterbuchangriff.","Der Drucker fällt aus.","Der Server wird zu heiß.","Die Festplatte ist voll."],
+   oar:["مهاجم يخمّن كلمة السر بالتجربة أو بقائمة كلمات.","الطابعة تتعطل.","الخادم يسخن.","القرص ممتلئ."], c:0,
+   why:"كلمات قصيرة وبدون قفل ← التخمين سهل."},
+  {tag:"LS 4.4", de:"BitLocker: „Schutz Off“. Der Laptop wird gestohlen. Welches Schutzziel ist bedroht?", ar:"BitLocker: «الحماية مطفأة». الحاسوب المحمول يُسرق. أي هدف في خطر؟",
+   o:["Vertraulichkeit","Integrität","nur Verfügbarkeit","keins"], oar:["السرية","السلامة","التوفر فقط","لا شيء"], c:0,
+   why:"بدون تشفير يقرأ السارق القرص = <bdi>Vertraulichkeit</bdi>."},
+  {tag:"LS 4.4", de:"Warum sind ausgeblendete Dateiendungen gefährlich?", ar:"لماذا إخفاء امتدادات الملفات خطير؟",
+   o:["„Rechnung.pdf.exe“ sieht aus wie ein harmloses PDF.","Dateien werden größer.","Der PC wird langsamer.","Man kann keine Dateien speichern."],
+   oar:["«Rechnung.pdf.exe» يبدو مثل ملف PDF بريء.","الملفات تكبر.","الحاسوب يبطؤ.","لا يمكن حفظ الملفات."], c:0,
+   why:"الملف في الحقيقة برنامج <bdi>.exe</bdi> (حصان طروادة)."},
+  {tag:"LS 4.4", de:"Wann soll man ein Kennwort nach BSI wechseln?", ar:"متى يجب تغيير كلمة السر حسب BSI؟",
+   o:["bei Verdacht auf Kompromittierung","alle 30 Tage","jeden Morgen","nie, auch nicht bei Verdacht"], oar:["عند الشك أنها سُرقت","كل 30 يوماً","كل صباح","أبداً، حتى مع الشك"], c:0,
+   why:"BSI: لا تغيير منتظم، فقط عند الشك."},
+  {tag:"LS 4.4", de:"Was ist ein zweiter Faktor?", ar:"ما هو العامل الثاني؟",
+   o:["ein zusätzlicher Nachweis neben dem Kennwort, z. B. ein Code aus einer App","ein zweites, gleiches Kennwort","ein zweiter Bildschirm","eine zweite Firewall"],
+   oar:["إثبات إضافي بجانب كلمة السر، مثل رمز من تطبيق","كلمة سر ثانية مثل الأولى","شاشة ثانية","جدار حماية ثانٍ"], c:0,
+   why:"<bdi>Zwei-Faktor-Authentisierung</bdi>: شيء تعرفه (كلمة السر) + شيء تملكه (الهاتف / مفتاح المرور)."},
+  {tag:"LS 4.4", de:"Wie soll eine Mitarbeiterin im Home-Office auf das Kanzleinetz zugreifen?", ar:"كيف تتصل موظفة من البيت بشبكة المكتب؟",
+   o:["über das VPN der Kanzlei","über ein offenes WLAN ohne Schutz","per USB-Stick","gar nicht verschlüsselt"], oar:["عبر VPN المكتب","عبر WLAN مفتوح بدون حماية","بفلاشة USB","بدون أي تشفير"], c:0,
+   why:"<bdi>VPN</bdi> = نفق مشفّر إلى شبكة المكتب."},
+  {tag:"LS 4.4", de:"„Autoplay gesperrt 0“. Welche Gefährdung droht?", ar:"«التشغيل التلقائي غير ممنوع». أي تهديد محتمل؟",
+   o:["Ein präparierter USB-Stick startet Schadsoftware automatisch.","Der Bildschirm geht aus.","Updates werden zu oft installiert.","Das WLAN wird schneller."],
+   oar:["فلاشة USB مجهّزة تشغّل برنامجاً خبيثاً تلقائياً.","الشاشة تنطفئ.","التحديثات تُثبَّت كثيراً.","الـ WLAN يصبح أسرع."], c:0,
+   why:"<bdi>SYS.2.1.A24</bdi>: منع التشغيل التلقائي ← القيمة <bdi>255</bdi>."},
+  {tag:"LS 4.4", de:"„SMB 1.0 installiert: Enabled“. Welche BSI-Anforderung passt?", ar:"«SMB 1.0 مثبّت ومفعّل». أي متطلب BSI يناسب؟",
+   o:["SYS.2.1.A16 Deaktivierung und Deinstallation nicht benötigter Komponenten","SYS.2.1.A3 Aktivieren von Autoupdate-Mechanismen","ORP.4.A7 Vergabe von Zugriffsrechten","SYS.2.1.A1 Sichere Authentisierung"],
+   oar:["إيقاف وحذف المكونات غير المطلوبة","تفعيل التحديث التلقائي","إعطاء الصلاحيات","تسجيل دخول آمن"], c:0,
+   why:"<bdi>SMB1</bdi> قديم وغير مطلوب ← نحذفه (<bdi>A16</bdi>)."},
+  {tag:"LS 4.4", de:"„UAC Stufe (Admin) 0“. Welche Maßnahme ist richtig?", ar:"«مستوى UAC = 0». أي إجراء صحيح؟",
+   o:["UAC auf „immer benachrichtigen“ stellen","UAC ganz löschen","alle Benutzer zu Administratoren machen","Firewall ausschalten"],
+   oar:["ضبط UAC على «أعلِم دائماً»","حذف UAC كلياً","جعل كل المستخدمين مديرين","إطفاء جدار الحماية"], c:0,
+   why:"<bdi>SYS.2.2.3.A20</bdi>: <bdi>UAC</bdi> تسأل قبل صلاحيات المدير."},
+  {tag:"Begriffe", de:"Was ist der Unterschied zwischen Datenschutz und Datensicherheit?", ar:"ما الفرق بين حماية البيانات وأمن البيانات؟",
+   o:["Datenschutz schützt Menschen (ihre persönlichen Daten), Datensicherheit schützt die Daten technisch.","Es gibt keinen Unterschied.","Datenschutz ist nur für Papier, Datensicherheit nur für Server.","Datensicherheit ist ein Gesetz."],
+   oar:["حماية البيانات تحمي الناس (بياناتهم)، أمن البيانات يحمي البيانات تقنياً.","لا فرق.","حماية البيانات للورق فقط، والأمن للخوادم فقط.","أمن البيانات قانون."], c:0,
+   why:"<bdi>Datenschutz</bdi> = الإنسان (قانون <bdi>DSGVO</bdi>). <bdi>Datensicherheit</bdi> = البيانات (نسخ، تشفير)."}
+];
+Study.quiz('#quiz', Q, {id:'lf4'});
+
+var C = [
+  {de:"die Informationssicherheit", ar:"أمن المعلومات", en:"information security", ex:"Informationssicherheit schützt alle Informationen, auch auf Papier."},
+  {de:"der Datenschutz", ar:"حماية البيانات الشخصية", en:"data protection", ex:"Der Datenschutz schützt die Menschen hinter den Daten."},
+  {de:"die Datensicherheit", ar:"أمن البيانات (تقنياً)", en:"data security", ex:"Ein Backup verbessert die Datensicherheit."},
+  {de:"das Schutzziel", ar:"هدف الحماية", en:"security goal", ex:"Welches Schutzziel ist verletzt?"},
+  {de:"der Grundwert", ar:"القيمة الأساسية", en:"basic value (CIA)", ex:"Das BSI nennt drei Grundwerte."},
+  {de:"die Vertraulichkeit", ar:"السرية", en:"confidentiality", ex:"Fremde lesen Lohndaten: Die Vertraulichkeit ist verletzt."},
+  {de:"die Integrität", ar:"السلامة / عدم التلاعب", en:"integrity", ex:"Eine Buchung wird unbemerkt geändert: Die Integrität ist verletzt."},
+  {de:"die Verfügbarkeit", ar:"التوفر", en:"availability", ex:"Der Server fällt aus: Die Verfügbarkeit ist verletzt."},
+  {de:"die Authentizität", ar:"الأصالة (صحة هوية المرسل)", en:"authenticity", ex:"Ist die Mail wirklich von der Bank?"},
+  {de:"das Zielobjekt", ar:"الشيء المراد حمايته", en:"target object / asset", ex:"Der Server ist ein Zielobjekt."},
+  {de:"die Anwendung", ar:"التطبيق / البرنامج", en:"application", ex:"Die Kanzleisoftware ist eine Anwendung."},
+  {de:"das IT-System", ar:"الجهاز / النظام التقني", en:"IT system", ex:"Der Router ist ein IT-System."},
+  {de:"der Raum", ar:"الغرفة", en:"room", ex:"Das Archiv im Keller ist ein Raum."},
+  {de:"die Kommunikationsverbindung", ar:"وصلة الاتصال", en:"communication link", ex:"Der Internetanschluss ist eine Kommunikationsverbindung."},
+  {de:"die Strukturanalyse", ar:"تحليل البنية (الجرد)", en:"structure analysis", ex:"Die Strukturanalyse hat vier Tabellen."},
+  {de:"die Gefährdung", ar:"التهديد (خطر محتمل)", en:"threat", ex:"Eine Phishing-Mail ist eine Gefährdung."},
+  {de:"die Schwachstelle", ar:"نقطة الضعف / الثغرة", en:"vulnerability", ex:"Pausierte Updates sind eine Schwachstelle."},
+  {de:"der Schaden", ar:"الضرر", en:"damage", ex:"Der Schaden wäre sehr hoch."},
+  {de:"das Schadensszenario", ar:"سيناريو الضرر", en:"damage scenario", ex:"Das BSI nennt sechs Schadensszenarien."},
+  {de:"der Schutzbedarf", ar:"الحاجة إلى الحماية", en:"protection requirement", ex:"Der Schutzbedarf ist hoch."},
+  {de:"die Schutzbedarfsfeststellung", ar:"تحديد الحاجة إلى الحماية", en:"protection requirements assessment", ex:"In LS 4.2 machen wir die Schutzbedarfsfeststellung."},
+  {de:"normal – hoch – sehr hoch", ar:"عادي – عالٍ – عالٍ جداً", en:"normal – high – very high", ex:"Genau 50.000 € sind hoch."},
+  {de:"das Maximumprinzip", ar:"مبدأ الحد الأقصى", en:"maximum principle", ex:"Nach dem Maximumprinzip bekommt der Server den höchsten Wert."},
+  {de:"der Kumulationseffekt", ar:"أثر التراكم (الحاجة ترتفع)", en:"cumulation effect", ex:"Alle Akten auf einem Server: Kumulationseffekt."},
+  {de:"der Verteilungseffekt", ar:"أثر التوزيع (الحاجة تنخفض)", en:"distribution effect", ex:"Es gibt einen Nachbar-PC: Verteilungseffekt."},
+  {de:"das Risiko", ar:"الخطر / المخاطرة", en:"risk", ex:"Risiko = Wahrscheinlichkeit × Schaden."},
+  {de:"die Eintrittswahrscheinlichkeit", ar:"احتمال الحدوث", en:"likelihood", ex:"Die Eintrittswahrscheinlichkeit ist häufig."},
+  {de:"selten – gelegentlich – häufig", ar:"نادراً – أحياناً – كثيراً", en:"rare – occasional – frequent", ex:"Phishing kommt häufig vor."},
+  {de:"gering – mittel – hoch", ar:"منخفض – متوسط – عالٍ", en:"low – medium – high", ex:"Das Risiko ist gering."},
+  {de:"die Risiko-Matrix", ar:"مصفوفة المخاطر", en:"risk matrix", ex:"Oben rechts in der Risiko-Matrix steht das höchste Risiko."},
+  {de:"die Reihenfolge", ar:"الترتيب", en:"order / priority", ex:"Die Reihenfolge beginnt beim höchsten Risiko."},
+  {de:"die Maßnahme", ar:"الإجراء", en:"measure / control", ex:"Eine Firewall ist eine Maßnahme."},
+  {de:"die TOM (technische und organisatorische Maßnahmen)", ar:"الإجراءات التقنية والتنظيمية", en:"technical and organisational measures", ex:"Schulung ist eine organisatorische Maßnahme."},
+  {de:"die Sicherheitsleitlinie", ar:"سياسة الأمن", en:"security policy", ex:"Die Sicherheitsleitlinie ist für alle verbindlich."},
+  {de:"die Basis-Absicherung", ar:"الحماية الأساسية (BSI)", en:"basic protection", ex:"Die Kanzlei folgt der Basis-Absicherung."},
+  {de:"die Datenpanne", ar:"تسريب / حادثة بيانات", en:"data breach", ex:"Eine Datenpanne muss gemeldet werden."},
+  {de:"die Aufsichtsbehörde", ar:"الجهة الرقابية", en:"supervisory authority", ex:"Die Meldung geht an die Aufsichtsbehörde."},
+  {de:"die DSGVO", ar:"اللائحة العامة لحماية البيانات", en:"GDPR", ex:"Nach der DSGVO gilt eine Frist von 72 Stunden."},
+  {de:"personenbezogene Daten", ar:"بيانات شخصية", en:"personal data", ex:"Name und Adresse sind personenbezogene Daten."},
+  {de:"die Schweigepflicht", ar:"واجب كتمان السر المهني", en:"professional secrecy", ex:"Steuerberater haben eine Schweigepflicht."},
+  {de:"der Mandant / die Mandantin", ar:"العميل / العميلة", en:"client", ex:"Die Mandanten geben uns ihre Steuerdaten."},
+  {de:"die Schadsoftware", ar:"برنامج خبيث", en:"malware", ex:"Schadsoftware kam über einen Mailanhang."},
+  {de:"die Ransomware", ar:"برنامج الفدية", en:"ransomware", ex:"Ransomware verschlüsselt die Daten."},
+  {de:"das Phishing", ar:"التصيّد الاحتيالي", en:"phishing", ex:"Phishing-Mails wollen Kennwörter stehlen."},
+  {de:"der Diebstahl", ar:"السرقة", en:"theft", ex:"Der Diebstahl des Laptops gefährdet die Vertraulichkeit."},
+  {de:"der Einbruch", ar:"الاقتحام / السطو", en:"burglary", ex:"Ein Einbruch ins Archiv ist eine Gefährdung."},
+  {de:"der Wasserschaden", ar:"ضرر الماء", en:"water damage", ex:"Ein Wasserschaden im Keller weicht Akten auf."},
+  {de:"der Stromausfall", ar:"انقطاع الكهرباء", en:"power outage", ex:"Bei einem Stromausfall steht der Server."},
+  {de:"die Datensicherung", ar:"النسخ الاحتياطي", en:"backup", ex:"Die Datensicherung liegt getrennt vom Netz."},
+  {de:"die Verschlüsselung", ar:"التشفير", en:"encryption", ex:"BitLocker ist eine Verschlüsselung der Festplatte."},
+  {de:"das Kennwort / das Passwort", ar:"كلمة السر", en:"password", ex:"Das Kennwort hat mindestens 12 Zeichen."},
+  {de:"der Passwortmanager", ar:"مدير كلمات السر", en:"password manager", ex:"Der Passwortmanager speichert alle Kennwörter."},
+  {de:"die Zwei-Faktor-Authentisierung", ar:"التحقق بعاملين", en:"two-factor authentication", ex:"Mit dem zweiten Faktor reicht ein gestohlenes Kennwort nicht."},
+  {de:"der Passkey", ar:"مفتاح المرور (بدل كلمة السر)", en:"passkey", ex:"Ein Passkey schützt gegen Phishing."},
+  {de:"die Härtung", ar:"تقوية النظام أمنياً", en:"hardening", ex:"In LS 4.4 machen wir die Härtung der Labor-VM."},
+  {de:"der Prüfbericht", ar:"تقرير الفحص", en:"audit report", ex:"Der Prüfbericht vorher zeigt die Schwachstellen."},
+  {de:"die Benutzerkontensteuerung (UAC)", ar:"التحكم في حساب المستخدم", en:"user account control", ex:"Die UAC fragt vor Administratorrechten."},
+  {de:"der Paketfilter / die Firewall", ar:"جدار الحماية", en:"packet filter / firewall", ex:"Die Firewall für das Profil Public ist an."},
+  {de:"der Wechseldatenträger", ar:"وسيط تخزين قابل للنزع (USB)", en:"removable media", ex:"Ein USB-Stick ist ein Wechseldatenträger."},
+  {de:"die Zugriffsrechte", ar:"صلاحيات الوصول", en:"access rights", ex:"Der Praktikant bekommt nur die nötigen Zugriffsrechte."},
+  {de:"das Prinzip der minimalen Rechte", ar:"مبدأ الصلاحيات الدنيا", en:"least privilege", ex:"Jede Person bekommt nur die Rechte, die sie braucht."},
+  {de:"der Standardbenutzer", ar:"المستخدم العادي", en:"standard user", ex:"Im Alltag arbeitet man als Standardbenutzer."},
+  {de:"die Bildschirmsperre", ar:"قفل الشاشة", en:"screen lock", ex:"Beim Verlassen: Windows + L."},
+  {de:"der Sichtschutz", ar:"حاجب الرؤية (للشاشة)", en:"privacy screen", ex:"Eine Sichtschutzfolie hilft gegen Shoulder Surfing."},
+  {de:"die Zutrittskontrolle", ar:"رقابة الدخول إلى المكان", en:"physical access control", ex:"Der Serverraum hat eine Zutrittskontrolle."},
+  {de:"die Zugangskontrolle", ar:"رقابة الدخول إلى النظام", en:"system access control", ex:"Die Anmeldung ist eine Zugangskontrolle."},
+  {de:"die Zugriffskontrolle", ar:"رقابة الوصول إلى البيانات", en:"data access control", ex:"Der Empfang hat keinen Zugriff auf Lohnakten."},
+  {de:"der Wiederherstellungsschlüssel", ar:"مفتاح الاستعادة", en:"recovery key", ex:"Der Wiederherstellungsschlüssel liegt sicher bei der Kanzlei."},
+  {de:"der Brute-Force-Angriff", ar:"هجوم التخمين بالقوة", en:"brute-force attack", ex:"Eine Kontosperre bremst Brute-Force-Angriffe."},
+  {de:"die Kontosperre", ar:"قفل الحساب", en:"account lockout", ex:"Nach 10 Fehlversuchen greift die Kontosperre."},
+  {de:"das Update", ar:"التحديث", en:"update", ex:"Updates schließen bekannte Sicherheitslücken."}
+];
+Study.cards('#cards', C);
+</script>
+</body>
+</html>

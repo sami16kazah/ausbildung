@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetAcad الوحدات 4–7</title>
+<meta name="description" content="شرح مبسط بالعربية للوحدات 4 إلى 7 من NetAcad ITN مع المصطلحات الألمانية، تمارين تحويل الأعداد، واختبار تجريبي.">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <a class="back" href="index.html">→ كل الدروس</a>
+  <p class="kick">NetAcad · CCNA: Einführung in Netzwerke (ITNv7) · Module 4–7</p>
+  <h1>امتحان <bdi>NetAcad</bdi>: الوحدات 4 إلى 7</h1>
+  <p class="sub">الطبقة المادية، أنظمة الأعداد، طبقة ربط البيانات، والـ <bdi>Switch</bdi>. كل شيء مشروح بالعربية البسيطة، ومعه الكلمة الألمانية والإنجليزية لأن الامتحان قد يظهر بأي منها.</p>
+  <span class="when">الاثنين 21.12.2026 · الساعة 10:05 · 22 دقيقة · محاولة واحدة</span>
+  <div class="prog"><i></i></div><div class="prog-l"></div>
+</header>
+
+<nav class="top" aria-label="Inhalt">
+  <a href="#plan">الخطة</a>
+  <a href="#l1">4 · الطبقة المادية</a>
+  <a href="#l2">5 · الأعداد</a>
+  <a href="#l3">6 · ربط البيانات</a>
+  <a href="#l4">7 · Switch</a>
+  <a href="#l5">ملخص أخير</a>
+  <a href="#test">اختبار</a>
+  <a href="#karten">بطاقات</a>
+</nav>
+
+<!-- ================= PLAN ================= -->
+<section id="plan">
+  <h2><span class="n">0</span>كيف تذاكر حتى يوم الاثنين<bdi>Lernplan bis Montag</bdi></h2>
+
+  <div class="box trap"><span class="lbl">قواعد الامتحان (من Moodle)</span>
+    <div class="de">Kontrollprüfung NetAcad Module 4–7 · zu Beginn der Stunde, höchstens 22 Minuten, einzeln, ein Versuch. Offen ist nur NetAcad im Browser – keine Notizen, kein Übersetzer, kein KI-Tutor.</div>
+    <div class="tr">امتحان المراجعة للوحدات 4–7 في بداية الحصة، 22 دقيقة كحد أقصى، وحدك، ومحاولة واحدة فقط. المفتوح فقط NetAcad في المتصفح: بدون ملاحظات، بدون مترجم، بدون ذكاء اصطناعي.</div>
+    <p>لذلك يجب أن <b>تعرف الكلمات الألمانية المهمة شكلاً</b>. واجهة NetAcad عندك تظهر بالعربية، لكن الأسئلة قد تأتي بالألمانية. لهذا كل مصطلح هنا مكتوب بالألمانية والإنجليزية والعربية.</p>
+  </div>
+
+  <div class="trio">
+    <div><b class="big">السبت</b>الدرس 1 (الوحدة 4) والدرس 2 (الوحدة 5) + تمرين التحويل 10 مرات.</div>
+    <div><b class="big">الأحد</b>الدرس 3 (الوحدة 6) والدرس 4 (الوحدة 7) + الاختبار التجريبي كاملاً.</div>
+    <div><b class="big">الاثنين صباحاً</b>الملخص الأخير (الدرس 5) + البطاقات 15 دقيقة + «الأخطاء فقط».</div>
+  </div>
+
+  <div class="box mem"><span class="lbl">نقاط ضعفك من Kurzcheck Modul 4 (النتيجة 5 من 8)</span>
+    <ul>
+      <li>لماذا الأسلاك في كابل <bdi>UTP</bdi> ملفوفة؟ ← لتقليل التداخل <bdi>Übersprechen</bdi> (الدرس 1).</li>
+      <li>أي ألياف ضوئية للمسافات الطويلة (كيلومترات)؟ ← <bdi>Singlemode</bdi> (الدرس 1).</li>
+      <li>الفرق بين <bdi>Bandbreite</bdi> و <bdi>Durchsatz</bdi> و <bdi>Goodput</bdi> (الدرس 1).</li>
+    </ul>
+    <p>في Kurzcheck Modul 5 حصلت على 8 من 8 👍. أما <b>Kurzcheck Modul 6 و Modul 7 فلم تحلّهما بعد</b> في Moodle: حلّهما بعد الدرسين 3 و 4، وأعد Modulquiz في NetAcad حيث نتيجتك أقل من 70%.</p>
+  </div>
+</section>
+
+<!-- ================= L1: MODUL 4 ================= -->
+<section id="l1">
+  <h2><span class="n">4</span>الطبقة المادية<bdi>Modul 4 · Bitübertragungsschicht (Physical Layer)</bdi></h2>
+
+  <h3>ماذا تفعل هذه الطبقة؟</h3>
+  <p>الحاسوب يفهم فقط 0 و 1 (<bdi>Bits</bdi>). الطبقة المادية تأخذ هذه البتات وتحوّلها إلى <b>إشارة</b> تسافر في الكابل أو في الهواء. هي «الطريق والسيارة» للبيانات.</p>
+  <div class="de">Die Bitübertragungsschicht überträgt die Bits als Signale über das Medium.</div>
+  <div class="tr">الطبقة المادية تنقل البتات على شكل إشارات عبر الوسط (الكابل أو الهواء).</div>
+  <p>هي الطبقة رقم <b>1</b> في نموذج <bdi>OSI</bdi>. الجهاز الذي يعمل فيها داخل الحاسوب هو بطاقة الشبكة <bdi>NIC (Netzwerkkarte)</bdi>.</p>
+
+  <h3>ثلاثة أنواع من الوسائط وثلاثة أنواع من الإشارات</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الوسط <bdi>Medium</bdi></th><th>نوع الإشارة <bdi>Signal</bdi></th><th>مثال</th></tr>
+    <tr><td>كابل نحاس<br><bdi>Kupferkabel</bdi></td><td>نبضات كهربائية<br><bdi>elektrische Impulse</bdi></td><td>كابل الشبكة العادي مع <bdi>RJ45</bdi></td></tr>
+    <tr><td>ألياف ضوئية<br><bdi>Glasfaser (LWL)</bdi></td><td>نبضات ضوئية<br><bdi>Lichtimpulse</bdi></td><td>بين المباني، مسافات طويلة</td></tr>
+    <tr><td>لاسلكي<br><bdi>Funk / WLAN</bdi></td><td>موجات راديو<br><bdi>Funkwellen (Mikrowellen)</bdi></td><td>الواي فاي <bdi>Wi-Fi</bdi></td></tr>
+  </table></div>
+
+  <h3>ثلاثة أجزاء في معايير الطبقة المادية</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>physische Komponenten</td><td>القطع الملموسة: الكابلات، المقابس <bdi>Stecker</bdi>، بطاقة الشبكة.</td></tr>
+    <tr><td>Codierung (Encoding)</td><td>تحويل البتات إلى نمط متفق عليه. مثال <bdi>Manchester</bdi>: الـ 0 = انتقال من عالٍ إلى منخفض، الـ 1 = انتقال من منخفض إلى عالٍ.</td></tr>
+    <tr><td>Signalisierung (Signaling)</td><td>كيف تُمثَّل 0 و 1 على الوسط: كهرباء أو ضوء أو موجات.</td></tr>
+  </table></div>
+  <p class="small">منظمات المعايير: <bdi>ISO, IEEE, TIA/EIA, ITU-T, ANSI</bdi> وفي أوروبا <bdi>ETSI, CENELEC</bdi>.</p>
+
+  <h3>السرعة: أربعة مفاهيم (نقطة ضعفك!)</h3>
+  <p>تخيّل طريقاً سريعاً:</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>المصطلح</th><th>المعنى</th><th>مثال الطريق</th></tr>
+    <tr><td><bdi>Bandbreite</bdi><br><span class="small">Bandwidth</span></td><td>السعة النظرية القصوى للوسط. تقاس بـ <bdi>bit/s</bdi>.</td><td>عدد المسارات في الطريق</td></tr>
+    <tr><td><bdi>Durchsatz</bdi><br><span class="small">Throughput</span></td><td>ما يُنقل <b>فعلاً</b> في زمن معيّن. دائماً أقل من الـ <bdi>Bandbreite</bdi>.</td><td>كم سيارة مرّت فعلاً في ساعة</td></tr>
+    <tr><td><bdi>Goodput</bdi></td><td>البيانات المفيدة فقط = <bdi>Durchsatz</bdi> ناقص الـ <bdi>Overhead</bdi> (العناوين وإشارات التحكم).</td><td>الركاب فقط بدون وزن السيارات</td></tr>
+    <tr><td><bdi>Latenz</bdi><br><span class="small">Latency</span></td><td>التأخير: الوقت الذي تحتاجه البيانات من نقطة إلى أخرى.</td><td>وقت الرحلة</td></tr>
+  </table></div>
+  <div class="de">Die Bandbreite ist die Kapazität eines Mediums. Was in einer bestimmten Zeit tatsächlich übertragen wird, heißt Durchsatz. Zieht man davon den Overhead ab, bleibt der Goodput.</div>
+  <div class="tr">هذه الجملة كانت سؤالاً في Kurzcheck 4: الكلمة الأولى الناقصة = <bdi>Durchsatz</bdi>، والثانية = <bdi>Goodput</bdi>.</div>
+
+  <h3>الكابلات النحاسية ومشاكلها</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>Dämpfung (Attenuation)</td><td>الإشارة تضعف كلما طال الكابل. لهذا الحد الأقصى 100 متر.</td></tr>
+    <tr><td>Übersprechen (Crosstalk)</td><td>إشارة سلك «تتسرّب» إلى السلك المجاور، مثل سماع مكالمة شخص آخر.</td></tr>
+    <tr><td>EMI / RFI (elektromagnetische Störungen)</td><td>تشويش من الخارج: محركات، أضواء، أجهزة راديو.</td></tr>
+  </table></div>
+  <div class="box idea"><span class="lbl">لماذا الأسلاك ملفوفة (مجدولة)؟ ← سؤال امتحان مؤكد</span>
+    <div class="de">Die Adernpaare sind verdrillt, weil die Verdrillung das Übersprechen und Störungen von außen verringert.</div>
+    <div class="tr">الأسلاك ملفوفة أزواجاً لأن الالتفاف يُلغي التشويش (<bdi>cancellation</bdi>): يقلل التداخل بين الأسلاك والتشويش من الخارج. ليس للمرونة، وليس للألوان.</div>
+  </div>
+  <div class="tbl"><table class="cmp">
+    <tr><th>النوع</th><th>الشرح</th></tr>
+    <tr><td><bdi>UTP</bdi> (Unshielded Twisted Pair)</td><td>أزواج ملفوفة <b>بدون</b> درع. الأكثر استخداماً في المكاتب. المقبس <bdi>RJ45</bdi>.</td></tr>
+    <tr><td><bdi>STP</bdi> (Shielded Twisted Pair)</td><td>أزواج ملفوفة <b>مع</b> درع معدني (<bdi>Schirm</bdi>) يحمي أكثر من <bdi>EMI/RFI</bdi>. أغلى.</td></tr>
+    <tr><td><bdi>Koaxialkabel</bdi></td><td>سلك واحد في الوسط مع درع. للتلفزيون والإنترنت عبر الكابل والهوائيات. ليس للمكاتب الحديثة.</td></tr>
+  </table></div>
+
+  <h3>أنواع كابلات <bdi>UTP</bdi></h3>
+  <p>ترتيب الأسلاك الثمانية في المقبس له معياران: <bdi>T568A</bdi> و <bdi>T568B</bdi>.</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الكابل</th><th>الطرفان</th><th>متى؟</th></tr>
+    <tr><td><bdi>Straight-Through</bdi><br>(مستقيم)</td><td>نفس الترتيب في الطرفين، مثلاً <bdi>T568B</bdi> – <bdi>T568B</bdi></td><td>بين جهازين <b>مختلفين</b>: <bdi>PC ↔ Switch</bdi>، <bdi>Switch ↔ Router</bdi></td></tr>
+    <tr><td><bdi>Crossover</bdi><br>(متقاطع)</td><td>طرف <bdi>T568A</bdi> وطرف <bdi>T568B</bdi></td><td>بين جهازين <b>متشابهين</b>: <bdi>Switch ↔ Switch</bdi>، <bdi>PC ↔ PC</bdi>، <bdi>Router ↔ Router</bdi>، وأيضاً <bdi>PC ↔ Router</bdi></td></tr>
+    <tr><td><bdi>Konsolenkabel</bdi><br>(<bdi>Rollover</bdi>)</td><td>خاص بسيسكو</td><td>من الحاسوب المحمول إلى منفذ <bdi>Console</bdi> في الـ Switch لضبطه</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">احفظ</span>الطول الأقصى لكابل <bdi>Twisted Pair</bdi> = <b>100 متر</b> كاملاً (90 م في الحائط + 10 م <bdi>Patchkabel</bdi>). الأجهزة الحديثة فيها <bdi>Auto-MDIX</bdi>: تقبل الكابل المستقيم أو المتقاطع وتضبط نفسها.</div>
+  <p class="small">الفئات <bdi>Kategorien</bdi>: <bdi>Cat 5e</bdi> ← <bdi>Cat 6</bdi> ← <bdi>Cat 6A</bdi> ← <bdi>Cat 7</bdi>. كلما زاد الرقم كان أحدث وأسرع.</p>
+
+  <h3>الألياف الضوئية <bdi>Glasfaser</bdi></h3>
+  <p>تنقل الضوء داخل خيط زجاجي رفيع. لا يؤثر عليها التشويش الكهربائي (<bdi>EMI/RFI</bdi>) ولا البرق، وتصل لمسافات طويلة جداً.</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>Singlemode (SMF)</bdi></th><th><bdi>Multimode (MMF)</bdi></th></tr>
+    <tr><td>القلب <bdi>Kern</bdi></td><td>صغير جداً (حوالي 9 ميكرومتر)</td><td>أكبر (50 أو 62.5 ميكرومتر)</td></tr>
+    <tr><td>مصدر الضوء</td><td>ليزر <bdi>Laser</bdi></td><td><bdi>LED</bdi></td></tr>
+    <tr><td>المسافة</td><td><b>طويلة جداً: كيلومترات</b> (حتى مئات الكيلومترات)</td><td>قصيرة: حتى حوالي 550 متر</td></tr>
+    <tr><td>السعر</td><td>أغلى</td><td>أرخص</td></tr>
+    <tr><td>لون كابل التوصيل</td><td>أصفر</td><td>برتقالي أو أزرق فاتح (<bdi>aqua</bdi>)</td></tr>
+  </table></div>
+  <div class="box idea"><span class="lbl">جملة الامتحان</span>
+    <div class="de">Für Strecken über mehrere Kilometer nimmt man Singlemode-Glasfaser.</div>
+    <div class="tr">للمسافات التي تزيد عن عدة كيلومترات نستخدم ألياف <bdi>Singlemode</bdi>.</div>
+  </div>
+  <p class="small">مقابس الألياف: <bdi>ST</bdi>، <bdi>SC</bdi>، <bdi>LC</bdi> (والـ <bdi>Duplex-LC</bdi>). الاستخدام: الشبكة الأساسية للشركة <bdi>Backbone</bdi>، الألياف إلى المنزل <bdi>FTTH</bdi>، الكابلات البحرية.</p>
+
+  <h3>الشبكات اللاسلكية <bdi>Drahtlose Medien</bdi></h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>WLAN / Wi-Fi · IEEE 802.11</td><td>الواي فاي العادي. يحتاج <bdi>Access Point</bdi> وبطاقة لاسلكية.</td></tr>
+    <tr><td>Bluetooth · IEEE 802.15</td><td>مسافات قصيرة جداً (سماعات، فأرة).</td></tr>
+    <tr><td>WiMAX · IEEE 802.16</td><td>إنترنت لاسلكي لمسافات كبيرة.</td></tr>
+    <tr><td>Zigbee · IEEE 802.15.4</td><td>أجهزة صغيرة بطاقة قليلة (المنزل الذكي).</td></tr>
+  </table></div>
+  <p>مشاكل اللاسلكي: <b>منطقة التغطية</b> <bdi>Abdeckungsbereich</bdi>، <b>التشويش</b> <bdi>Störungen</bdi>، <b>الأمان</b> <bdi>Sicherheit</bdi> (أي أحد قريب يستقبل الإشارة)، و<b>الوسط مشترك</b> <bdi>gemeinsames Medium</bdi>: جهاز واحد يرسل في نفس الوقت (<bdi>Halbduplex</bdi>).</p>
+
+  <button class="done-btn" data-id="l1"></button>
+</section>
+
+<!-- ================= L2: MODUL 5 ================= -->
+<section id="l2">
+  <h2><span class="n">5</span>أنظمة الأعداد<bdi>Modul 5 · Zahlensysteme (Number Systems)</bdi></h2>
+
+  <div class="trio">
+    <div><b class="big"><bdi>Binär</bdi> · ثنائي</b>الأساس 2. الأرقام 0 و 1 فقط. الحاسوب يعمل به.</div>
+    <div><b class="big"><bdi>Dezimal</bdi> · عشري</b>الأساس 10. الأرقام 0 إلى 9. نحن نستعمله.</div>
+    <div><b class="big"><bdi>Hexadezimal</bdi> · سداسي عشر</b>الأساس 16. الأرقام 0–9 ثم A–F. لعناوين MAC و IPv6.</div>
+  </div>
+
+  <h3>القيم المكانية: احفظ هذا السطر فقط</h3>
+  <div class="tbl"><table class="cmp" style="text-align:center">
+    <tr><th class="l">Stelle</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+  </table></div>
+  <p>كل خانة ضعف التي على يمينها. ثمانية بتات = <b>1 بايت</b> = <bdi>Oktett</bdi>. أكبر رقم في 8 بت = 128+64+32+16+8+4+2+1 = <b>255</b>.</p>
+
+  <h3>من ثنائي إلى عشري <bdi>Binär → Dezimal</bdi></h3>
+  <p>اكتب البتات تحت القيم، واجمع القيم التي تحتها <b>1</b>.</p>
+  <pre class="cli">Stelle: 128  64  32  16   8   4   2   1
+Bits:     1   1   0   0   0   0   0   0
+          128 + 64                        = <span class="c">192</span></pre>
+  <div class="de">Welche Dezimalzahl ist die Binärzahl 11000000? → 192</div>
+
+  <h3>من عشري إلى ثنائي <bdi>Dezimal → Binär</bdi> (طريقة الطرح)</h3>
+  <p>ابدأ من 128. هل الرقم أكبر من القيمة أو يساويها؟ اكتب 1 واطرح. وإلا اكتب 0. مثال 168:</p>
+  <pre class="cli">168 ≥ 128 → 1   Rest 40
+ 40 ≥  64 → 0
+ 40 ≥  32 → 1   Rest 8
+  8 ≥  16 → 0
+  8 ≥   8 → 1   Rest 0
+  0 ≥   4 → 0
+  0 ≥   2 → 0
+  0 ≥   1 → 0          <span class="c">168 = 10101000</span></pre>
+
+  <h3>السداسي عشر <bdi>Hexadezimal</bdi></h3>
+  <div class="tbl"><table class="cmp" style="text-align:center">
+    <tr><th>Hex</th><td>0–9</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr>
+    <tr><th>Dezimal</th><td>0–9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">القاعدة الذهبية</span><b>رقم Hex واحد = 4 بتات</b> (<bdi>Nibble</bdi>). رقمان Hex = 8 بتات = بايت واحد. لذلك 255 = <bdi>FF</bdi> و 0 = <bdi>00</bdi>.</div>
+  <p><b>Hex ← ثنائي:</b> قسّم البايت إلى نصفين من 4 بتات، وحوّل كل نصف (القيم 8 4 2 1):</p>
+  <pre class="cli">10101000  →  1010 | 1000  →  A | 8  →  <span class="c">A8</span>
+C8        →  C=12 , 8     →  12·16 + 8 = <span class="c">200</span></pre>
+
+  <h3>أطوال العناوين: سؤال مضمون</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>العنوان</th><th>الطول</th><th>طريقة الكتابة</th></tr>
+    <tr><td><bdi>IPv4</bdi></td><td><b>32 بت</b> = 4 أوكتات</td><td>عشري بنقاط: <bdi>192.168.10.1</bdi></td></tr>
+    <tr><td><bdi>MAC</bdi></td><td><b>48 بت</b> = 12 رقم Hex</td><td><bdi>00-E0-4C-68-12-9F</bdi></td></tr>
+    <tr><td><bdi>IPv6</bdi></td><td><b>128 بت</b> = 32 رقم Hex</td><td><bdi>2001:db8::1</bdi></td></tr>
+  </table></div>
+
+  <h3>جدول القيم التي تتكرر في الامتحان</h3>
+  <div class="tbl"><table class="cmp" style="direction:ltr">
+    <tr><th class="l">Dezimal</th><th class="l">Binär</th><th class="l">Hex</th></tr>
+    <tr><td class="l">10</td><td class="l mono">00001010</td><td class="l">0A</td></tr>
+    <tr><td class="l">127</td><td class="l mono">01111111</td><td class="l">7F</td></tr>
+    <tr><td class="l">128</td><td class="l mono">10000000</td><td class="l">80</td></tr>
+    <tr><td class="l">168</td><td class="l mono">10101000</td><td class="l">A8</td></tr>
+    <tr><td class="l">172</td><td class="l mono">10101100</td><td class="l">AC</td></tr>
+    <tr><td class="l">192</td><td class="l mono">11000000</td><td class="l">C0</td></tr>
+    <tr><td class="l">200</td><td class="l mono">11001000</td><td class="l">C8</td></tr>
+    <tr><td class="l">224</td><td class="l mono">11100000</td><td class="l">E0</td></tr>
+    <tr><td class="l">240</td><td class="l mono">11110000</td><td class="l">F0</td></tr>
+    <tr><td class="l">255</td><td class="l mono">11111111</td><td class="l">FF</td></tr>
+  </table></div>
+
+  <h3>تدرّب الآن (مسائل لا تنتهي)</h3>
+  <p>اكتب الجواب واضغط «تحقق» أو <bdi>Enter</bdi>. حلّ 10 مسائل على الأقل.</p>
+  <div id="d-num"></div>
+
+  <h3>عنوان MAC بطريقة سيسكو</h3>
+  <p>نفس العنوان يُكتب بثلاث طرق: <bdi>00-1B-A9-4C-7E-21</bdi> (ويندوز)، <bdi>00:1B:A9:4C:7E:21</bdi> (الملصق)، <bdi>001b.a94c.7e21</bdi> (سيسكو). الطريقة: احذف الفواصل ← أحرف صغيرة ← مجموعات من 4 مع نقطة.</p>
+  <div id="d-mac"></div>
+
+  <button class="done-btn" data-id="l2"></button>
+</section>
+
+<!-- ================= L3: MODUL 6 ================= -->
+<section id="l3">
+  <h2><span class="n">6</span>طبقة ربط البيانات<bdi>Modul 6 · Sicherungsschicht (Data Link Layer)</bdi></h2>
+
+  <p>هي الطبقة رقم <b>2</b>. تأخذ «الطرد» من الطبقة 3 (<bdi>Paket</bdi>) وتضعه في «ظرف» اسمه <bdi>Frame</bdi> (إطار)، وتكتب عليه عنوان MAC للمرسل والمستقبل، ثم تسلّمه للطبقة 1.</p>
+  <div class="de">Die Sicherungsschicht kapselt Pakete in Frames, adressiert sie mit MAC-Adressen, regelt den Zugriff auf das Medium und erkennt Fehler.</div>
+  <div class="tr">طبقة ربط البيانات: تضع الحزم في إطارات، تضيف عناوين MAC، تنظّم من يستعمل الوسط، وتكتشف الأخطاء.</div>
+
+  <h3>طبقتان فرعيتان <bdi>Teilschichten</bdi> (اختر اثنتين!)</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الطبقة الفرعية</th><th>ماذا تفعل؟</th><th>المعيار</th></tr>
+    <tr><td><bdi>LLC</bdi><br>Logical Link Control</td><td>الجزء <b>العلوي</b>. يتكلم مع الطبقة 3 (البرنامج) ويكتب في الإطار أي بروتوكول شبكة يُستعمل (مثلاً <bdi>IPv4</bdi> أو <bdi>IPv6</bdi>).</td><td><bdi>IEEE 802.2</bdi></td></tr>
+    <tr><td><bdi>MAC</bdi><br>Media Access Control</td><td>الجزء <b>السفلي</b>. يبني الإطار، يضيف عناوين MAC، وينظّم الدخول إلى الوسط. يتكلم مع العتاد (بطاقة الشبكة).</td><td><bdi>IEEE 802.3</bdi> (Ethernet)<br><bdi>IEEE 802.11</bdi> (WLAN)</td></tr>
+  </table></div>
+
+  <h3>محتوى الإطار بشكل عام <bdi>Frame-Felder</bdi></h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>Rahmenbeginn / -ende (Flags)</td><td>علامة بداية ونهاية الإطار.</td></tr>
+    <tr><td>Adressierung</td><td>عنوان المرسل والمستقبل (MAC).</td></tr>
+    <tr><td>Typ</td><td>أي بروتوكول في الطبقة 3 داخل الإطار.</td></tr>
+    <tr><td>Steuerung (Control)</td><td>معلومات تحكم خاصة (مثل الأولوية).</td></tr>
+    <tr><td>Daten (Nutzdaten)</td><td>الحمولة: الحزمة <bdi>Paket</bdi> من الطبقة 3.</td></tr>
+    <tr><td>Fehlererkennung · FCS (Trailer)</td><td>في <b>آخر</b> الإطار. رقم فحص (<bdi>CRC</bdi>) لاكتشاف الأخطاء. إطار تالف ← يُرمى.</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">احفظ</span>الرأس <bdi>Header</bdi> في البداية والذيل <bdi>Trailer</bdi> في النهاية. <bdi>FCS</bdi> في الـ <bdi>Trailer</bdi> = اكتشاف الأخطاء <bdi>Fehlererkennung</bdi>.</div>
+
+  <h3>عنوان الطبقة 2 يتغيّر، عنوان IP يبقى</h3>
+  <p>عنوان MAC صالح فقط داخل <b>الشبكة المحلية</b>. عندما يرسل الـ <bdi>Router</bdi> الحزمة إلى شبكة أخرى، <b>يرمي الإطار القديم ويبني إطاراً جديداً</b> بعناوين MAC جديدة. أما عنوان IP للمصدر والهدف فيبقى كما هو من البداية إلى النهاية.</p>
+  <div class="box idea"><span class="lbl">مثال من الحياة</span>عنوان IP = عنوان البيت النهائي على الطرد. عنوان MAC = «من مكتب البريد هذا إلى مكتب البريد التالي». في كل محطة تُكتب ورقة جديدة.</div>
+
+  <h3>الطوبولوجيا (شكل الشبكة) <bdi>Topologie</bdi></h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>النوع</th><th>المعنى</th></tr>
+    <tr><td><bdi>physische Topologie</bdi></td><td>الشكل الحقيقي: أين الأجهزة وأين الكابلات.</td></tr>
+    <tr><td><bdi>logische Topologie</bdi></td><td>كيف تتدفق البيانات، والعناوين (IP)، والشبكات.</td></tr>
+  </table></div>
+  <div class="tbl"><table class="voc">
+    <tr><td>Stern (Star)</td><td>LAN: كل الأجهزة متصلة بجهاز مركزي (Switch). الأكثر شيوعاً اليوم.</td></tr>
+    <tr><td>Erweiterter Stern (Extended Star)</td><td>LAN: عدة نجوم متصلة ببعضها.</td></tr>
+    <tr><td>Bus</td><td>LAN قديم: كل الأجهزة على كابل واحد.</td></tr>
+    <tr><td>Ring</td><td>LAN قديم: كل جهاز متصل بجارين على شكل دائرة.</td></tr>
+    <tr><td>Punkt-zu-Punkt (Point-to-Point)</td><td>WAN: وصلة مباشرة بين جهازين فقط. الأبسط.</td></tr>
+    <tr><td>Hub-and-Spoke</td><td>WAN: موقع مركزي، والفروع متصلة به فقط (مثل عجلة الدراجة).</td></tr>
+    <tr><td>Vermaschung (Mesh)</td><td>WAN: كل موقع متصل بكل المواقع الأخرى. أمان عالٍ ضد الأعطال، لكن مكلف.</td></tr>
+  </table></div>
+
+  <h3><bdi>Halbduplex</bdi> و <bdi>Vollduplex</bdi></h3>
+  <div class="trio">
+    <div><b class="big">Halbduplex · نصف ثنائي</b>مثل جهاز اللاسلكي <bdi>Walkie-Talkie</bdi>: طرف واحد يتكلم في كل مرة. إذا أرسل اثنان معاً ← <b>تصادم</b> <bdi>Kollision</bdi>. الـ <bdi>Hub</bdi> والـ <bdi>WLAN</bdi>.</div>
+    <div><b class="big">Vollduplex · ثنائي كامل</b>مثل المكالمة الهاتفية: الطرفان يرسلان ويستقبلان في نفس الوقت. <b>لا تصادمات</b>. الـ <bdi>Switch</bdi> الحديث.</div>
+  </div>
+
+  <h3>من يرسل الآن؟ التحكم في الوصول <bdi>Zugriffssteuerung</bdi></h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الطريقة</th><th>الشرح</th><th>أين؟</th></tr>
+    <tr><td><bdi>CSMA/CD</bdi><br><span class="small">Collision Detection</span></td><td>«اسمع أولاً ثم أرسل». إذا حدث تصادم: <b>يكتشفه</b>، ينتظر وقتاً عشوائياً، ثم يرسل من جديد.</td><td>Ethernet القديم مع <bdi>Hub</bdi> (نصف ثنائي)</td></tr>
+    <tr><td><bdi>CSMA/CA</bdi><br><span class="small">Collision Avoidance</span></td><td>«اسمع ثم <b>تجنّب</b> التصادم»: يعلن قبل الإرسال ويحجز الوسط.</td><td><b>WLAN</b> (<bdi>IEEE 802.11</bdi>)</td></tr>
+    <tr><td><bdi>kontrollierter Zugriff</bdi><br><span class="small">Controlled Access</span></td><td>كل جهاز ينتظر دوره (مثل <bdi>Token</bdi> يدور).</td><td>شبكات قديمة: <bdi>Token Ring</bdi></td></tr>
+  </table></div>
+  <p>التصادم يحدث فقط في <b><bdi>Halbduplex</bdi></b> وعلى <b>الوسط المشترك</b>. الطريقتان الأولى والثانية اسمهما <bdi>konkurrenzbasierter Zugriff</bdi> (<bdi>contention-based</bdi>): الكل يتنافس.</p>
+  <p class="small">بروتوكولات الطبقة 2: <bdi>Ethernet</bdi>، <bdi>802.11 WLAN</bdi>، <bdi>PPP</bdi>، <bdi>HDLC</bdi>، <bdi>Frame Relay</bdi>.</p>
+
+  <button class="done-btn" data-id="l3"></button>
+</section>
+
+<!-- ================= L4: MODUL 7 ================= -->
+<section id="l4">
+  <h2><span class="n">7</span>الـ Ethernet والـ Switch<bdi>Modul 7 · Ethernet-Switching</bdi></h2>
+
+  <p><bdi>Ethernet</bdi> هو أشهر تقنية للشبكات السلكية. معياره <bdi>IEEE 802.3</bdi>. يعمل في <b>طبقتين</b>: طبقة ربط البيانات (2) والطبقة المادية (1). السرعات من 10 <bdi>Mbit/s</bdi> إلى 400 <bdi>Gbit/s</bdi>.</p>
+
+  <h3>إطار Ethernet: الحقول بالترتيب <bdi>Ethernet-Frame</bdi></h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الحقل</th><th>الحجم</th><th>الوظيفة</th></tr>
+    <tr><td><bdi>Präambel + SFD</bdi></td><td>7 + 1 بايت</td><td>المزامنة (<bdi>Synchronisation</bdi>). الـ <bdi>SFD</bdi> يعني «الآن يبدأ الإطار».</td></tr>
+    <tr><td><bdi>Ziel-MAC-Adresse</bdi></td><td>6 بايت</td><td>عنوان المستقبل. يأتي <b>أولاً</b>.</td></tr>
+    <tr><td><bdi>Quell-MAC-Adresse</bdi></td><td>6 بايت</td><td>عنوان المرسل.</td></tr>
+    <tr><td><bdi>EtherType (Typ/Länge)</bdi></td><td>2 بايت</td><td>أي بروتوكول في الطبقة 3: <bdi>0x0800</bdi> = IPv4، <bdi>0x86DD</bdi> = IPv6، <bdi>0x0806</bdi> = ARP.</td></tr>
+    <tr><td><bdi>Daten</bdi></td><td>46 – 1500 بايت</td><td>الحزمة. إذا كانت أصغر من 46 تُملأ (<bdi>Padding</bdi>).</td></tr>
+    <tr><td><bdi>FCS</bdi></td><td>4 بايت</td><td>اكتشاف الأخطاء بـ <bdi>CRC</bdi>. إذا لم يتطابق الرقم ← الإطار يُرمى.</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">أرقام مهمة جداً</span>
+    <ul>
+      <li>أصغر إطار = <b>64 بايت</b>، أكبر إطار = <b>1518 بايت</b> (من عنوان الهدف حتى الـ FCS).</li>
+      <li>أصغر من 64 بايت = <bdi>Runt</bdi> أو <bdi>Kollisionsfragment</bdi> ← يُرمى.</li>
+      <li>أكبر من 1518 = <bdi>Jumbo-Frame</bdi> أو <bdi>Baby Giant</bdi> ← يُرمى عادةً.</li>
+    </ul>
+  </div>
+
+  <h3>عنوان MAC</h3>
+  <p>48 بت = 12 رقماً سداسي عشر. محفوظ في بطاقة الشبكة من المصنع (مثل رقم هيكل السيارة). يتكوّن من جزأين:</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الجزء</th><th>الطول</th><th>المعنى</th></tr>
+    <tr><td><bdi>OUI</bdi><br>Organizationally Unique Identifier</td><td>أول 24 بت = أول 6 أرقام Hex</td><td>رقم <b>الشركة المصنّعة</b> <bdi>Hersteller</bdi>، تعطيه منظمة <bdi>IEEE</bdi>.</td></tr>
+    <tr><td>رقم الجهاز</td><td>آخر 24 بت</td><td>تعطيه الشركة لكل بطاقة، رقم فريد.</td></tr>
+  </table></div>
+  <div class="tbl"><table class="voc">
+    <tr><td>Unicast</td><td>إلى جهاز <b>واحد</b>. عنوان MAC عادي.</td></tr>
+    <tr><td>Broadcast · FF-FF-FF-FF-FF-FF</td><td>إلى <b>كل</b> الأجهزة في الشبكة المحلية (كل البتات = 1). مثال: طلب <bdi>ARP</bdi>.</td></tr>
+    <tr><td>Multicast · 01-00-5E-… (IPv4) · 33-33-… (IPv6)</td><td>إلى <b>مجموعة</b> من الأجهزة.</td></tr>
+  </table></div>
+  <p>بطاقة الشبكة تقبل الإطار فقط إذا كان عنوان الهدف هو عنوانها، أو <bdi>Broadcast</bdi>، أو مجموعة <bdi>Multicast</bdi> هي عضو فيها. غير ذلك ← ترميه.</p>
+
+  <h3>كيف يفكّر الـ Switch؟ جدول عناوين MAC <bdi>MAC-Adresstabelle</bdi></h3>
+  <p>الـ Switch عنده جدول: «عنوان MAC هذا ← على المنفذ رقم كذا». عندما يصل إطار:</p>
+  <div class="layers">
+    <div class="hl"><b>1</b><span><b>يتعلّم</b> <bdi>Lernen</bdi>: يقرأ عنوان <b>المرسل</b> <bdi>Quell-MAC</bdi> ويكتبه في الجدول مع رقم المنفذ الذي جاء منه.</span></div>
+    <div><b>2</b><span><b>يمرّر</b> <bdi>Weiterleiten</bdi>: يقرأ عنوان <b>الهدف</b> <bdi>Ziel-MAC</bdi>. إن وجده في الجدول ← يرسل الإطار <b>إلى ذلك المنفذ فقط</b>.</span></div>
+    <div><b>3</b><span><b>يُغرق</b> <bdi>Fluten (Flooding)</bdi>: إن لم يجده (أو كان <bdi>Broadcast</bdi>/<bdi>Multicast</bdi>) ← يرسل إلى <b>كل المنافذ ما عدا المنفذ الذي جاء منه</b>.</span></div>
+    <div><b>4</b><span><b>يرمي</b> <bdi>Verwerfen (Filtern)</bdi>: إذا كان الهدف على <b>نفس المنفذ</b> الذي جاء منه الإطار ← لا يرسله.</span></div>
+  </div>
+  <p>المدخلات القديمة تُحذف بعد حوالي <b>5 دقائق</b> (<bdi>Aging Time</bdi> = 300 ثانية) إذا لم يرسل الجهاز شيئاً. الأمر لعرض الجدول:</p>
+  <pre class="cli"><span class="p">SW-EG#</span> show mac address-table
+ Vlan  Mac Address      Type      Ports
+ ----  --------------   -------   -----
+   1   001b.a94c.7e21   DYNAMIC   Fa0/4   <span class="c">← الماسح (MFP)</span>
+   1   00e0.4c68.129f   DYNAMIC   Fa0/4   <span class="c">← PC-Neu3 على نفس المنفذ؟!</span></pre>
+  <div class="box trap"><span class="lbl">مثال من مشروعك LS 3.2 (الجزء E)</span>عنوانان على منفذ واحد ← يوجد جهاز بينهما: <bdi>Hub</bdi> قديم. الـ <bdi>Hub</bdi> يعمل فقط <bdi>Halbduplex</bdi> وبسرعة 10 <bdi>Mbit/s</bdi> ← <bdi>a-half a-10</bdi>، تصادمات <bdi>collisions</bdi>، وماسح بطيء. الحل: إزالة الـ Hub وإعطاء كل جهاز منفذاً خاصاً.</div>
+
+  <h3>Hub أم Switch؟</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>Hub</bdi></th><th><bdi>Switch</bdi></th></tr>
+    <tr><td>يرسل إلى</td><td>كل المنافذ</td><td>المنفذ الصحيح فقط</td></tr>
+    <tr><td>الاتجاه</td><td><bdi>Halbduplex</bdi></td><td><bdi>Vollduplex</bdi></td></tr>
+    <tr><td>منطقة التصادم <bdi>Kollisionsdomäne</bdi></td><td>واحدة كبيرة للجميع</td><td>واحدة لكل منفذ</td></tr>
+    <tr><td>يتعلم عناوين MAC؟</td><td>لا</td><td>نعم</td></tr>
+    <tr><td>الطبقة</td><td>1</td><td>2</td></tr>
+  </table></div>
+
+  <h3>طرق التمرير في الـ Switch <bdi>Weiterleitungsmethoden</bdi></h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الطريقة</th><th>كيف؟</th><th>الميزة</th></tr>
+    <tr><td><bdi>Store-and-Forward</bdi></td><td>يستقبل <b>الإطار كاملاً</b>، يفحص الـ <bdi>FCS</bdi>، ثم يمرّره. الإطار التالف يُرمى.</td><td>فحص الأخطاء. ضروري لـ <bdi>QoS</bdi> (الصوت والفيديو). الطريقة الأساسية في سيسكو.</td></tr>
+    <tr><td><bdi>Cut-Through: Fast-Forward</bdi></td><td>يمرّر فوراً بعد قراءة <b>عنوان الهدف</b> فقط.</td><td><b>أقل تأخير</b> <bdi>Latenz</bdi>، لكن بدون فحص أخطاء.</td></tr>
+    <tr><td><bdi>Cut-Through: Fragment-Free</bdi></td><td>يخزّن أول <b>64 بايت</b> ثم يمرّر.</td><td>وسط: معظم التصادمات والأخطاء تحدث في أول 64 بايت.</td></tr>
+  </table></div>
+  <p class="small">الذاكرة المؤقتة <bdi>Pufferung</bdi>: <bdi>portbasierter Speicher</bdi> (طابور لكل منفذ) أو <bdi>gemeinsamer Speicher (Shared Memory)</bdi> (ذاكرة واحدة لكل المنافذ).</p>
+
+  <h3>السرعة والاتجاه <bdi>Duplex und Geschwindigkeit</bdi></h3>
+  <ul>
+    <li><bdi>Autonegotiation</bdi>: الجهازان يتفقان وحدهما على السرعة والاتجاه عند توصيل الكابل. في سيسكو <bdi>a-full a-100</bdi> = اتفقا تلقائياً على <bdi>Vollduplex</bdi> و 100 <bdi>Mbit/s</bdi>.</li>
+    <li><bdi>Duplex-Mismatch</bdi> (عدم تطابق): طرف <bdi>full</bdi> وطرف <bdi>half</bdi> ← <b>تصادمات متأخرة</b> <bdi>late collisions</bdi> وشبكة بطيئة.</li>
+    <li><bdi>Auto-MDIX</bdi>: المنفذ يكتشف نوع الكابل (مستقيم أو متقاطع) ويضبط نفسه.</li>
+    <li>منافذ <bdi>Fa</bdi> = <bdi>FastEthernet</bdi> = 100 <bdi>Mbit/s</bdi>. منافذ <bdi>Gi</bdi> = <bdi>GigabitEthernet</bdi> = 1000 <bdi>Mbit/s</bdi>.</li>
+  </ul>
+
+  <button class="done-btn" data-id="l4"></button>
+</section>
+
+<!-- ================= L5: SPICKZETTEL ================= -->
+<section id="l5">
+  <h2><span class="n">★</span>الملخص الأخير قبل الامتحان<bdi>Die letzten 10 Minuten</bdi></h2>
+  <div class="tbl"><table class="voc">
+    <tr><td>Bitübertragungsschicht (L1)</td><td>تنقل البتات كإشارات عبر الوسط.</td></tr>
+    <tr><td>Kupfer / Glasfaser / WLAN</td><td>كهرباء / ضوء / موجات راديو.</td></tr>
+    <tr><td>verdrillte Adernpaare</td><td>تقلل <bdi>Übersprechen</bdi> والتشويش.</td></tr>
+    <tr><td>max. 100 m</td><td>الطول الأقصى لكابل <bdi>Twisted Pair</bdi>.</td></tr>
+    <tr><td>Singlemode</td><td>ليزر، قلب صغير، كيلومترات.</td></tr>
+    <tr><td>Multimode</td><td>LED، قلب أكبر، حتى ~550 م.</td></tr>
+    <tr><td>Straight-Through</td><td>أجهزة مختلفة (PC↔Switch). نفس الترتيب في الطرفين.</td></tr>
+    <tr><td>Crossover</td><td>أجهزة متشابهة (Switch↔Switch). T568A + T568B.</td></tr>
+    <tr><td>Rollover / Konsolenkabel</td><td>من الحاسوب إلى منفذ Console.</td></tr>
+    <tr><td>Durchsatz &lt; Bandbreite</td><td>الفعلي أقل من النظري. <bdi>Goodput</bdi> = بدون <bdi>Overhead</bdi>.</td></tr>
+    <tr><td>1 Hex-Ziffer = 4 Bit</td><td>2 Hex = 1 Byte. FF = 255.</td></tr>
+    <tr><td>IPv4 32 · MAC 48 · IPv6 128</td><td>عدد البتات.</td></tr>
+    <tr><td>LLC + MAC</td><td>الطبقتان الفرعيتان للطبقة 2. LLC للأعلى، MAC للعتاد.</td></tr>
+    <tr><td>FCS (CRC)</td><td>في آخر الإطار. لاكتشاف الأخطاء.</td></tr>
+    <tr><td>CSMA/CD · CSMA/CA</td><td>Ethernet القديم (Hub) · WLAN.</td></tr>
+    <tr><td>Kollision nur bei Halbduplex</td><td>في الثنائي الكامل لا توجد تصادمات.</td></tr>
+    <tr><td>64 – 1518 Byte</td><td>حجم إطار Ethernet. أقل = <bdi>Runt</bdi>.</td></tr>
+    <tr><td>OUI = 24 Bit</td><td>رقم الشركة المصنّعة.</td></tr>
+    <tr><td>FF-FF-FF-FF-FF-FF</td><td>Broadcast.</td></tr>
+    <tr><td>Quell-MAC → Lernen</td><td>الـ Switch يتعلم من عنوان المرسل.</td></tr>
+    <tr><td>Ziel unbekannt → Fluten</td><td>إلى كل المنافذ ما عدا منفذ الدخول.</td></tr>
+    <tr><td>Store-and-Forward</td><td>يفحص FCS. Fast-Forward = أسرع. Fragment-Free = أول 64 بايت.</td></tr>
+    <tr><td>show mac address-table</td><td>يعرض جدول MAC.</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="l5"></button>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="test">
+  <h2><span class="n">?</span>اختبار تجريبي بأسلوب NetAcad<bdi>Übungsprüfung Module 4–7</bdi></h2>
+  <p>الأسئلة بالألمانية مثل الامتحان. حاول أولاً بدون ترجمة، ثم اضغط «ترجمة عربية» إذا احتجت. ترتيب الأجوبة يتغير كل مرة. الهدف: <b>70% أو أكثر</b>، ثم أعد «الأخطاء فقط».</p>
+  <div id="quiz"></div>
+</section>
+
+<!-- ================= KARTEN ================= -->
+<section id="karten">
+  <h2><span class="n">▣</span>بطاقات المفردات<bdi>Karteikarten Module 4–7</bdi></h2>
+  <p>ترى الكلمة الألمانية. قل معناها بصوت عالٍ، ثم اقلب البطاقة. يمكنك عكس الاتجاه (عربي ← ألماني).</p>
+  <div id="cards"></div>
+</section>
+
+<footer>
+  المصادر: Moodle LF 3 (موعد ومحتوى Kontrollprüfung Module 4–7، Kurzcheck Modul 4 و 5)، دليل LS 3.2، ودورة NetAcad «CCNA: Einführung in Netzwerke» (ITNv7.02). الشركة «Kanzlei Rheinblick» خيالية من الدرس.
+</footer>
+</main>
+
+<script src="study.js"></script>
+<script>
+Study.drill("#d-num", ["dec2bin", "bin2dec", "dec2hex", "hex2dec", "hex2bin"]);
+Study.drill("#d-mac", ["mac"]);
+
+Study.quiz("#quiz", [
+/* ---------- Modul 4 ---------- */
+{tag:"M4", de:"Welche Aufgabe hat die Bitübertragungsschicht?", ar:"ما وظيفة الطبقة المادية؟",
+ o:["Sie überträgt die Bits als Signale über das Medium.","Sie teilt Daten in Segmente auf.","Sie vermittelt Pakete zwischen Netzen.","Sie leitet Frames anhand von MAC-Adressen weiter."],
+ oar:["تنقل البتات كإشارات عبر الوسط","تقسم البيانات إلى مقاطع","توجّه الحزم بين الشبكات","تمرّر الإطارات حسب عناوين MAC"], c:0,
+ why:"تقسيم المقاطع = طبقة النقل (4). توجيه الحزم = طبقة الشبكة (3). تمرير الإطارات بعناوين MAC = الطبقة 2."},
+{tag:"M4", de:"Welche Art von Signal wird über Glasfaser übertragen?", ar:"أي نوع من الإشارات يُنقل عبر الألياف الضوئية؟",
+ o:["Lichtimpulse","elektrische Impulse","Funkwellen","Schallwellen"], oar:["نبضات ضوئية","نبضات كهربائية","موجات راديو","موجات صوتية"], c:0,
+ why:"زجاج ← ضوء. النحاس ← كهرباء. WLAN ← موجات راديو."},
+{tag:"M4", de:"Welches Medium überträgt die Daten mit Funkwellen?", ar:"أي وسط ينقل البيانات بموجات الراديو؟",
+ o:["WLAN","Kupferkabel (UTP)","Glasfaser","Koaxialkabel"], oar:["الشبكة اللاسلكية","كابل نحاس","ألياف ضوئية","كابل محوري"], c:0, why:"اللاسلكي يستعمل موجات الراديو (Mikrowellen)."},
+{tag:"M4", de:"Warum sind die Adernpaare eines UTP-Kabels verdrillt?", ar:"لماذا أزواج الأسلاك في كابل UTP ملفوفة؟",
+ o:["Es verringert Übersprechen und Störungen von außen.","So passen mehr Adern in den Mantel.","Man kann die Paare dadurch farblich unterscheiden.","Das Kabel wird dadurch biegsamer."],
+ oar:["يقلل التداخل والتشويش من الخارج","لتتسع أسلاك أكثر في الغلاف","لتمييز الأزواج بالألوان","ليصبح الكابل أكثر مرونة"], c:0,
+ why:"الالتفاف يلغي التشويش (cancellation). هذا السؤال أخطأت فيه في Kurzcheck 4 — احفظه!"},
+{tag:"M4", de:"Welche Glasfaser ist für Strecken über mehrere Kilometer gedacht?", ar:"أي نوع ألياف ضوئية مخصص للمسافات التي تبلغ عدة كيلومترات؟",
+ o:["Singlemode","Multimode","Koaxialkabel","Cat 6A"], oar:["أحادي النمط","متعدد الأنماط","كابل محوري","فئة 6A (نحاس)"], c:0,
+ why:"Singlemode: ليزر وقلب صغير ← مسافات طويلة جداً. Multimode: LED ← حتى حوالي 550 م. هذا أيضاً من أخطائك في Kurzcheck 4."},
+{tag:"M4", de:"Welche Lichtquelle verwendet Multimode-Glasfaser normalerweise?", ar:"ما مصدر الضوء المعتاد في ألياف Multimode؟",
+ o:["LED","Laser","Glühlampe","Funksender"], oar:["ثنائي باعث للضوء LED","ليزر","مصباح عادي","مرسل راديو"], c:0, why:"Multimode = LED (أرخص). Singlemode = Laser."},
+{tag:"M4", de:"Die Bandbreite ist die Kapazität eines Mediums. Wie heißt die Menge an Daten, die in einer bestimmten Zeit tatsächlich übertragen wird?", ar:"عرض النطاق هو سعة الوسط. ما اسم كمية البيانات التي تُنقل فعلاً في زمن معيّن؟",
+ o:["Durchsatz","Latenz","Goodput","Dämpfung"], oar:["الإنتاجية الفعلية","التأخير","البيانات المفيدة فقط","ضعف الإشارة"], c:0,
+ why:"Durchsatz (Throughput) = الفعلي. Goodput = الفعلي ناقص Overhead. Latenz = التأخير."},
+{tag:"M4", de:"Was bleibt übrig, wenn man vom Durchsatz den Overhead abzieht?", ar:"ماذا يبقى إذا طرحنا الـ Overhead من الإنتاجية الفعلية؟",
+ o:["Goodput","Bandbreite","Latenz","Jitter"], oar:["البيانات المفيدة","عرض النطاق","التأخير","تذبذب التأخير"], c:0, why:"Goodput = البيانات المفيدة فقط، بدون العناوين ومعلومات التحكم."},
+{tag:"M4", de:"Was beschreibt die Latenz?", ar:"ماذا تصف الـ Latenz؟",
+ o:["Die Zeit, die Daten von einem Punkt zu einem anderen brauchen (Verzögerung).","Die maximale Kapazität des Mediums.","Die Schwächung des Signals über die Strecke.","Die Anzahl der Kollisionen."],
+ oar:["الوقت الذي تحتاجه البيانات من نقطة لأخرى (تأخير)","السعة القصوى للوسط","ضعف الإشارة على المسافة","عدد التصادمات"], c:0, why:"Latenz = تأخير. السعة = Bandbreite. الضعف = Dämpfung."},
+{tag:"M4", de:"Wie heißt die Schwächung eines Signals über eine lange Kabelstrecke?", ar:"ما اسم ضعف الإشارة على كابل طويل؟",
+ o:["Dämpfung (Attenuation)","Übersprechen (Crosstalk)","Kollision","Codierung"], oar:["التوهين / الضعف","التداخل بين الأسلاك","تصادم","ترميز"], c:0, why:"Dämpfung: الإشارة تضعف كلما طال الكابل، لذلك الحد 100 م."},
+{tag:"M4", de:"Welches Medium ist unempfindlich gegen elektromagnetische Störungen (EMI/RFI)?", ar:"أي وسط لا يتأثر بالتشويش الكهرومغناطيسي؟",
+ o:["Glasfaser","UTP","STP","Koaxialkabel"], oar:["ألياف ضوئية","نحاس بدون درع","نحاس مع درع","كابل محوري"], c:0, why:"الضوء لا يتأثر بالكهرباء. STP محمي أكثر من UTP لكنه ما زال نحاساً."},
+{tag:"M4", de:"Wie lang darf eine Twisted-Pair-Strecke nach Standard insgesamt höchstens sein – Patchkabel eingerechnet?", ar:"ما أقصى طول لكابل Twisted Pair كاملاً مع كابلات التوصيل؟",
+ o:["100 m","55 m","185 m","500 m"], oar:["100 متر","55 متر","185 متر","500 متر"], c:0, why:"90 م في الحائط + 10 م Patchkabel = 100 م."},
+{tag:"M4", de:"An beiden Enden eines Straight-Through-Kabels ist dieselbe Belegung, zum Beispiel T568B.", ar:"في طرفي الكابل المستقيم نفس ترتيب الأسلاك، مثلاً T568B.",
+ o:["Wahr","Falsch"], oar:["صحيح","خطأ"], c:0, keep:true, why:"صحيح. المتقاطع Crossover = طرف T568A وطرف T568B."},
+{tag:"M4", de:"Welches Kabel verbindet einen PC mit einem Switch?", ar:"أي كابل يوصل حاسوباً بـ Switch؟",
+ o:["Straight-Through","Crossover","Rollover","Koaxialkabel"], oar:["مستقيم","متقاطع","كابل الكونسول","محوري"], c:0, why:"أجهزة مختلفة ← Straight-Through."},
+{tag:"M4", de:"Welches Kabel nimmt man ohne Auto-MDIX zwischen zwei Switches?", ar:"أي كابل نستعمل بين Switch و Switch إذا لم يوجد Auto-MDIX؟",
+ o:["Crossover","Straight-Through","Konsolenkabel","Glasfaser Singlemode"], oar:["متقاطع","مستقيم","كابل الكونسول","ألياف أحادية النمط"], c:0, why:"أجهزة متشابهة ← Crossover."},
+{tag:"M4", de:"Welches Kabel verbindet einen Laptop mit dem Konsolenport eines Switches?", ar:"أي كابل يوصل الحاسوب المحمول بمنفذ Console في الـ Switch؟",
+ o:["Konsolenkabel (Rollover-Kabel)","Crossover-Kabel","Straight-Through-Kabel","Koaxialkabel"], oar:["كابل الكونسول","متقاطع","مستقيم","محوري"], c:0, why:"Rollover هو كابل سيسكو الخاص بالضبط عبر الكونسول."},
+{tag:"M4", de:"Welcher Stecker wird bei UTP-Kabeln im Büro verwendet?", ar:"أي مقبس يُستعمل مع كابلات UTP في المكتب؟",
+ o:["RJ45","LC","SC","BNC"], oar:["RJ45","مقبس ألياف LC","مقبس ألياف SC","مقبس محوري BNC"], c:0, why:"LC و SC للألياف. BNC للكابل المحوري."},
+{tag:"M4", de:"Wodurch schützt STP besser gegen Störungen als UTP?", ar:"لماذا يحمي STP من التشويش أفضل من UTP؟",
+ o:["durch eine metallische Abschirmung (Schirm/Folie)","durch dickere Kupferadern","durch Lichtimpulse statt Strom","durch eine höhere Kategorie"], oar:["بدرع معدني (رقائق)","بأسلاك نحاس أسمك","بنبضات ضوء بدل الكهرباء","بفئة أعلى"], c:0, why:"S = Shielded = محمي بدرع."},
+{tag:"M4", de:"Welcher IEEE-Standard beschreibt WLAN (Wi-Fi)?", ar:"أي معيار IEEE يصف الواي فاي؟",
+ o:["802.11","802.3","802.15","802.16"], oar:["802.11","802.3 (Ethernet)","802.15 (Bluetooth)","802.16 (WiMAX)"], c:0, why:"802.11 = WLAN. 802.3 = Ethernet. 802.15 = Bluetooth. 802.16 = WiMAX."},
+{tag:"M4", de:"Welche zwei Punkte sind typische Probleme von drahtlosen Netzwerken?", ar:"ما مشكلتان نموذجيتان في الشبكات اللاسلكية؟",
+ o:["Störungen durch andere Geräte","Sicherheit, weil jeder in Reichweite das Signal empfangen kann","Übersprechen zwischen Adernpaaren","die 100-m-Grenze des Kupferkabels"],
+ oar:["تشويش من أجهزة أخرى","الأمان: أي شخص قريب يستقبل الإشارة","تداخل بين أزواج الأسلاك","حد 100 م لكابل النحاس"], c:[0,1], why:"مشاكل اللاسلكي: التغطية، التشويش، الأمان، والوسط المشترك. Übersprechen وحد 100 م مشاكل النحاس."},
+{tag:"M4", de:"Bei der Manchester-Codierung wird eine 1 als Übergang von niedriger zu hoher Spannung dargestellt.", ar:"في ترميز Manchester يُمثَّل الـ 1 بانتقال من جهد منخفض إلى جهد عالٍ.",
+ o:["Wahr","Falsch"], oar:["صحيح","خطأ"], c:0, keep:true, why:"في NetAcad: 0 = من عالٍ إلى منخفض، 1 = من منخفض إلى عالٍ."},
+{tag:"M4", de:"In welcher Einheit wird die Bandbreite angegeben?", ar:"بأي وحدة يُقاس عرض النطاق؟",
+ o:["Bit pro Sekunde (bit/s, Mbit/s)","Byte (MB)","Meter","Hertz pro Byte"], oar:["بت في الثانية","بايت","متر","هرتز لكل بايت"], c:0, why:"السرعة = بت في الثانية. حجم الملفات = بايت (1 Byte = 8 Bit)."},
+
+/* ---------- Modul 5 ---------- */
+{tag:"M5", de:"Welche Dezimalzahl ist die Binärzahl 11000000?", ar:"ما العدد العشري للعدد الثنائي 11000000؟", o:["192","128","96","224"], c:0, why:"128 + 64 = 192."},
+{tag:"M5", de:"Welche Binärzahl entspricht der Dezimalzahl 168?", ar:"ما العدد الثنائي الذي يساوي 168؟", o:["10101000","10100100","11001000","10011000"], c:0, why:"128 + 32 + 8 = 168 ← 10101000."},
+{tag:"M5", de:"Welche Dezimalzahl ist die Binärzahl 10101100?", ar:"ما العدد العشري لـ 10101100؟", o:["172","168","176","164"], c:0, why:"128 + 32 + 8 + 4 = 172."},
+{tag:"M5", de:"Welche Hexadezimalzahl entspricht der Dezimalzahl 255?", ar:"ما العدد السداسي عشر الذي يساوي 255؟", o:["FF","EE","F0","1F"], c:0, why:"255 = 11111111 = 1111|1111 = F|F."},
+{tag:"M5", de:"Welche Dezimalzahl ist die Hexadezimalzahl C8?", ar:"ما العدد العشري لـ C8 بالسداسي عشر؟", o:["200","128","208","188"], c:0, why:"C = 12. 12 × 16 + 8 = 200."},
+{tag:"M5", de:"Welche Hexadezimalzahl entspricht der Binärzahl 10101000?", ar:"ما العدد السداسي عشر للعدد الثنائي 10101000؟", o:["A8","8A","B8","A0"], c:0, why:"1010 = A، 1000 = 8 ← A8."},
+{tag:"M5", de:"Welche Dezimalzahl ist die Hexadezimalzahl 0A?", ar:"ما العدد العشري لـ 0A؟", o:["10","1","16","100"], c:0, why:"A = 10."},
+{tag:"M5", de:"Wie viele Bit stellt eine Hexadezimalziffer dar?", ar:"كم بتاً يمثل رقم سداسي عشر واحد؟", o:["4","8","2","16"], c:0, why:"رقم Hex واحد = 4 بت. رقمان = بايت واحد."},
+{tag:"M5", de:"Wie viele Bit hat eine IPv4-Adresse?", ar:"كم بتاً في عنوان IPv4؟", o:["32","48","64","128"], c:0, why:"IPv4 = 32، MAC = 48، IPv6 = 128."},
+{tag:"M5", de:"Wie viele Bit hat eine MAC-Adresse?", ar:"كم بتاً في عنوان MAC؟", o:["48","32","64","128"], c:0, why:"48 بت = 12 رقم Hex."},
+{tag:"M5", de:"Wie viele Bit hat eine IPv6-Adresse?", ar:"كم بتاً في عنوان IPv6؟", o:["128","32","48","64"], c:0, why:"128 بت، مكتوبة بالسداسي عشر."},
+{tag:"M5", de:"00:60:47:91:3B:0E und 0060.4791.3b0e sind dieselbe MAC-Adresse.", ar:"العنوانان 00:60:47:91:3B:0E و 0060.4791.3b0e هما نفس عنوان MAC.", o:["Wahr","Falsch"], oar:["صحيح","خطأ"], c:0, keep:true, why:"نفس الأرقام، فقط طريقة كتابة سيسكو مختلفة."},
+{tag:"M5", de:"Welches Zahlensystem verwendet die Basis 16?", ar:"أي نظام أعداد أساسه 16؟", o:["Hexadezimal","Binär","Dezimal","Oktal"], oar:["سداسي عشر","ثنائي","عشري","ثماني"], c:0, why:"Hex = 16: الأرقام 0–9 و A–F."},
+{tag:"M5", de:"Wie wird die IPv4-Adresse 192.168.10.1 binär geschrieben?", ar:"كيف يُكتب العنوان 192.168.10.1 بالثنائي؟",
+ o:["11000000.10101000.00001010.00000001","11000000.10101000.00001100.00000001","10100000.10101000.00001010.00000001","11000000.10101100.00001010.00000001"], c:0, keep:true,
+ why:"192 = 11000000، 168 = 10101000، 10 = 00001010، 1 = 00000001."},
+
+/* ---------- Modul 6 ---------- */
+{tag:"M6", de:"Welche zwei Teilschichten hat die Sicherungsschicht nach IEEE 802?", ar:"ما الطبقتان الفرعيتان لطبقة ربط البيانات حسب IEEE 802؟",
+ o:["LLC (Logical Link Control)","MAC (Media Access Control)","TCP","IP","Präsentation"], oar:["التحكم بالرابط المنطقي","التحكم بالوصول إلى الوسط","بروتوكول النقل","بروتوكول الإنترنت","طبقة العرض"], c:[0,1], why:"LLC في الأعلى، MAC في الأسفل."},
+{tag:"M6", de:"Welche Teilschicht kommuniziert mit der Vermittlungsschicht (Schicht 3) und kennzeichnet das verwendete Protokoll?", ar:"أي طبقة فرعية تتواصل مع الطبقة 3 وتحدد البروتوكول المستعمل؟",
+ o:["LLC","MAC","Bitübertragungsschicht","Transportschicht"], oar:["LLC","MAC","الطبقة المادية","طبقة النقل"], c:0, why:"LLC = الجسر نحو الأعلى (البرامج). MAC = نحو العتاد."},
+{tag:"M6", de:"Welche Teilschicht ist für die Kapselung und den Medienzugriff zuständig?", ar:"أي طبقة فرعية مسؤولة عن التغليف والوصول إلى الوسط؟",
+ o:["MAC","LLC","IP","DNS"], c:0, why:"MAC = Media Access Control: الإطار وعناوين MAC ومن يرسل الآن."},
+{tag:"M6", de:"Wofür ist das Feld FCS im Trailer eines Frames zuständig?", ar:"ما وظيفة حقل FCS في ذيل الإطار؟",
+ o:["Fehlererkennung","Adressierung des Empfängers","Kennzeichnung des Protokolls der Schicht 3","Synchronisation"], oar:["اكتشاف الأخطاء","عنوان المستقبل","تحديد بروتوكول الطبقة 3","المزامنة"], c:0, why:"Frame Check Sequence = رقم فحص CRC. التالف يُرمى."},
+{tag:"M6", de:"Welches Zugriffsverfahren verwendet WLAN (IEEE 802.11)?", ar:"أي طريقة وصول يستعمل الواي فاي؟", o:["CSMA/CA","CSMA/CD","Token Passing","Fluten"], oar:["تجنّب التصادم","اكتشاف التصادم","تمرير الرمز","الإغراق"], c:0, why:"WLAN = CA (Collision Avoidance، تجنّب). Ethernet القديم مع Hub = CD (Detection، اكتشاف)."},
+{tag:"M6", de:"Welches Zugriffsverfahren verwendet ein altes Ethernet mit Hub im Halbduplex?", ar:"أي طريقة وصول يستعمل Ethernet القديم مع Hub؟", o:["CSMA/CD","CSMA/CA","kontrollierter Zugriff","Vollduplex"], c:0, why:"اسمع، أرسل، وإذا حدث تصادم اكتشفه وانتظر ثم أعد."},
+{tag:"M6", de:"In welchem Duplex-Modus kann es Kollisionen geben?", ar:"في أي وضع اتصال يمكن أن تحدث تصادمات؟", o:["nur im Halbduplex","nur im Vollduplex","in beiden","in keinem"], oar:["فقط في نصف الثنائي","فقط في الثنائي الكامل","في الاثنين","في لا شيء"], c:0, keep:true, why:"في Vollduplex لكل اتجاه مسار خاص، فلا تصادم."},
+{tag:"M6", de:"Welche Topologie verbindet jedes Gerät mit einem zentralen Switch?", ar:"أي طوبولوجيا توصل كل جهاز بـ Switch مركزي؟", o:["Stern","Bus","Ring","Vollvermaschung"], oar:["نجمة","ناقل","حلقة","شبكة كاملة"], c:0, why:"Stern (Star) هي الأكثر شيوعاً في الشبكات المحلية اليوم."},
+{tag:"M6", de:"Welche WAN-Topologie verbindet jeden Standort direkt mit jedem anderen Standort?", ar:"أي طوبولوجيا WAN توصل كل موقع مباشرة بكل المواقع الأخرى؟", o:["Vollvermaschung (Mesh)","Punkt-zu-Punkt","Hub-and-Spoke","Bus"], oar:["شبكة متشابكة كاملة","نقطة إلى نقطة","مركز وفروع","ناقل"], c:0, why:"Mesh = الكل مع الكل: موثوقة لكن مكلفة."},
+{tag:"M6", de:"Was zeigt eine logische Topologie?", ar:"ماذا تُظهر الطوبولوجيا المنطقية؟",
+ o:["wie die Daten fließen und welche Netze und IP-Adressen es gibt","wo genau die Kabel im Gebäude liegen","die Farbe der Patchkabel","die Länge der Verlegekabel"], oar:["كيف تتدفق البيانات والشبكات وعناوين IP","مكان الكابلات بالضبط في المبنى","لون كابلات التوصيل","طول الكابلات في الحائط"], c:0, why:"المنطقية = التدفق والعناوين. المادية = الأجهزة والكابلات في المكان."},
+{tag:"M6", de:"Ein Router leitet ein Paket in ein anderes Netz weiter. Was passiert mit dem Frame?", ar:"الراوتر يمرّر حزمة إلى شبكة أخرى. ماذا يحدث للإطار؟",
+ o:["Der Router entfernt den alten Frame und kapselt das Paket in einen neuen Frame mit neuen MAC-Adressen.","Der Frame bleibt unverändert bis zum Ziel.","Der Router ändert die Ziel-IP-Adresse.","Der Router löscht das Paket."],
+ oar:["يزيل الإطار القديم ويضع الحزمة في إطار جديد بعناوين MAC جديدة","يبقى الإطار كما هو حتى الهدف","يغيّر عنوان IP للهدف","يحذف الحزمة"], c:0, why:"عناوين MAC محلية وتتغير عند كل Router. عناوين IP تبقى."},
+{tag:"M6", de:"Welche zwei Protokolle arbeiten auf der Sicherungsschicht?", ar:"أي بروتوكولين يعملان في طبقة ربط البيانات؟", o:["Ethernet","PPP","HTTP","TCP","IP"], c:[0,1], why:"بروتوكولات الطبقة 2: Ethernet، 802.11، PPP، HDLC. HTTP طبقة التطبيق، TCP النقل، IP الشبكة."},
+
+/* ---------- Modul 7 ---------- */
+{tag:"M7", de:"Auf welchen zwei OSI-Schichten arbeitet Ethernet?", ar:"في أي طبقتين من OSI يعمل Ethernet؟",
+ o:["Sicherungsschicht (Schicht 2)","Bitübertragungsschicht (Schicht 1)","Vermittlungsschicht (Schicht 3)","Transportschicht (Schicht 4)","Anwendungsschicht (Schicht 7)"], oar:["الطبقة 2","الطبقة 1","الطبقة 3","الطبقة 4","الطبقة 7"], c:[0,1], why:"Ethernet = الطبقتان 1 و 2 (IEEE 802.3)."},
+{tag:"M7", de:"Wie groß ist ein Ethernet-Frame mindestens?", ar:"ما الحد الأدنى لحجم إطار Ethernet؟", o:["64 Byte","46 Byte","128 Byte","1518 Byte"], c:0, why:"64 بايت أدنى، 1518 بايت أقصى. 46 هو أدنى حجم لحقل البيانات فقط."},
+{tag:"M7", de:"Wie groß ist ein normaler Ethernet-Frame höchstens?", ar:"ما الحد الأقصى لحجم إطار Ethernet العادي؟", o:["1518 Byte","1500 Byte","9000 Byte","64 Byte"], c:0, why:"1518 للإطار كاملاً. 1500 هو أقصى حجم للبيانات داخله."},
+{tag:"M7", de:"Wie nennt man einen Frame, der kleiner als 64 Byte ist?", ar:"ماذا نسمي إطاراً أصغر من 64 بايت؟", o:["Runt (Kollisionsfragment)","Jumbo-Frame","Broadcast","Baby Giant"], c:0, why:"Runt أو Kollisionsfragment ← يُرمى. Jumbo/Baby Giant = أكبر من الحد."},
+{tag:"M7", de:"Welches Feld im Ethernet-Frame gibt das Protokoll der Schicht 3 an (z. B. IPv4 oder IPv6)?", ar:"أي حقل في إطار Ethernet يحدد بروتوكول الطبقة 3؟", o:["EtherType","FCS","Präambel","Quell-MAC-Adresse"], oar:["نوع الإيثرنت","تسلسل فحص الإطار","المقدمة","عنوان المرسل"], c:0, why:"EtherType: 0x0800 = IPv4، 0x86DD = IPv6."},
+{tag:"M7", de:"Wozu dienen die Präambel und der SFD?", ar:"ما فائدة المقدمة والـ SFD؟", o:["zur Synchronisation und zur Markierung des Frame-Anfangs","zur Fehlererkennung","zur Adressierung","zur Verschlüsselung"], oar:["المزامنة وتحديد بداية الإطار","اكتشاف الأخطاء","العنونة","التشفير"], c:0, why:"Präambel = «استعد»، SFD = «الإطار يبدأ الآن»."},
+{tag:"M7", de:"Was gibt der OUI-Teil einer MAC-Adresse an?", ar:"ماذا يحدد جزء OUI من عنوان MAC؟", o:["den Hersteller (die ersten 24 Bit)","das Netz, in dem das Gerät steht","die Seriennummer des Switches","den VLAN-Namen"], oar:["الشركة المصنعة (أول 24 بت)","الشبكة التي فيها الجهاز","الرقم التسلسلي للـ Switch","اسم الـ VLAN"], c:0, why:"OUI = أول 24 بت = 6 أرقام Hex، تعطيه IEEE للشركة."},
+{tag:"M7", de:"Wie lautet die Ethernet-Broadcast-Adresse?", ar:"ما عنوان البث العام في Ethernet؟", o:["FF-FF-FF-FF-FF-FF","00-00-00-00-00-00","01-00-5E-00-00-01","33-33-00-00-00-01"], c:0, keep:true, why:"كل البتات = 1. ‏01-00-5E = Multicast IPv4، ‏33-33 = Multicast IPv6."},
+{tag:"M7", de:"Mit welchen Hex-Ziffern beginnt eine IPv4-Multicast-MAC-Adresse?", ar:"بأي أرقام يبدأ عنوان MAC للـ Multicast في IPv4؟", o:["01-00-5E","FF-FF-FF","33-33","00-00-0C"], c:0, why:"IPv4 Multicast ← 01-00-5E. IPv6 Multicast ← 33-33."},
+{tag:"M7", de:"Aus welcher Adresse lernt ein Switch, an welchem Port ein Gerät hängt?", ar:"من أي عنوان يتعلّم الـ Switch على أي منفذ يوجد الجهاز؟", o:["aus der Quell-MAC-Adresse","aus der Ziel-MAC-Adresse","aus der Ziel-IP-Adresse","aus der Quell-IP-Adresse"], oar:["من عنوان MAC للمرسل","من عنوان MAC للهدف","من IP الهدف","من IP المرسل"], c:0, why:"يتعلم من المرسل (Quell-MAC)، ويقرر التمرير بالهدف (Ziel-MAC)."},
+{tag:"M7", de:"Was macht ein Switch mit einem Unicast-Frame, dessen Ziel-MAC nicht in der MAC-Adresstabelle steht?", ar:"ماذا يفعل الـ Switch بإطار لا يجد عنوان هدفه في الجدول؟",
+ o:["Er flutet den Frame an alle Ports außer dem Eingangsport.","Er verwirft den Frame.","Er schickt den Frame zurück an den Absender.","Er schickt den Frame an den Router."], oar:["يرسله إلى كل المنافذ ما عدا منفذ الدخول","يرميه","يعيده إلى المرسل","يرسله إلى الراوتر"], c:0, why:"Unknown Unicast ← Fluten (Flooding)."},
+{tag:"M7", de:"Ein Frame kommt an Port Fa0/1 an. Die Ziel-MAC steht in der Tabelle ebenfalls an Port Fa0/1. Was macht der Switch?", ar:"إطار يصل على المنفذ Fa0/1، وعنوان الهدف في الجدول على نفس المنفذ Fa0/1. ماذا يفعل الـ Switch؟",
+ o:["Er verwirft den Frame (filtert ihn).","Er flutet den Frame.","Er sendet ihn an alle Ports.","Er sendet einen Broadcast."], oar:["يرميه (يصفّيه)","يُغرقه","يرسله لكل المنافذ","يرسل بثاً عاماً"], c:0, why:"الهدف موجود على نفس الجانب، فلا داعي لتمريره."},
+{tag:"M7", de:"Was macht ein Switch mit einem Broadcast-Frame?", ar:"ماذا يفعل الـ Switch بإطار البث العام؟", o:["an alle Ports außer dem Eingangsport senden","nur an den Router senden","verwerfen","nur an Port Fa0/1 senden"], c:0, why:"Broadcast يصل إلى كل الأجهزة في الشبكة المحلية."},
+{tag:"M7", de:"Welche Weiterleitungsmethode prüft die FCS, bevor der Frame weitergeleitet wird?", ar:"أي طريقة تمرير تفحص الـ FCS قبل تمرير الإطار؟", o:["Store-and-Forward","Fast-Forward","Fragment-Free","Fluten"], c:0, why:"Store-and-Forward يستقبل الإطار كاملاً ويفحصه أولاً."},
+{tag:"M7", de:"Welche Weiterleitungsmethode hat die geringste Latenz?", ar:"أي طريقة تمرير لها أقل تأخير؟", o:["Fast-Forward","Store-and-Forward","Fragment-Free","alle gleich"], c:0, why:"Fast-Forward يمرّر فور قراءة عنوان الهدف."},
+{tag:"M7", de:"Welche Methode speichert die ersten 64 Byte eines Frames, bevor sie ihn weiterleitet?", ar:"أي طريقة تخزن أول 64 بايت قبل التمرير؟", o:["Fragment-Free","Fast-Forward","Store-and-Forward","Auto-MDIX"], c:0, why:"لأن معظم التصادمات تحدث في أول 64 بايت."},
+{tag:"M7", de:"Welche Methode ist für QoS (z. B. Sprache und Video) nötig, weil der ganze Frame analysiert wird?", ar:"أي طريقة لازمة لجودة الخدمة QoS لأن الإطار يُحلل كاملاً؟", o:["Store-and-Forward","Fast-Forward","Fragment-Free","Halbduplex"], c:0, why:"لتحليل الإطار كاملاً يجب استقباله كاملاً."},
+{tag:"M7", de:"Nach wie vielen Minuten löscht ein Cisco-Switch standardmäßig einen unbenutzten Eintrag aus der MAC-Tabelle?", ar:"بعد كم دقيقة يحذف Switch سيسكو مدخلاً غير مستعمل من جدول MAC؟", o:["5 Minuten","1 Minute","30 Minuten","nie"], c:0, why:"Aging Time = 300 ثانية = 5 دقائق."},
+{tag:"M7", de:"Was ist ein typisches Symptom eines Duplex-Mismatch?", ar:"ما العَرَض النموذجي لعدم تطابق الـ Duplex؟", o:["späte Kollisionen (late collisions)","keine Verbindung (Link down)","falsche IP-Adresse","zu viele Broadcasts"], oar:["تصادمات متأخرة","لا اتصال","عنوان IP خاطئ","بث عام كثير"], c:0, why:"طرف full وطرف half ← late collisions. لهذا في مشروعك: 0 late collisions يعني أنها ليست مشكلة Mismatch."},
+{tag:"M7", de:"Was macht Auto-MDIX?", ar:"ماذا يفعل Auto-MDIX؟", o:["Es erkennt den Kabeltyp (Straight-Through oder Crossover) und passt den Port an.","Es wählt automatisch die IP-Adresse.","Es verschlüsselt den Frame.","Es löscht die MAC-Tabelle."], oar:["يكتشف نوع الكابل ويضبط المنفذ","يختار عنوان IP تلقائياً","يشفر الإطار","يحذف جدول MAC"], c:0, why:"لذلك تعمل الأجهزة الحديثة مع أي كابل، لكن في الامتحان اختر النوع الصحيح."},
+{tag:"M7", de:"In der Ausgabe von show interfaces status steht a-full a-100. Was bedeutet das?", ar:"في المخرجات مكتوب a-full a-100. ماذا يعني؟",
+ o:["automatisch ausgehandelt: Vollduplex und 100 Mbit/s","fest eingestellt: Halbduplex und 100 Mbit/s","Fehler: 100 Kollisionen","der Port ist abgeschaltet"], oar:["تم الاتفاق تلقائياً: ثنائي كامل و 100 ميغابت","مضبوط يدوياً: نصف ثنائي","خطأ: 100 تصادم","المنفذ مطفأ"], c:0, why:"a- = automatisch (Autonegotiation)."},
+{tag:"M7", de:"Mit welchem Befehl sehen Sie, welche MAC-Adresse an welchem Port eines Cisco-Switches gelernt wurde?", ar:"بأي أمر ترى أي عنوان MAC تعلّمه الـ Switch على أي منفذ؟", o:["show mac address-table","show ip interface brief","show running-config","show version"], c:0, keep:true, why:"show mac address-table = جدول MAC."},
+{tag:"M7", de:"Welche Aussage über Hub und Switch ist richtig?", ar:"أي عبارة عن Hub و Switch صحيحة؟",
+ o:["Ein Switch hat für jeden Port eine eigene Kollisionsdomäne, ein Hub bildet eine einzige.","Ein Hub lernt MAC-Adressen, ein Switch nicht.","Beide arbeiten nur im Halbduplex.","Ein Hub leitet Frames nur an den richtigen Port."], oar:["الـ Switch: منطقة تصادم لكل منفذ. الـ Hub: منطقة واحدة","الـ Hub يتعلم عناوين MAC والـ Switch لا","الاثنان نصف ثنائي فقط","الـ Hub يرسل للمنفذ الصحيح فقط"], c:0, why:"الـ Hub غبي: يرسل للكل، نصف ثنائي، منطقة تصادم واحدة."},
+{tag:"M7", de:"Welcher IEEE-Standard beschreibt Ethernet?", ar:"أي معيار IEEE يصف Ethernet؟", o:["802.3","802.11","802.1Q","802.15"], c:0, why:"802.3 = Ethernet. 802.11 = WLAN."}
+]);
+
+Study.cards("#cards", [
+{de:"die Bitübertragungsschicht", ar:"الطبقة المادية (الطبقة 1)", en:"physical layer", ex:"Die Bitübertragungsschicht überträgt Bits als Signale."},
+{de:"die Sicherungsschicht", ar:"طبقة ربط البيانات (الطبقة 2)", en:"data link layer", ex:"Die Sicherungsschicht bildet Frames."},
+{de:"die Vermittlungsschicht", ar:"طبقة الشبكة (الطبقة 3)", en:"network layer", ex:"Router arbeiten auf der Vermittlungsschicht."},
+{de:"das Medium", art:"die Medien", ar:"الوسط (كابل أو هواء)", en:"medium", ex:"Kupfer, Glasfaser und Funk sind Medien."},
+{de:"das Signal", ar:"الإشارة", en:"signal", ex:"Glasfaser überträgt Lichtsignale."},
+{de:"der Lichtimpuls", ar:"نبضة ضوئية", en:"light pulse", ex:"Glasfaser nutzt Lichtimpulse."},
+{de:"der elektrische Impuls", ar:"نبضة كهربائية", en:"electrical pulse", ex:"Kupferkabel übertragen elektrische Impulse."},
+{de:"die Funkwelle", ar:"موجة راديو", en:"radio wave", ex:"WLAN nutzt Funkwellen."},
+{de:"das Kupferkabel", ar:"كابل نحاسي", en:"copper cable", ex:"Das Kupferkabel ist höchstens 100 m lang."},
+{de:"die Glasfaser", art:"LWL = Lichtwellenleiter", ar:"ألياف ضوئية", en:"fiber-optic cable", ex:"Zwischen Gebäuden nimmt man Glasfaser."},
+{de:"Singlemode", ar:"ألياف أحادية النمط: ليزر، كيلومترات", en:"single-mode fiber (SMF)", ex:"Singlemode ist für mehrere Kilometer."},
+{de:"Multimode", ar:"ألياف متعددة الأنماط: LED، مسافة أقصر", en:"multimode fiber (MMF)", ex:"Multimode nutzt LEDs."},
+{de:"verdrillt", ar:"ملفوف / مجدول", en:"twisted", ex:"Die Adernpaare sind verdrillt."},
+{de:"das Adernpaar", art:"die Adernpaare", ar:"زوج الأسلاك", en:"wire pair", ex:"Ein UTP-Kabel hat vier Adernpaare."},
+{de:"das Übersprechen", ar:"التداخل بين الأسلاك", en:"crosstalk", ex:"Verdrillung verringert Übersprechen."},
+{de:"die Dämpfung", ar:"ضعف الإشارة مع المسافة", en:"attenuation", ex:"Die Dämpfung steigt mit der Länge."},
+{de:"die Störung", art:"die Störungen", ar:"تشويش / اضطراب", en:"interference (EMI/RFI)", ex:"Glasfaser ist unempfindlich gegen Störungen."},
+{de:"die Abschirmung", ar:"الدرع / الحماية المعدنية", en:"shielding", ex:"STP hat eine Abschirmung."},
+{de:"der Stecker", ar:"المقبس / الموصل", en:"connector", ex:"UTP nutzt den Stecker RJ45."},
+{de:"das Konsolenkabel", ar:"كابل الكونسول (Rollover)", en:"console cable", ex:"Mit dem Konsolenkabel konfiguriert man den Switch."},
+{de:"die Bandbreite", ar:"عرض النطاق: السعة النظرية", en:"bandwidth", ex:"Die Bandbreite wird in bit/s gemessen."},
+{de:"der Durchsatz", ar:"الإنتاجية الفعلية", en:"throughput", ex:"Der Durchsatz ist kleiner als die Bandbreite."},
+{de:"die Latenz", ar:"التأخير", en:"latency", ex:"Fast-Forward hat die geringste Latenz."},
+{de:"die Codierung", ar:"الترميز", en:"encoding", ex:"Manchester ist eine Codierung."},
+{de:"die Binärzahl", ar:"عدد ثنائي", en:"binary number", ex:"11000000 ist eine Binärzahl."},
+{de:"die Dezimalzahl", ar:"عدد عشري", en:"decimal number", ex:"192 ist eine Dezimalzahl."},
+{de:"die Hexadezimalzahl", ar:"عدد سداسي عشر", en:"hexadecimal number", ex:"FF ist eine Hexadezimalzahl."},
+{de:"die Ziffer", ar:"الرقم (الخانة الواحدة)", en:"digit", ex:"Eine Hex-Ziffer hat 4 Bit."},
+{de:"die Teilschicht", art:"die Teilschichten", ar:"طبقة فرعية", en:"sublayer", ex:"LLC und MAC sind Teilschichten."},
+{de:"der Rahmen / der Frame", ar:"الإطار", en:"frame", ex:"Der Switch leitet Frames weiter."},
+{de:"die Fehlererkennung", ar:"اكتشاف الأخطاء", en:"error detection", ex:"Die FCS dient der Fehlererkennung."},
+{de:"die Kollision", ar:"تصادم", en:"collision", ex:"Kollisionen gibt es nur im Halbduplex."},
+{de:"die Kollisionsdomäne", ar:"منطقة التصادم", en:"collision domain", ex:"Jeder Switchport ist eine eigene Kollisionsdomäne."},
+{de:"der Halbduplex", ar:"نصف ثنائي: اتجاه واحد في كل مرة", en:"half duplex", ex:"Ein Hub arbeitet im Halbduplex."},
+{de:"der Vollduplex", ar:"ثنائي كامل: الاتجاهان معاً", en:"full duplex", ex:"Ein Switchport arbeitet im Vollduplex."},
+{de:"die Topologie", ar:"شكل الشبكة", en:"topology", ex:"Die Sterntopologie ist am häufigsten."},
+{de:"die Vollvermaschung", ar:"شبكة متشابكة كاملة (Mesh)", en:"full mesh", ex:"Bei Vollvermaschung ist jeder mit jedem verbunden."},
+{de:"die Quell-MAC-Adresse", ar:"عنوان MAC للمرسل", en:"source MAC address", ex:"Der Switch lernt die Quell-MAC-Adresse."},
+{de:"die Ziel-MAC-Adresse", ar:"عنوان MAC للهدف", en:"destination MAC address", ex:"Der Switch liest die Ziel-MAC-Adresse."},
+{de:"die MAC-Adresstabelle", ar:"جدول عناوين MAC", en:"MAC address table", ex:"show mac address-table zeigt die MAC-Adresstabelle."},
+{de:"lernen", ar:"يتعلّم", en:"learn", ex:"Der Switch lernt die Adresse des Absenders."},
+{de:"weiterleiten", ar:"يمرّر / يرسل إلى الأمام", en:"forward", ex:"Der Switch leitet den Frame an Port Fa0/2 weiter."},
+{de:"fluten", ar:"يُغرق: يرسل إلى كل المنافذ", en:"flood", ex:"Unbekannte Ziele werden geflutet."},
+{de:"verwerfen", ar:"يرمي / يحذف", en:"drop / discard", ex:"Ein Frame mit falscher FCS wird verworfen."},
+{de:"der Absender", ar:"المرسل", en:"sender", ex:"Die Quell-MAC gehört dem Absender."},
+{de:"der Empfänger", ar:"المستقبل", en:"receiver", ex:"Die Ziel-MAC gehört dem Empfänger."},
+{de:"der Hersteller", ar:"الشركة المصنّعة", en:"manufacturer (OUI)", ex:"Der OUI kennzeichnet den Hersteller."},
+{de:"die Weiterleitungsmethode", ar:"طريقة التمرير", en:"forwarding method", ex:"Store-and-Forward ist eine Weiterleitungsmethode."},
+{de:"der Eingangsport", ar:"منفذ الدخول", en:"ingress port", ex:"Der Switch flutet an alle Ports außer dem Eingangsport."},
+{de:"die Aussage", art:"die Aussagen", ar:"العبارة (في الأسئلة)", en:"statement", ex:"Welche Aussage ist richtig?"},
+{de:"zutreffen", ar:"ينطبق / صحيح", en:"apply / be true", ex:"Welche Aussage trifft zu?"},
+{de:"höchstens / mindestens", ar:"على الأكثر / على الأقل", en:"at most / at least", ex:"Ein Frame hat mindestens 64 Byte."}
+]);
+</script>
+</body>
+</html>
