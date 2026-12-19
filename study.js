@@ -35,7 +35,7 @@
     var best = h("span", { cls: "small" }, "");
     var bShuffle = h("button", { cls: "btn", type: "button" }, "خلط وإعادة");
     var bWrong = h("button", { cls: "btn", type: "button" }, "الأخطاء فقط");
-    var bAr = h("button", { cls: "btn", type: "button" }, "إظهار الترجمة للكل");
+    var bAr = h("button", { cls: "btn", type: "button" }, "");
     var tools = h("span", { cls: "row", style: "margin:0" });
     tools.appendChild(bShuffle); tools.appendChild(bWrong); tools.appendChild(bAr);
     var left = h("span"); left.appendChild(score); left.appendChild(document.createTextNode(" ")); left.appendChild(best);
@@ -43,10 +43,14 @@
     var list = h("div");
     el.innerHTML = ""; el.appendChild(bar); el.appendChild(list);
 
-    var showAll = false;
+    /* Übersetzung standardmäßig VOR der Antwort zeigen; die Wahl wird gemerkt */
+    var showAll = store.get("showAr", true);
+    function paintAr() { bAr.textContent = showAll ? "إخفاء الترجمة (تدرّب على الألمانية)" : "إظهار الترجمة العربية"; }
+    paintAr();
     bAr.onclick = function () {
       showAll = !showAll;
-      bAr.textContent = showAll ? "إخفاء الترجمة" : "إظهار الترجمة للكل";
+      store.set("showAr", showAll);
+      paintAr();
       list.querySelectorAll(".q").forEach(function (q) { q.classList.toggle("show-ar", showAll); });
     };
     bShuffle.onclick = function () { current = shuffle(questions); render(); };
@@ -140,16 +144,23 @@
       el.innerHTML = "";
       var box = h("div", { cls: "box idea" },
         '<span class="lbl">مثل الامتحان الحقيقي</span>' +
-        "<p><b>" + count + " سؤالاً عشوائياً</b> في <b>" + minutes + " دقيقة</b>. الأسئلة بالألمانية فقط: لا ترجمة، ولا ترى إن كان جوابك صحيحاً إلا في النهاية. اضغط «سلّم الامتحان» عندما تنتهي، أو يُسلَّم وحده عند انتهاء الوقت.</p>" +
-        "<p>النجاح هنا: <b>" + pass + "% أو أكثر</b>. أعد المحاكاة حتى تنجح مرتين متتاليتين.</p>" +
+        "<p><b>" + count + " سؤالاً عشوائياً</b> في <b>" + minutes + " دقيقة</b>. لا ترى إن كان جوابك صحيحاً إلا في النهاية. اضغط «سلّم الامتحان» عندما تنتهي، أو يُسلَّم وحده عند انتهاء الوقت.</p>" +
+        "<p><b>اختر الطريقة:</b></p><ul>" +
+        "<li><b>مع الترجمة العربية</b>: للتعلّم. ابدأ بها.</li>" +
+        "<li><b>مثل الامتحان الحقيقي</b>: بالألمانية فقط، بدون ترجمة، لأن يوم الاثنين لا يوجد مترجم. افعلها مساء الأحد وصباح الاثنين.</li></ul>" +
+        "<p>النجاح هنا: <b>" + pass + "% أو أكثر</b>. الهدف: أن تنجح <b>مرتين متتاليتين بدون ترجمة</b>.</p>" +
         (last ? '<p class="small">آخر نتيجة: ' + last + "</p>" : ""));
-      var b = h("button", { cls: "btn pri", type: "button" }, "ابدأ الامتحان ⏱");
-      b.onclick = start;
-      box.appendChild(b);
+      var row = h("div", { cls: "row" });
+      var bAr = h("button", { cls: "btn pri", type: "button" }, "ابدأ مع الترجمة العربية ⏱");
+      var bDe = h("button", { cls: "btn", type: "button" }, "ابدأ مثل الامتحان الحقيقي (بدون ترجمة) ⏱");
+      bAr.onclick = function () { start(true); };
+      bDe.onclick = function () { start(false); };
+      row.appendChild(bAr); row.appendChild(bDe);
+      box.appendChild(row);
       el.appendChild(box);
     }
 
-    function start() {
+    function start(withAr) {
       var set = shuffle(questions).slice(0, count);
       var answers = set.map(function () { return []; });
       var end = Date.now() + minutes * 60000;
@@ -171,7 +182,7 @@
       }
       set.forEach(function (q, n) {
         var multi = Array.isArray(q.c), need = multi ? q.c.length : 1;
-        var c = h("div", { cls: "q" });
+        var c = h("div", { cls: "q" + (withAr ? " show-ar" : "") });
         c.appendChild(h("div", { cls: "qn" }, "Frage " + (n + 1) + " / " + set.length));
         c.appendChild(h("div", { cls: "qde" }, q.de));
         if (multi) c.appendChild(h("div", { cls: "hint" }, "Wählen Sie " + (need === 2 ? "zwei" : need === 3 ? "drei" : need) + " Antworten."));
@@ -225,11 +236,11 @@
         });
         var pct = Math.round(right / set.length * 100);
         var res = right + "/" + set.length + " = " + pct + "%";
-        store.set("exam:" + id, res + (pct >= pass ? " ✓" : " ✗"));
+        store.set("exam:" + id, res + (pct >= pass ? " ✓" : " ✗") + (withAr ? " (مع ترجمة)" : " (بدون ترجمة)"));
         bar.innerHTML = "";
         var msg = h("span", null, (timeout ? "⏱ انتهى الوقت. " : "") + "<b>" + res + "</b> " + (pct >= pass ? '<span class="tag ok">ناجح</span>' : '<span class="tag no">أقل من ' + pass + "%</span>"));
         var again = h("button", { cls: "btn pri", type: "button" }, "امتحان جديد");
-        again.onclick = function () { el.scrollIntoView(); start(); };
+        again.onclick = function () { intro(); el.scrollIntoView(); };
         bar.appendChild(msg); bar.appendChild(again);
         var sum = h("div", { cls: "box " + (pct >= pass ? "idea" : "trap") },
           '<span class="lbl">النتيجة</span><p>' + (pct >= pass
