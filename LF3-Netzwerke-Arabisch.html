@@ -327,7 +327,7 @@ copy running-config startup-config</pre>
     <div><b>5</b><span><bdi>Sitzungsschicht</bdi> (<bdi>Session</bdi>) – طبقة الجلسة: تبدأ المحادثة وتنهيها</span></div>
     <div><b>4</b><span><bdi>Transportschicht</bdi> (<bdi>Transport</bdi>) – طبقة النقل: <bdi>TCP/UDP</bdi>، أرقام المنافذ <bdi>Ports</bdi>. الوحدة: <bdi>Segment</bdi></span></div>
     <div class="hl"><b>3</b><span><bdi>Vermittlungsschicht</bdi> (<bdi>Network</bdi>) – طبقة الشبكة: عنوان <bdi>IP</bdi>، الراوتر يختار الطريق. الوحدة: <bdi>Paket</bdi></span></div>
-    <div class="hl"><b>2</b><span><bdi>Sicherungsschicht</bdi> (<bdi>Data Link</bdi>) – طبقة ربط البيانات: عنوان <bdi>MAC</bdi>، السويتش. الوحدة: <bdi>Frame</bdi> (<bdi>Rahmen</bdi>)</span></div>
+    <div class="hl"><b>2</b><span><bdi>Sicherungsschicht</bdi> (<bdi>Data Link</bdi>) – طبقة ارتباط البيانات: عنوان <bdi>MAC</bdi>، السويتش. الوحدة: <bdi>Frame</bdi> (<bdi>Rahmen</bdi>)</span></div>
     <div class="hl"><b>1</b><span><bdi>Bitübertragungsschicht</bdi> (<bdi>Physical</bdi>) – الطبقة المادية: الكابل، الإشارات، البتات، الـ <bdi>Hub</bdi>. الوحدة: <bdi>Bits</bdi></span></div>
   </div>
   <div class="box mem"><span class="lbl">جملة للحفظ (من 7 إلى 1)</span>
@@ -352,7 +352,7 @@ copy running-config startup-config</pre>
     <tr><td>die Daten</td><td>التطبيقات</td><td>المحتوى نفسه</td></tr>
     <tr><td>das Segment</td><td>النقل (4)</td><td>أرقام المنافذ <bdi>Ports</bdi></td></tr>
     <tr><td>das Paket</td><td>الشبكة (3)</td><td>عنوان <bdi>IP</bdi> للمرسل والمستقبل</td></tr>
-    <tr><td>der Frame (Rahmen)</td><td>ربط البيانات (2)</td><td>عنوان <bdi>MAC</bdi> للمرسل والمستقبل + ذيل <bdi>Trailer (FCS)</bdi> للتحقق من الأخطاء</td></tr>
+    <tr><td>der Frame (Rahmen)</td><td>ارتباط البيانات (2)</td><td>عنوان <bdi>MAC</bdi> للمرسل والمستقبل + ذيل <bdi>Trailer (FCS)</bdi> للتحقق من الأخطاء</td></tr>
     <tr><td>die Bits</td><td>المادية (1)</td><td>إشارات على الكابل</td></tr>
   </table></div>
 
@@ -725,7 +725,7 @@ Study.quiz('#quiz', [
   {tag:"M3", de:"Welche OSI-Schicht ist für die Wegwahl zwischen Netzen (Routing) zuständig?",
    ar:"أي طبقة في نموذج OSI مسؤولة عن اختيار الطريق بين الشبكات؟",
    o:["Vermittlungsschicht (Schicht 3)","Sicherungsschicht (Schicht 2)","Transportschicht (Schicht 4)","Bitübertragungsschicht (Schicht 1)"],
-   oar:["طبقة الشبكة (3)","طبقة ربط البيانات (2)","طبقة النقل (4)","الطبقة المادية (1)"], c:0,
+   oar:["طبقة الشبكة (3)","طبقة ارتباط البيانات (2)","طبقة النقل (4)","الطبقة المادية (1)"], c:0,
    why:"الطبقة 3 = <bdi>Vermittlungsschicht</bdi> = <bdi>IP</bdi> والراوتر."},
   {tag:"M3", de:"Wie heißt die PDU auf der Sicherungsschicht (Schicht 2)?",
    ar:"ما اسم وحدة البيانات في الطبقة 2؟",
@@ -870,7 +870,7 @@ Study.cards('#cards', [
   {de:"das Protokoll", ar:"البروتوكول (قواعد الاتصال)", en:"protocol", ex:"HTTP ist ein Protokoll der Anwendungsschicht."},
   {de:"das Schichtenmodell", ar:"نموذج الطبقات", en:"layered model", ex:"Das OSI-Modell ist ein Schichtenmodell mit 7 Schichten."},
   {de:"die Bitübertragungsschicht", ar:"الطبقة المادية (1)", en:"physical layer", ex:"Die Bitübertragungsschicht überträgt Bits als Signale."},
-  {de:"die Sicherungsschicht", ar:"طبقة ربط البيانات (2)", en:"data link layer", ex:"Auf der Sicherungsschicht arbeitet der Switch."},
+  {de:"die Sicherungsschicht", ar:"طبقة ارتباط البيانات (2)", en:"data link layer", ex:"Auf der Sicherungsschicht arbeitet der Switch."},
   {de:"die Vermittlungsschicht", ar:"طبقة الشبكة (3)", en:"network layer", ex:"Auf der Vermittlungsschicht arbeitet der Router."},
   {de:"die Transportschicht", ar:"طبقة النقل (4)", en:"transport layer", ex:"TCP und UDP gehören zur Transportschicht."},
   {de:"die Anwendungsschicht", ar:"طبقة التطبيقات (7)", en:"application layer", ex:"DNS arbeitet auf der Anwendungsschicht."},

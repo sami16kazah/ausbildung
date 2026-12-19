@@ -126,6 +126,130 @@
     render();
   }
 
+  /* ---------- Prüfungssimulation (Zeit, keine Hilfe, Auswertung am Ende) ---------- */
+  function exam(el, questions, opts) {
+    el = $(el); if (!el) return;
+    opts = opts || {};
+    var minutes = opts.minutes || 22, count = Math.min(opts.count || 30, questions.length), pass = opts.pass || 70;
+    var id = opts.id || PAGE + ":exam";
+    var timer = null;
+
+    function intro() {
+      clearInterval(timer);
+      var last = store.get("exam:" + id, null);
+      el.innerHTML = "";
+      var box = h("div", { cls: "box idea" },
+        '<span class="lbl">مثل الامتحان الحقيقي</span>' +
+        "<p><b>" + count + " سؤالاً عشوائياً</b> في <b>" + minutes + " دقيقة</b>. الأسئلة بالألمانية فقط: لا ترجمة، ولا ترى إن كان جوابك صحيحاً إلا في النهاية. اضغط «سلّم الامتحان» عندما تنتهي، أو يُسلَّم وحده عند انتهاء الوقت.</p>" +
+        "<p>النجاح هنا: <b>" + pass + "% أو أكثر</b>. أعد المحاكاة حتى تنجح مرتين متتاليتين.</p>" +
+        (last ? '<p class="small">آخر نتيجة: ' + last + "</p>" : ""));
+      var b = h("button", { cls: "btn pri", type: "button" }, "ابدأ الامتحان ⏱");
+      b.onclick = start;
+      box.appendChild(b);
+      el.appendChild(box);
+    }
+
+    function start() {
+      var set = shuffle(questions).slice(0, count);
+      var answers = set.map(function () { return []; });
+      var end = Date.now() + minutes * 60000;
+      el.innerHTML = "";
+      var bar = h("div", { cls: "quiz-bar exam-bar" });
+      var clock = h("b", { cls: "clock" }, "");
+      var prog = h("span", { cls: "small" }, "");
+      var bSubmit = h("button", { cls: "btn pri", type: "button" }, "سلّم الامتحان");
+      var left = h("span"); left.appendChild(clock); left.appendChild(document.createTextNode("  ")); left.appendChild(prog);
+      bar.appendChild(left); bar.appendChild(bSubmit);
+      el.appendChild(bar);
+      var list = h("div");
+      el.appendChild(list);
+      var cards = [];
+
+      function updProg() {
+        var n = answers.filter(function (a) { return a.length; }).length;
+        prog.textContent = "أجبت على " + n + " من " + set.length;
+      }
+      set.forEach(function (q, n) {
+        var multi = Array.isArray(q.c), need = multi ? q.c.length : 1;
+        var c = h("div", { cls: "q" });
+        c.appendChild(h("div", { cls: "qn" }, "Frage " + (n + 1) + " / " + set.length));
+        c.appendChild(h("div", { cls: "qde" }, q.de));
+        if (multi) c.appendChild(h("div", { cls: "hint" }, "Wählen Sie " + (need === 2 ? "zwei" : need === 3 ? "drei" : need) + " Antworten."));
+        if (q.ar) c.appendChild(h("div", { cls: "qar" }, q.ar));
+        var box = h("div", { cls: "opts" });
+        var order = q.keep ? q.o.map(function (_, i) { return i; }) : shuffle(q.o.map(function (_, i) { return i; }));
+        var btns = [];
+        order.forEach(function (oi) {
+          var b = h("button", { cls: "opt", type: "button" }, q.o[oi] + (q.oar && q.oar[oi] ? '<span class="oar">' + q.oar[oi] + "</span>" : ""));
+          b._oi = oi;
+          b.onclick = function () {
+            if (c.classList.contains("answered")) return;
+            var a = answers[n], k = a.indexOf(oi);
+            if (!multi) { a.length = 0; a.push(oi); }
+            else if (k >= 0) a.splice(k, 1);
+            else { if (a.length >= need) a.shift(); a.push(oi); }
+            btns.forEach(function (x) { x.classList.toggle("sel", a.indexOf(x._oi) >= 0); });
+            updProg();
+          };
+          btns.push(b); box.appendChild(b);
+        });
+        c.appendChild(box);
+        var why = h("div", { cls: "why" });
+        c.appendChild(why);
+        cards.push({ c: c, btns: btns, why: why, q: q });
+        list.appendChild(c);
+      });
+
+      function tick() {
+        var ms = end - Date.now();
+        if (ms <= 0) { finish(true); return; }
+        var s = Math.ceil(ms / 1000);
+        clock.textContent = "⏱ " + Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+        clock.style.color = s <= 120 ? "var(--no)" : "";
+      }
+      function finish(timeout) {
+        clearInterval(timer);
+        var right = 0;
+        cards.forEach(function (x, n) {
+          var correct = Array.isArray(x.q.c) ? x.q.c : [x.q.c], a = answers[n];
+          var ok = a.length === correct.length && a.every(function (p) { return correct.indexOf(p) >= 0; });
+          if (ok) right++;
+          x.c.classList.add("answered", ok ? "ok" : "bad");
+          x.btns.forEach(function (b) {
+            b.classList.remove("sel");
+            if (correct.indexOf(b._oi) >= 0) b.classList.add("right");
+            else if (a.indexOf(b._oi) >= 0) b.classList.add("wrong");
+          });
+          var sol = correct.map(function (i) { return "<bdi>" + x.q.o[i] + "</bdi>"; }).join(" + ");
+          x.why.innerHTML = (ok ? '<b class="res">✓ صحيح</b>' : '<b class="res">' + (a.length ? "✗ خطأ" : "✗ بدون جواب") + " — الصحيح: " + sol + "</b>") + (x.q.why || "");
+        });
+        var pct = Math.round(right / set.length * 100);
+        var res = right + "/" + set.length + " = " + pct + "%";
+        store.set("exam:" + id, res + (pct >= pass ? " ✓" : " ✗"));
+        bar.innerHTML = "";
+        var msg = h("span", null, (timeout ? "⏱ انتهى الوقت. " : "") + "<b>" + res + "</b> " + (pct >= pass ? '<span class="tag ok">ناجح</span>' : '<span class="tag no">أقل من ' + pass + "%</span>"));
+        var again = h("button", { cls: "btn pri", type: "button" }, "امتحان جديد");
+        again.onclick = function () { el.scrollIntoView(); start(); };
+        bar.appendChild(msg); bar.appendChild(again);
+        var sum = h("div", { cls: "box " + (pct >= pass ? "idea" : "trap") },
+          '<span class="lbl">النتيجة</span><p>' + (pct >= pass
+            ? "ممتاز! أنت جاهز تقريباً. أعد المحاكاة مرة أخرى لتتأكد، ثم راجع الأسئلة الحمراء أدناه."
+            : "اقرأ الأسئلة الحمراء أدناه مع الشرح العربي، ثم ارجع إلى الدرس المناسب (الرقم في الأعلى: M4، M5، M6، M7)، وأعد المحاكاة.") + "</p>");
+        el.insertBefore(sum, list);
+        el.scrollIntoView();
+      }
+      bSubmit.onclick = function () {
+        var open = answers.filter(function (a) { return !a.length; }).length;
+        if (open && !confirm("لم تجب على " + open + " سؤالاً. هل تريد التسليم الآن؟")) return;
+        finish(false);
+      };
+      updProg(); tick();
+      timer = setInterval(tick, 1000);
+      el.scrollIntoView();
+    }
+    intro();
+  }
+
   /* ---------- Karteikarten ---------- */
   function cards(el, deck, opts) {
     el = $(el); if (!el) return;
@@ -254,6 +378,6 @@
     upd();
   }
 
-  window.Study = { quiz: quiz, cards: cards, drill: drill, progress: progress, shuffle: shuffle };
+  window.Study = { quiz: quiz, exam: exam, cards: cards, drill: drill, progress: progress, shuffle: shuffle };
   document.addEventListener("DOMContentLoaded", progress);
 })();
