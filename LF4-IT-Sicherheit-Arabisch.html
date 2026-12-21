@@ -29,6 +29,7 @@
   <a href="#l8">8 مصفوفة المخاطر</a>
   <a href="#l9">9 حماية البيانات</a>
   <a href="#l10">10 تقوية الجهاز</a>
+  <a href="#l10b">10ب التنفيذ التقني</a>
   <a href="#l11">11 لغة الامتحان</a>
   <a href="#test">اختبار</a>
   <a href="#karten">بطاقات</a>
@@ -511,6 +512,97 @@
   <button class="done-btn" data-id="l10"></button>
 </section>
 
+<!-- ============ 10b ============ -->
+<section id="l10b">
+  <h2><span class="n">10ب</span>التنفيذ التقني: كيف تُصلح كل نقطة ضعف؟<bdi>LS 4.4 · Härtung Schritt für Schritt (technische Umsetzung)</bdi></h2>
+  <p>هنا الجواب <b>التقني</b> لكل سطر <bdi>S1–S9</bdi>: أين تضغط في ويندوز (بالألمانية كما في الحاسوب)، أو الأمر الذي تكتبه، <b>ماذا يفعل</b> هذا الأمر، وكيف تتحقق في <bdi>Prüfbericht nachher</bdi> أنه نجح.</p>
+  <div class="box trap"><span class="lbl">قبل أن تبدأ</span>
+    <ul>
+      <li>اعمل فقط على <b>حاسوب الكانزلاي في المختبر</b> (<bdi>PC-KANZLEI-…</bdi>)، كما في المهمة. لا تجرّب على حاسوبك الشخصي.</li>
+      <li>أولاً: <bdi>Prüfbericht vorher</bdi> في الجزء 1 من ملفك. ثم غيّر. ثم <bdi>Prüfbericht nachher</bdi>.</li>
+      <li>الأوامر تحتاج <b>صلاحيات المدير</b>: ابحث في Start عن <bdi>PowerShell</bdi> ← زر الفأرة الأيمن ← «<bdi>Als Administrator ausführen</bdi>».</li>
+      <li>لا تغيّر حساب <bdi>lehrkraft</bdi> (حساب المعلم في المختبر) إلا إذا قال المعلم ذلك.</li>
+    </ul>
+  </div>
+
+  <h3>S1 · التحديثات <bdi>SYS.2.1.A3</bdi></h3>
+  <p><b>أين؟</b> <bdi>Einstellungen → Windows Update → „Updates fortsetzen“ → „Nach Updates suchen“</bdi></p>
+  <p><b>الشرح:</b> الإيقاف المؤقت (<bdi>pausiert</bdi>) يمنع ويندوز من إصلاح الثغرات. «<bdi>fortsetzen</bdi>» يعني «تابِع». في المهمة تكتب هذا الإجراء كـ <b>مخطط</b> (<bdi>geplant</bdi>)، لأن التحديث الكامل يأخذ وقتاً ويحتاج إعادة تشغيل خارج أوقات العمل.</p>
+  <div class="de">Geplant: Update-Pause aufheben, alle ausstehenden Updates im Wartungsfenster installieren, automatische Updates aktiviert lassen. Ziel: „Updates pausiert bis“ leer.</div>
+
+  <h3>S2 · المتدرب ليس مديراً <bdi>ORP.4.A7</bdi></h3>
+  <pre class="cli">net localgroup Administratoren praktikant /delete   <span class="c">← يخرج المستخدم praktikant من مجموعة المديرين</span>
+net localgroup Administratoren                      <span class="c">← تحقق: هل اختفى praktikant من القائمة؟</span></pre>
+  <p><b>أو بالفأرة:</b> <bdi>compmgmt.msc → Lokale Benutzer und Gruppen → Gruppen → Administratoren → praktikant → Entfernen</bdi></p>
+  <p><b>الشرح:</b> <bdi>net localgroup</bdi> = إدارة المجموعات المحلية. <bdi>/delete</bdi> = حذف من المجموعة (الحساب نفسه يبقى، فقط بدون صلاحيات المدير). هذا هو <b>مبدأ الصلاحيات الدنيا</b>.</p>
+  <div class="de">praktikant aus der Gruppe Administratoren entfernt; er arbeitet als Standardbenutzer.</div>
+
+  <h3>S3 · قواعد كلمة السر وقفل الحساب <bdi>ORP.4.A22</bdi> (+ جزء من S8)</h3>
+  <pre class="cli">net accounts /minpwlen:12          <span class="c">← أقل طول لكلمة السر = 12 حرفاً</span>
+net accounts /uniquepw:5           <span class="c">← تاريخ كلمات السر: لا تكرار لآخر 5 كلمات</span>
+net accounts /lockoutthreshold:10  <span class="c">← قفل الحساب بعد 10 محاولات خاطئة</span>
+net accounts /lockoutduration:15   <span class="c">← القفل يستمر 15 دقيقة</span>
+net accounts /lockoutwindow:15     <span class="c">← عدّ المحاولات الخاطئة خلال 15 دقيقة</span>
+net accounts                       <span class="c">← تحقق من كل القيم</span></pre>
+  <p><b>التعقيد</b> (أحرف كبيرة وصغيرة وأرقام ورموز) لا يُضبط بـ <bdi>net accounts</bdi>، بل بالفأرة: <bdi>secpol.msc → Kontorichtlinien → Kennwortrichtlinien → „Kennwort muss Komplexitätsvoraussetzungen entsprechen“ → Aktiviert</bdi>.</p>
+  <p><b>الشرح:</b> كلمة سر طويلة ومعقدة = ملايين الاحتمالات أكثر ← هجوم <bdi>Brute-Force</bdi> يأخذ سنوات. قفل الحساب يوقف التخمين بعد 10 محاولات. <bdi>Höchstalter</bdi> (العمر الأقصى) يبقى <b>بلا حد</b>: حسب BSI نغيّر كلمة السر فقط عند الشك أنها سُرقت.</p>
+  <div class="de">Mindestlänge 12, Komplexität verlangt 1, Kennwortchronik 5, Kontosperre nach 10 Fehlversuchen für 15 Minuten. Höchstalter bleibt unbegrenzt (Wechsel nur bei Verdacht).</div>
+
+  <h3>S4 · جدار الحماية للشبكة العامة <bdi>SYS.2.1.A31</bdi></h3>
+  <pre class="cli">Set-NetFirewallProfile -Profile Public -Enabled True   <span class="c">← تشغيل الجدار في الملف «العام»</span>
+Get-NetFirewallProfile | Select-Object Name, Enabled   <span class="c">← تحقق: الثلاثة True</span></pre>
+  <p><b>أو بالفأرة:</b> <bdi>Windows-Sicherheit → Firewall- &amp; Netzwerkschutz → Öffentliches Netzwerk → Microsoft Defender Firewall: Ein</bdi></p>
+  <p><b>الشرح:</b> ويندوز له 3 ملفات للجدار: <bdi>Domäne</bdi> (شبكة الشركة)، <bdi>Privat</bdi> (البيت)، <bdi>Öffentlich</bdi> (المقهى، القطار). الملف العام هو الأخطر، لأن الغرباء في نفس الشبكة. <bdi>Paketfilter</bdi> = يفحص كل حزمة ويمنع غير المسموح.</p>
+  <div class="de">Firewall-Profil Öffentlich eingeschaltet: Firewall Public ok.</div>
+
+  <h3>S5 · تشفير القرص ونقطة الاستعادة <bdi>SYS.2.1.A28 + CON.3.A5</bdi></h3>
+  <pre class="cli">Resume-BitLocker -MountPoint "C:"                  <span class="c">← تشغيل حماية BitLocker من جديد (Schutz On)</span>
+manage-bde -status C:                              <span class="c">← تحقق: «Schutzstatus: Der Schutz ist aktiviert»</span>
+manage-bde -protectors -get C:                     <span class="c">← يعرض مفتاح الاستعادة (48 رقماً)</span>
+
+Enable-ComputerRestore -Drive "C:\"                <span class="c">← تشغيل «حماية النظام» للقرص C</span>
+Checkpoint-Computer -Description "Nach Haertung" -RestorePointType "MODIFY_SETTINGS"   <span class="c">← إنشاء نقطة استعادة</span></pre>
+  <p><b>أو بالفأرة:</b> BitLocker: <bdi>Systemsteuerung → BitLocker-Laufwerkverschlüsselung → „Schutz fortsetzen“</bdi>. حماية النظام: <bdi>sysdm.cpl → Computerschutz → C: → Konfigurieren → „Computerschutz aktivieren“ → OK → „Erstellen“</bdi>.</p>
+  <p><b>الشرح:</b> القرص كان مشفّراً، لكن الحماية <bdi>Off</bdi>: المفتاح كان مكشوفاً، فالتشفير بلا فائدة. <bdi>Resume</bdi> = «استئناف» الحماية مع <bdi>TPM</bdi> (شريحة أمان في الحاسوب تحفظ المفتاح). <b>مفتاح الاستعادة</b>: انسخه في ملفك (في المختبر هذا دليلك)، وفي الكانزلاي يُحفظ <b>بعيداً عن الحاسوب</b>. نقطة الاستعادة (<bdi>Wiederherstellungspunkt</bdi>) تُرجع النظام إذا خرّبه خطأ أو برنامج خبيث.</p>
+  <div class="de">BitLocker-Schutz mit TPM aktiviert (Schutz On), Wiederherstellungsschlüssel gesichert. Computerschutz aktiviert, Wiederherstellungspunkt erstellt (1 Punkt).</div>
+
+  <h3>S6 · التحكم بحساب المستخدم UAC <bdi>SYS.2.2.3.A20</bdi></h3>
+  <p><b>أين؟</b> اكتب في Start: <bdi>UAC</bdi> ← «<bdi>Einstellungen der Benutzerkontensteuerung ändern</bdi>» ← حرّك المؤشر <b>إلى الأعلى تماماً</b> «<bdi>Immer benachrichtigen</bdi>» ← OK.</p>
+  <p><b>الشرح:</b> المستوى 0 = البرامج تأخذ صلاحيات المدير <b>بدون سؤال</b>. المستوى الأعلى = نافذة تسأل كل مرة على «سطح مكتب آمن» (<bdi>sicherer Desktop</bdi>: الشاشة تصبح داكنة ولا يستطيع برنامج آخر أن يضغط «نعم» بدلاً منك). في السجل: <code>ConsentPromptBehaviorAdmin = 2</code>.</p>
+  <div class="de">Benutzerkontensteuerung auf „Immer benachrichtigen“ (sicherer Desktop): UAC Stufe (Admin) 2.</div>
+
+  <h3>S7 · فلاشات USB وامتدادات الملفات <bdi>SYS.2.1.A24 + OPS.1.1.4.A2</bdi></h3>
+  <p><b>التشغيل التلقائي (Autoplay):</b> <bdi>gpedit.msc → Computerkonfiguration → Administrative Vorlagen → Windows-Komponenten → Richtlinien für die automatische Wiedergabe → „Automatische Wiedergabe deaktivieren“ → Aktiviert → „Alle Laufwerke“</bdi>.</p>
+  <pre class="cli">New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer" `
+  -Name NoDriveTypeAutoRun -Value 255 -PropertyType DWord -Force   <span class="c">← نفس الشيء بأمر: 255 = كل أنواع الأقراص</span></pre>
+  <p><b>امتدادات الملفات:</b> <bdi>Explorer → Anzeigen → Einblenden → „Dateinamenerweiterungen“</bdi> ✓ (اعمل هذا وأنت مسجّل بنفس الحساب الذي يفحصه التقرير).</p>
+  <p><b>الشرح:</b> 255 = رقم تكون فيه كل البتات 1 (<bdi>11111111</bdi>)، وكل بت = نوع قرص (USB، CD، شبكة …) ← الكل ممنوع. وعندما تظهر الامتدادات ترى <bdi>Rechnung.pdf<b>.exe</b></bdi> وتعرف أنه برنامج وليس PDF.</p>
+  <div class="de">Autoplay für alle Laufwerke gesperrt: Autoplay gesperrt 255. Dateiendungen werden angezeigt: Dateiendungen ausgeblendet 0.</div>
+
+  <h3>S8 · قفل الشاشة بكلمة سر <bdi>SYS.2.1.A1</bdi></h3>
+  <p><b>أين؟</b> <bdi>Einstellungen → Personalisierung → Sperrbildschirm → Bildschirmschoner</bdi>: اختر شاشة توقف (مثلاً «<bdi>Leer</bdi>»)، <bdi>Wartezeit: 5 Minuten</bdi>، وضع ✓ عند «<bdi>Anmeldeseite bei Reaktivierung</bdi>».</p>
+  <p><b>الشرح:</b> إذا نسي الموظف قفل الحاسوب، تُقفل الشاشة وحدها بعد 5 دقائق وتطلب كلمة السر. مع قفل الحساب من S3 = تسجيل دخول آمن. اختصار القفل اليدوي: <kbd>Windows</kbd> + <kbd>L</kbd>.</p>
+  <div class="de">Bildschirmschoner mit Kennwort nach 300 s aktiv (aktiv=1; Kennwort=1). Kontosperre nach 10 Fehlversuchen (siehe S3).</div>
+
+  <h3>S9 · إزالة SMB 1.0 <bdi>SYS.2.1.A16</bdi></h3>
+  <pre class="cli">Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -NoRestart   <span class="c">← إزالة ميزة SMB1</span>
+Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force                  <span class="c">← إيقاف خادم SMB1 فوراً</span>
+Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol                 <span class="c">← تحقق: False</span></pre>
+  <p><b>أو بالفأرة:</b> <bdi>optionalfeatures.exe</bdi> («<bdi>Windows-Features aktivieren oder deaktivieren</bdi>») ← أزل ✓ من «<bdi>Unterstützung für die SMB 1.0/CIFS-Dateifreigabe</bdi>» ← أعد التشغيل.</p>
+  <p><b>الشرح:</b> <bdi>SMB</bdi> = بروتوكول مشاركة الملفات في ويندوز. النسخة 1 قديمة جداً وفيها ثغرات (دودة <bdi>WannaCry</bdi> انتشرت عبرها). ويندوز الحديث يعمل بـ <bdi>SMB 2/3</bdi>، فلا نحتاج النسخة 1. القاعدة: <b>ما لا نحتاجه نحذفه</b> ← سطح هجوم أصغر.</p>
+  <div class="de">SMB 1.0 deinstalliert und SMB-1-Server deaktiviert: SMB 1.0 installiert Disabled, SMB-1-Server aktiv False (nach Neustart).</div>
+
+  <div class="box idea"><span class="lbl">بعد كل الإجراءات</span>
+    <ol>
+      <li>أعد تشغيل الحاسوب (بعض الإعدادات مثل SMB1 تحتاج ذلك).</li>
+      <li>أنشئ <bdi>Prüfbericht nachher</bdi> والصقه في الجزء 3. قارن كل قيمة مع الجدول.</li>
+      <li>انسخ مفتاح استعادة BitLocker في المكان المخصص في الملف.</li>
+      <li>اكتب <bdi>KI-Vermerk</bdi> في آخر الملف.</li>
+    </ol>
+  </div>
+  <button class="done-btn" data-id="l10b"></button>
+</section>
+
 <!-- ============ 11 ============ -->
 <section id="l11">
   <h2><span class="n">11</span>لغة الامتحان<bdi>Prüfungsdeutsch für LF 4</bdi></h2>
@@ -766,7 +858,48 @@ var Q = [
   {tag:"Begriffe", de:"Was ist der Unterschied zwischen Datenschutz und Datensicherheit?", ar:"ما الفرق بين حماية البيانات وأمن البيانات؟",
    o:["Datenschutz schützt Menschen (ihre persönlichen Daten), Datensicherheit schützt die Daten technisch.","Es gibt keinen Unterschied.","Datenschutz ist nur für Papier, Datensicherheit nur für Server.","Datensicherheit ist ein Gesetz."],
    oar:["حماية البيانات تحمي الناس (بياناتهم)، أمن البيانات يحمي البيانات تقنياً.","لا فرق.","حماية البيانات للورق فقط، والأمن للخوادم فقط.","أمن البيانات قانون."], c:0,
-   why:"<bdi>Datenschutz</bdi> = الإنسان (قانون <bdi>DSGVO</bdi>). <bdi>Datensicherheit</bdi> = البيانات (نسخ، تشفير)."}
+   why:"<bdi>Datenschutz</bdi> = الإنسان (قانون <bdi>DSGVO</bdi>). <bdi>Datensicherheit</bdi> = البيانات (نسخ، تشفير)."},
+  /* ---------- LS 4.4 technisch ---------- */
+  {tag:"LS 4.4 Technik", de:"Mit welchem Befehl entfernt man den Benutzer praktikant aus der Gruppe Administratoren?", ar:"بأي أمر نُخرج المستخدم praktikant من مجموعة المديرين؟",
+   o:["net localgroup Administratoren praktikant /delete","net user praktikant /delete","net accounts /praktikant:0","Remove-Computer praktikant"],
+   oar:["يحذفه من المجموعة فقط","يحذف الحساب كله (خطأ)","ليس أمراً صحيحاً","ليس أمراً صحيحاً"], c:0, keep:true,
+   why:"<bdi>net localgroup … /delete</bdi> يحذف العضوية فقط. <bdi>net user /delete</bdi> كان سيحذف الحساب كله، وهذا ليس المطلوب."},
+  {tag:"LS 4.4 Technik", de:"Welcher Befehl setzt die Mindestlänge für Kennwörter auf 12 Zeichen?", ar:"أي أمر يجعل أقل طول لكلمة السر 12 حرفاً؟",
+   o:["net accounts /minpwlen:12","net accounts /maxpwage:12","net user /length:12","secpol /minimum 12"], c:0, keep:true,
+   why:"<bdi>minpwlen</bdi> = <bdi>minimum password length</bdi>. <bdi>maxpwage</bdi> = العمر الأقصى (يبقى بلا حد حسب BSI)."},
+  {tag:"LS 4.4 Technik", de:"Wo schaltet man die Komplexitätsanforderung für Kennwörter ein?", ar:"أين نشغّل شرط تعقيد كلمة السر؟",
+   o:["secpol.msc → Kontorichtlinien → Kennwortrichtlinien","net accounts /complex:1","Windows-Sicherheit → Firewall","Systemsteuerung → BitLocker"],
+   oar:["سياسة الأمان المحلية ← سياسات الحساب ← سياسات كلمة السر","هذا الخيار غير موجود في net accounts","جدار الحماية (خطأ)","BitLocker (خطأ)"], c:0,
+   why:"<bdi>net accounts</bdi> لا يستطيع ضبط التعقيد؛ نستعمل <bdi>secpol.msc</bdi> (لوحة سياسة الأمان المحلية)."},
+  {tag:"LS 4.4 Technik", de:"Nach wie vielen Fehlversuchen wird das Konto bei „net accounts /lockoutthreshold:10“ gesperrt?", ar:"بعد كم محاولة خاطئة يُقفل الحساب مع /lockoutthreshold:10؟", o:["nach 10","nach 1","nach 15 Minuten","nie"], c:0,
+   why:"<bdi>threshold</bdi> = الحد: 10 محاولات. <bdi>lockoutduration</bdi> = مدة القفل بالدقائق."},
+  {tag:"LS 4.4 Technik", de:"Welcher PowerShell-Befehl schaltet die Firewall für das öffentliche Profil ein?", ar:"أي أمر PowerShell يشغّل جدار الحماية للملف العام؟",
+   o:["Set-NetFirewallProfile -Profile Public -Enabled True","Enable-BitLocker -Public","net accounts /firewall:on","Set-SmbServerConfiguration -Public"], c:0, keep:true,
+   why:"<bdi>Public</bdi> = الملف «العام» (مقهى، قطار): الأخطر."},
+  {tag:"LS 4.4 Technik", de:"BitLocker zeigt „FullyEncrypted / Schutz Off“. Was bedeutet das, und was ist die Maßnahme?", ar:"BitLocker يظهر «مشفّر كلياً / الحماية مطفأة». ماذا يعني، وما الإجراء؟",
+   o:["Die Daten sind verschlüsselt, aber der Schlüssel ist ungeschützt – Schutz mit Resume-BitLocker fortsetzen.","Alles ist sicher, nichts tun.","Die Festplatte ist kaputt – neu formatieren.","BitLocker deinstallieren."],
+   oar:["البيانات مشفّرة لكن المفتاح مكشوف ← استئناف الحماية","كل شيء آمن","القرص معطّل","إزالة BitLocker"], c:0,
+   why:"«Schutz Off» = التشفير بلا فائدة. <bdi>Resume-BitLocker</bdi> أو «<bdi>Schutz fortsetzen</bdi>»."},
+  {tag:"LS 4.4 Technik", de:"Mit welchem Befehl zeigt man den BitLocker-Wiederherstellungsschlüssel an?", ar:"بأي أمر نعرض مفتاح استعادة BitLocker؟",
+   o:["manage-bde -protectors -get C:","ipconfig /all","net accounts","Get-NetFirewallProfile"], c:0, keep:true,
+   why:"يعرض «كلمة المرور الرقمية» من 48 رقماً. في الكانزلاي تُحفظ بعيداً عن الحاسوب."},
+  {tag:"LS 4.4 Technik", de:"Was erreicht man mit Enable-ComputerRestore und Checkpoint-Computer?", ar:"ماذا نحقق بـ Enable-ComputerRestore و Checkpoint-Computer؟",
+   o:["Computerschutz wird eingeschaltet und ein Wiederherstellungspunkt erstellt.","Die Firewall wird eingeschaltet.","Alle Updates werden installiert.","Der Computer wird verschlüsselt."],
+   oar:["تشغيل حماية النظام وإنشاء نقطة استعادة","تشغيل الجدار","تثبيت التحديثات","تشفير الحاسوب"], c:0,
+   why:"نقطة الاستعادة تُرجع النظام بعد خطأ أو برنامج خبيث (<bdi>CON.3.A5</bdi>، هدف الحماية: <bdi>Verfügbarkeit</bdi>)."},
+  {tag:"LS 4.4 Technik", de:"Welche Einstellung der Benutzerkontensteuerung ist nach BSI richtig?", ar:"أي إعداد للتحكم بحساب المستخدم صحيح حسب BSI؟",
+   o:["Regler ganz oben: „Immer benachrichtigen“","Regler ganz unten: „Nie benachrichtigen“","UAC deinstallieren","nur für Gäste aktivieren"], c:0,
+   why:"المستوى الأعلى يسأل دائماً على سطح مكتب آمن ← <bdi>UAC Stufe (Admin) 2</bdi>."},
+  {tag:"LS 4.4 Technik", de:"Im Prüfbericht steht nach der Härtung „Autoplay gesperrt 255“. Was bedeutet 255?", ar:"بعد التقوية: «Autoplay gesperrt 255». ماذا يعني 255؟",
+   o:["Autoplay ist für alle Laufwerkstypen gesperrt.","Autoplay startet nach 255 Sekunden.","255 USB-Sticks sind erlaubt.","Autoplay ist eingeschaltet."],
+   oar:["التشغيل التلقائي ممنوع لكل أنواع الأقراص","يبدأ بعد 255 ثانية","مسموح 255 فلاشة","التشغيل التلقائي يعمل"], c:0,
+   why:"255 = <bdi>11111111</bdi>: كل بت نوع قرص، والكل ممنوع."},
+  {tag:"LS 4.4 Technik", de:"Warum soll man SMB 1.0 deinstallieren?", ar:"لماذا نزيل SMB 1.0؟",
+   o:["Es ist veraltet, hat bekannte Lücken (z. B. WannaCry) und wird nicht gebraucht.","Weil es das Internet langsam macht.","Weil SMB 1.0 die Firewall ersetzt.","Weil sonst BitLocker nicht funktioniert."],
+   oar:["قديم وفيه ثغرات معروفة (مثل WannaCry) ولا نحتاجه","لأنه يبطئ الإنترنت","لأنه بديل للجدار","لأن BitLocker لا يعمل بدونه"], c:0,
+   why:"<bdi>SYS.2.1.A16</bdi>: ما لا نحتاجه نحذفه ← سطح هجوم أصغر. ويندوز الحديث يستعمل <bdi>SMB 2/3</bdi>."},
+  {tag:"LS 4.4 Technik", de:"Ein Mitarbeiter geht in die Pause. Mit welcher Tastenkombination sperrt er sofort den Bildschirm?", ar:"موظف يذهب للاستراحة. بأي اختصار يقفل الشاشة فوراً؟", o:["Windows + L","Strg + C","Alt + F4","Windows + D"], c:0,
+   why:"<bdi>L</bdi> = <bdi>Lock</bdi>. وشاشة التوقف بكلمة سر بعد 5 دقائق تحمي إذا نسي."}
 ];
 Study.quiz('#quiz', Q, {id:'lf4'});
 

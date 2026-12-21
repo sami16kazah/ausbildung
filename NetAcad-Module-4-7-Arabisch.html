@@ -21,6 +21,8 @@
 
 <nav class="top" aria-label="Inhalt">
   <a href="#plan">الخطة</a>
+  <a href="#real">⚠ مواضيع الامتحان الحقيقي</a>
+  <a href="#pt">Packet Tracer</a>
   <a href="#l1">4 · الطبقة المادية</a>
   <a href="#l2">5 · الأعداد</a>
   <a href="#l3">6 · ارتباط البيانات</a>
@@ -89,6 +91,171 @@
   </div>
 </section>
 
+<!-- ================= REAL EXAM TOPICS ================= -->
+<section id="real">
+  <h2><span class="n">⚠</span>مواضيع الامتحان الحقيقي (امتحان مفاهيم إيثرنت)<bdi>Was in der echten Kontrollprüfung kam</bdi></h2>
+  <p>امتحان NetAcad للوحدات 4–7 اسمه بالعربية «<b>امتحان مفاهيم إيثرنت</b>»: <b>34 سؤالاً</b>، والنجاح من 70%. يظهر <b>بالعربية</b> إذا كانت لغة NetAcad عندك عربية. هنا كل موضوع جاء فيه، مع <b>كلمات NetAcad العربية بالضبط</b>، لأن ترجمتها غريبة أحياناً.</p>
+
+  <h3>1 · قاموس NetAcad العربي ↔ المعنى الحقيقي</h3>
+  <div class="box trap"><span class="lbl">انتبه: ترجمة NetAcad العربية ليست دائماً منطقية</span>
+    <p>مثال حقيقي: في سؤال «صِل الموقف بالوسط المناسب» كانت كلمة <bdi>Wireless</bdi> (لاسلكي) مترجمة إلى «<b>وهو غير متوفر لجهاز التوجيه</b>»! إذا رأيت عبارة غريبة، فكّر: ما هو الخيار الثالث المنطقي؟</p>
+  </div>
+  <div class="tbl"><table class="voc">
+    <tr><th>Deutsch · English</th><th>كلمة NetAcad بالعربية ← ماذا تعني</th></tr>
+    <tr><td>Store-and-Forward</td><td>«<b>التخزين وإعادة التوجيه</b>» ← يستقبل الإطار كاملاً ويفحص CRC</td></tr>
+    <tr><td>Cut-Through</td><td>«<b>التحويل المباشر</b>» ← يمرّر قبل استقبال الإطار كاملاً (نوعان ↓)</td></tr>
+    <tr><td>Fast-Forward</td><td>«<b>إعادة التوجيه السريع</b>» ← أقل تأخير</td></tr>
+    <tr><td>Fragment-Free</td><td>«<b>التحويل بدون تجزئة</b>» ← يقرأ أول 64 بايت</td></tr>
+    <tr><td>Shared Memory Buffering</td><td>«<b>التخزين المؤقت بالذاكرة المشتركة</b>»</td></tr>
+    <tr><td>Port-based Memory Buffering</td><td>«التخزين المؤقت على أساس المنفذ»</td></tr>
+    <tr><td>Straight-Through</td><td>«<b>توصيل متناظر</b>» (كابل مستقيم)</td></tr>
+    <tr><td>Rollover (Console)</td><td>«<b>توصيل عكسي</b>»</td></tr>
+    <tr><td>Crossover</td><td>«<b>توصيل بين جهازين</b>» (وأحياناً يكتبون له أيضاً «عكسي»!)</td></tr>
+    <tr><td>Übersprechen · Crosstalk</td><td>«<b>تداخل الإشارات</b>»</td></tr>
+    <tr><td>EMI / RFI</td><td>«تداخل كهرومغناطيسي» / «تداخل الترددات اللاسلكية / ترددات الراديو»</td></tr>
+    <tr><td>Dämpfung · Attenuation</td><td>«فقدان قوة الإشارة مع زيادة المسافة»</td></tr>
+    <tr><td>Durchsatz · Throughput</td><td>«<b>معدل الإنتاجية</b>»</td></tr>
+    <tr><td>Bandbreite · Bandwidth</td><td>«النطاق الترددي»</td></tr>
+    <tr><td>Latenz · Latency</td><td>«زمن الانتقال»</td></tr>
+    <tr><td>Goodput</td><td>«معدل النقل الناجح»</td></tr>
+    <tr><td>Partial Mesh / Mesh</td><td>«الهيكل العنكبوتي الجزئي» / «الشبكة المتشابكة»</td></tr>
+    <tr><td>Hub and Spoke</td><td>«لوحة وصل وأفرع»</td></tr>
+    <tr><td>Extended Star</td><td>«الهيكل النجمي الموسّع»</td></tr>
+    <tr><td>Header / Trailer</td><td>«الرأس / العنوان» و«<b>التذييل</b>»</td></tr>
+    <tr><td>FCS · CRC</td><td>«تسلسل فحص الإطار» · «التحقق من التكرار الدوري»</td></tr>
+    <tr><td>Zugriffsverfahren · Access method</td><td>«<b>طريقة الوصول</b>» (ليس «التحكم في التدفق»)</td></tr>
+    <tr><td>LLC</td><td>«التحكم في الارتباط المنطقي»</td></tr>
+    <tr><td>horizontale Verkabelung · Backbone · Weitverkehr</td><td>«بنية الكبلات الأفقية» · «العمود الفقري» · «شبكات بتقنية السحب الطويل»</td></tr>
+    <tr><td>Host · verwerfen</td><td>«المضيف» · «يتجاهل الإطار»</td></tr>
+  </table></div>
+
+  <h3>2 · طرق التحويل في الـ Switch (أكبر خسارة: 6 أسئلة)</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الطريقة (NetAcad)</th><th>ماذا يفعل؟</th><th>كلمة السر في السؤال</th></tr>
+    <tr><td>«التخزين وإعادة التوجيه»<br><bdi>Store-and-Forward</bdi></td><td>يستقبل <b>الإطار كاملاً</b>، يحسب <b>CRC</b> ويقارنه بالـ <bdi>FCS</bdi> في <b>التذييل</b>. خطأ ← يرميه.</td><td>«كاملاً»، «CRC»، «فحص الأخطاء»، «QoS»، «سرعات مختلفة»</td></tr>
+    <tr><td>«التحويل المباشر»<br><bdi>Cut-Through</bdi></td><td>يبدأ التمرير <b>قبل</b> وصول الإطار كاملاً. لا يفحص CRC.</td><td>«أقل تأخير»، «سريع»، «HPC: الحوسبة عالية الأداء»</td></tr>
+    <tr><td>↳ «إعادة التوجيه السريع»<br><bdi>Fast-Forward</bdi></td><td>يمرّر فور قراءة <b>عنوان MAC الوجهة</b>.</td><td>«<b>أقل مستوى من التأخير</b>»</td></tr>
+    <tr><td>↳ «التحويل بدون تجزئة»<br><bdi>Fragment-Free</bdi></td><td>يقرأ أول <b>64 بايت</b> ثم يمرّر.</td><td>«64 بايت»</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">احفظ هذه الجمل الثلاث</span>
+    <ul>
+      <li>مثالا «التحويل المباشر» هما: <b>إعادة التوجيه السريع</b> و<b>بدون تجزئة</b>. (لا يوجد شيء اسمه «تحويل CRC» أو «تحويل QoS».)</li>
+      <li>الطريقة التي تستعمل <b>CRC</b> = <b>التخزين وإعادة التوجيه</b> فقط.</li>
+      <li>ميزة «التحويل المباشر»: <b>زمن انتقال أقل</b> (مناسب للحوسبة عالية الأداء). أما دعم <b>سرعات Ethernet مختلفة</b> (مثلاً من منفذ 1000 إلى منفذ 100) فهو ميزة <b>التخزين وإعادة التوجيه</b>، ويحتاج «<b>التخزين المؤقت بالذاكرة المشتركة</b>».</li>
+    </ul>
+  </div>
+
+  <h3>3 · ما وظيفة FCS / CRC؟ (سؤالان)</h3>
+  <p>المرسل يحسب رقماً من محتوى الإطار (<bdi>CRC</bdi>) ويضعه في حقل <bdi>FCS</bdi> في <b>التذييل</b>. المستقبل يحسب الرقم مرة أخرى ويقارن. مختلف ← الإطار تالف ← <b>يُرمى</b>.</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>✓ الجواب الصحيح يقول</th><th>✗ الفخ يقول</th></tr>
+    <tr><td>«<b>التحقق من سلامة الإطار</b> الذي تم استقباله»<br>«<b>تحديد ما إذا كانت الأخطاء قد حدثت</b> في الإرسال والاستقبال»</td><td>«حوسبة رأس المجموع الاختباري لحقل البيانات» ✗<br>«التحقق من العنوان الفعلي / المنطقي» ✗</td></tr>
+  </table></div>
+
+  <h3>4 · أي وسط لأي مكان؟ (سؤال المطابقة)</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>نحاس «الكبلات النحاسية»</th><th>ألياف «الألياف الضوئية»</th><th>لاسلكي (قد يظهر بترجمة غريبة!)</th></tr>
+    <tr><td>الكابلات الأفقية في الطابق («بنية الكبلات الأفقية»)</td><td>العمود الفقري داخل المبنى («العمود الفقري»)</td><td>زبائن في <b>مقهى</b></td></tr>
+    <tr><td>حواسيب المكتب («أجهزة الكمبيوتر السطحي بمكتب»)</td><td>المسافات الطويلة جداً («السحب الطويل»)</td><td><b>غرفة انتظار</b> في مستشفى</td></tr>
+  </table></div>
+  <p>القاعدة: الناس يتحركون أو زوار ← <b>لاسلكي</b>. حاسوب ثابت على مكتب ← <b>نحاس</b>. مسافة طويلة أو بين الطوابق والمباني ← <b>ألياف</b>.</p>
+
+  <h3>5 · مزايا الألياف (3 أسئلة)</h3>
+  <div class="box mem"><span class="lbl">ثلاث مزايا، وعيب واحد</span>
+    <ul>
+      <li>✓ <b>لا تتأثر بالتشويش</b> الكهرومغناطيسي و<bdi>RFI</bdi> («لا يتأثر بالتداخل الكهرومغناطيسي»). ← هذا الجواب الذي فاتك مرتين!</li>
+      <li>✓ <b>مسافة أطول</b> لكل كابل.</li>
+      <li>✓ <b>نطاق ترددي أكبر</b> (سرعة أعلى).</li>
+      <li>✗ <b>أغلى</b> من <bdi>UTP</bdi>، وتركيبها أصعب.</li>
+    </ul>
+    <p>فخاخ: «كل زوج ملفوف بملف معدني» (هذا <bdi>STP</bdi>)، «4 أزواج» (هذا <bdi>UTP</bdi>)، «وصلات متينة» و«إنهاؤها بسهولة» (خطأ: إنهاء الألياف صعب).</p>
+  </div>
+
+  <h3>6 · أسئلة الصور: كيف تعرف الكابل من شكله؟</h3>
+  <div class="trio">
+    <div>
+      <svg viewBox="0 0 200 90" width="100%" role="img" aria-label="RJ45">
+        <rect x="70" y="20" width="110" height="50" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="10" y="32" width="62" height="26" rx="4" fill="#2e8b57"/>
+        <g stroke-width="3"><line x1="72" y1="34" x2="170" y2="34" stroke="#f0a030"/><line x1="72" y1="40" x2="170" y2="40" stroke="#e07020"/><line x1="72" y1="46" x2="170" y2="46" stroke="#5cb85c"/><line x1="72" y1="52" x2="170" y2="52" stroke="#3a6fd8"/></g>
+        <g fill="#d4af37"><rect x="160" y="22" width="4" height="8"/><rect x="152" y="22" width="4" height="8"/><rect x="144" y="22" width="4" height="8"/><rect x="136" y="22" width="4" height="8"/></g>
+      </svg>
+      <b class="big"><bdi>RJ45</bdi> (UTP)</b>بلاستيك <b>شفاف</b>، 8 أسلاك <b>ملونة</b>، ونقاط ذهبية صغيرة.</div>
+    <div>
+      <svg viewBox="0 0 200 90" width="100%" role="img" aria-label="Glasfaser-Stecker">
+        <rect x="10" y="36" width="70" height="18" rx="4" fill="#f08a24"/>
+        <rect x="78" y="26" width="60" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="136" y="38" width="50" height="14" rx="7" fill="#f4f1e8" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <b class="big">ألياف <bdi>(ST/SC/LC)</bdi></b>في الوسط <b>إبرة بيضاء (سيراميك)</b> بدون أسلاك نحاسية. الكابل غالباً <b>برتقالي/أصفر/أزرق فاتح</b>.</div>
+    <div>
+      <svg viewBox="0 0 200 90" width="100%" role="img" aria-label="Koaxial-Stecker">
+        <rect x="10" y="36" width="70" height="18" rx="4" fill="#555"/>
+        <rect x="78" y="24" width="56" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g stroke="currentColor"><line x1="88" y1="24" x2="88" y2="66"/><line x1="98" y1="24" x2="98" y2="66"/><line x1="108" y1="24" x2="108" y2="66"/><line x1="118" y1="24" x2="118" y2="66"/></g>
+        <line x1="134" y1="45" x2="180" y2="45" stroke="#c87533" stroke-width="3"/>
+      </svg>
+      <b class="big">محوري <bdi>(Coax)</bdi></b><b>سلك نحاسي واحد</b> في الوسط وصامولة معدنية بأسنان (<bdi>F</bdi>/<bdi>BNC</bdi>).</div>
+  </div>
+  <div class="box idea"><span class="lbl">صورة RJ45 فيها خطأ؟</span>
+    <p>أشهر خطأ في الصورة: الأسلاك <b>مفكوكة (غير ملفوفة) لمسافة طويلة</b> خارج الغلاف. القاعدة: الجزء غير الملفوف يجب أن يكون <b>قصيراً جداً</b> (حوالي 1 سم فقط)، و<b>الغلاف الخارجي</b> يجب أن يدخل داخل المقبس. ← الجواب: «طول الأسلاك غير الملفوفة طويل جداً».</p>
+    <p class="small">ترتيب <bdi>T568B</bdi>: أبيض-برتقالي، برتقالي، أبيض-أخضر، أزرق، أبيض-أزرق، أخضر، أبيض-بني، بني. في <bdi>T568A</bdi> يتبادل البرتقالي والأخضر.</p>
+  </div>
+  <div class="box mem"><span class="lbl">سؤال رسم الكابلات (PC — Switch — Router — Router)</span>
+    <p>PC ← منفذ <bdi>Console</bdi> للـ Switch = «<b>توصيل عكسي</b>» (Rollover). Switch ← Router = «<b>توصيل متناظر</b>» (Straight-Through، أجهزة مختلفة). Router ← Router = «<b>توصيل بين جهازين</b>» (Crossover، أجهزة متشابهة).</p>
+  </div>
+
+  <h3>7 · ما الذي يجعل معدل الإنتاجية أقل من المتوقع؟</h3>
+  <p>عندما يقيس المسؤول <bdi>Throughput</bdi> («معدل الإنتاجية») ويجده أقل من <bdi>Bandwidth</bdi>، فالأسباب الثلاثة: <b>كمية</b> حركة المرور الحالية، <b>نوع</b> حركة المرور، و<b>زمن الانتقال</b> بسبب عدد الأجهزة التي تمر بها البيانات. (ليست «سرعة WAN» ولا «طوبولوجيا الشبكة».)</p>
+
+  <h3>8 · LLC أم MAC؟ (سؤالان)</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>LLC «التحكم في الارتباط المنطقي»</th><th>MAC</th></tr>
+    <tr><td>✓ يعمل في <b>البرامج</b> (Software)</td><td>✓ يعمل في <b>العتاد</b> (بطاقة الشبكة)</td></tr>
+    <tr><td>✓ يتواصل مع <b>الطبقات العليا</b> (برنامج الشبكة ↔ الجهاز)</td><td>✓ يضع الإطارات على الوسط ويأخذها منه</td></tr>
+    <tr><td>✓ يضيف معلومات تحكم تحدد بروتوكول الطبقة 3</td><td>✓ <b>يدمج تقنيات مادية مختلفة</b></td></tr>
+    <tr><td>✓ يسمح لـ <bdi>IPv4</bdi> و <bdi>IPv6</bdi> باستعمال نفس البطاقة</td><td>✓ التزامن بين المرسل والمستقبل، العنونة MAC، الوصول للوسط</td></tr>
+  </table></div>
+
+  <h3>9 · أسئلة صغيرة أخرى جاءت في الامتحان</h3>
+  <ul>
+    <li><b>حقول رأس الإطار</b> في الطبقة 2: «<b>تختلف تبعاً للبروتوكولات</b>» (ليست كلها نفس الشيء).</li>
+    <li><bdi>CSMA/CD</bdi> هو «<b>طريقة الوصول</b>» (ليس «التحكم في التدفق»).</li>
+    <li>مضيف يستقبل إطاراً بعنوان MAC وجهة ليس له ← «<b>سيتجاهل المضيف الإطار</b>» (لا يرسله لغيره!).</li>
+    <li>إطار يخرج من الخادم إلى PC في شبكة أخرى: MAC الوجهة = <b>MAC واجهة الراوتر الأقرب للخادم</b> (الـ Gateway للخادم)، وليس MAC الـ PC ولا الراوتر الآخر.</li>
+    <li>ما الذي يسبب «تداخل الإشارات» (<bdi>Crosstalk</bdi>)؟ ← «<b>المجال المغناطيسي حول أزواج الأسلاك المجاورة</b>».</li>
+    <li>Switch جديدان + كابل Crossover ← يعملان <b>بأعلى سرعة مشتركة</b> و<b>Full Duplex</b>، و<bdi>Auto-MDIX</bdi> يضبط الكابل تلقائياً.</li>
+  </ul>
+  <button class="done-btn" data-id="real"></button>
+</section>
+
+<!-- ================= PACKET TRACER IN THE EXAM ================= -->
+<section id="pt">
+  <h2><span class="n">PT</span>سؤال Packet Tracer داخل الامتحان<bdi>Packet-Tracer-Frage in der Kontrollprüfung</bdi></h2>
+  <p>في الامتحان يوجد سؤال فيه زر «<b>⬇ نشاط PT</b>». يجب أن <b>تحمّل الملف وتفتحه</b> في Packet Tracer، ثم تجيب. لا تخمّن! السؤال النموذجي: «<b>ما المنفذ الذي يستخدمه Switch0 لإرسال الإطارات إلى المضيف 10.1.1.5؟</b>»</p>
+  <div class="layers">
+    <div class="hl"><b>1</b><span>اضغط «⬇ نشاط PT»، افتح الملف في <bdi>Packet Tracer</bdi> (سجّل الدخول بحساب NetAcad).</span></div>
+    <div><b>2</b><span>اضغط على <bdi>PC0</bdi> ← <bdi>Desktop</bdi> ← <bdi>Command Prompt</bdi>. اكتب <code>ipconfig /all</code> واحفظ عنوان MAC الخاص بـ PC0.</span></div>
+    <div><b>3</b><span>من نفس PC0 اكتب <code>ping 10.1.1.5</code>. الآن الـ Switch <b>تعلّم</b> عنواني MAC (PC0 والهدف).</span></div>
+    <div><b>4</b><span>افتح سطر أوامر الـ Switch (<bdi>PC0 → Desktop → Terminal</bdi> إذا كان كابل Console موصولاً، أو اضغط على Switch0 ← <bdi>CLI</bdi>). اكتب <code>enable</code> ثم <code>show mac address-table</code>.</span></div>
+    <div><b>5</b><span>سترى سطرين. السطر الذي <b>ليس</b> عنوان MAC الخاص بـ PC0 ← منفذه هو <b>الجواب</b>.</span></div>
+  </div>
+  <pre class="cli"><span class="p">Switch0#</span> show mac address-table
+ Vlan  Mac Address      Type      Ports
+   1   0001.4a2b.11c3   DYNAMIC   Fa0/1   <span class="c">← PC0 (عنوانه من ipconfig /all)</span>
+   1   0060.70d1.8e05   DYNAMIC   Fa0/9   <span class="c">← المضيف 10.1.1.5 ← الجواب: Fa0/9 (في هذا المثال)</span></pre>
+  <div class="box trap"><span class="lbl">لماذا لا يكفي النظر إلى الرسم؟</span>الكابلات في الرسم لا تُظهر رقم المنفذ دائماً، والسؤال يريد ما «يعرفه» الـ Switch. الجدول هو الدليل. وإذا كان الجدول فارغاً: أعد الـ <code>ping</code> أولاً.</div>
+  <h3>أوامر Packet Tracer المفيدة للوحدات 4–7</h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>show mac address-table</td><td>أي MAC على أي منفذ (الوحدة 7).</td></tr>
+    <tr><td>show interfaces fa0/1</td><td>السرعة، الاتجاه (Duplex)، الأخطاء والتصادمات (الوحدة 4 و 7).</td></tr>
+    <tr><td>show interfaces status</td><td>كل المنافذ: <bdi>connected</bdi> أم لا، <bdi>a-full a-100</bdi>.</td></tr>
+    <tr><td>ipconfig /all</td><td>على الـ PC: عنوان IP و MAC.</td></tr>
+    <tr><td>clear mac address-table dynamic</td><td>يمسح الجدول لترى كيف يتعلّم من جديد.</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="pt"></button>
+</section>
+
 <!-- ================= L1: MODUL 4 ================= -->
 <section id="l1">
   <h2><span class="n">4</span>الطبقة المادية<bdi>Modul 4 · Bitübertragungsschicht (Physical Layer)</bdi></h2>
@@ -148,9 +315,9 @@
   <p>ترتيب الأسلاك الثمانية في المقبس له معياران: <bdi>T568A</bdi> و <bdi>T568B</bdi>.</p>
   <div class="tbl"><table class="cmp">
     <tr><th>الكابل</th><th>الطرفان</th><th>متى؟</th></tr>
-    <tr><td><bdi>Straight-Through</bdi><br>(مستقيم)</td><td>نفس الترتيب في الطرفين، مثلاً <bdi>T568B</bdi> – <bdi>T568B</bdi></td><td>بين جهازين <b>مختلفين</b>: <bdi>PC ↔ Switch</bdi>، <bdi>Switch ↔ Router</bdi></td></tr>
-    <tr><td><bdi>Crossover</bdi><br>(متقاطع)</td><td>طرف <bdi>T568A</bdi> وطرف <bdi>T568B</bdi></td><td>بين جهازين <b>متشابهين</b>: <bdi>Switch ↔ Switch</bdi>، <bdi>PC ↔ PC</bdi>، <bdi>Router ↔ Router</bdi>، وأيضاً <bdi>PC ↔ Router</bdi></td></tr>
-    <tr><td><bdi>Konsolenkabel</bdi><br>(<bdi>Rollover</bdi>)</td><td>خاص بسيسكو</td><td>من الحاسوب المحمول إلى منفذ <bdi>Console</bdi> في الـ Switch لضبطه</td></tr>
+    <tr><td><bdi>Straight-Through</bdi><br>(مستقيم)<br><span class="small">NetAcad: «توصيل متناظر»</span></td><td>نفس الترتيب في الطرفين، مثلاً <bdi>T568B</bdi> – <bdi>T568B</bdi></td><td>بين جهازين <b>مختلفين</b>: <bdi>PC ↔ Switch</bdi>، <bdi>Switch ↔ Router</bdi></td></tr>
+    <tr><td><bdi>Crossover</bdi><br>(متقاطع)<br><span class="small">NetAcad: «توصيل بين جهازين»</span></td><td>طرف <bdi>T568A</bdi> وطرف <bdi>T568B</bdi></td><td>بين جهازين <b>متشابهين</b>: <bdi>Switch ↔ Switch</bdi>، <bdi>PC ↔ PC</bdi>، <bdi>Router ↔ Router</bdi>، وأيضاً <bdi>PC ↔ Router</bdi></td></tr>
+    <tr><td><bdi>Konsolenkabel</bdi><br>(<bdi>Rollover</bdi>)<br><span class="small">NetAcad: «توصيل عكسي»</span></td><td>خاص بسيسكو</td><td>من الحاسوب المحمول إلى منفذ <bdi>Console</bdi> في الـ Switch لضبطه</td></tr>
   </table></div>
   <div class="box mem"><span class="lbl">احفظ</span>الطول الأقصى لكابل <bdi>Twisted Pair</bdi> = <b>100 متر</b> كاملاً (90 م في الحائط + 10 م <bdi>Patchkabel</bdi>). الأجهزة الحديثة فيها <bdi>Auto-MDIX</bdi>: تقبل الكابل المستقيم أو المتقاطع وتضبط نفسها.</div>
   <p class="small">الفئات <bdi>Kategorien</bdi>: <bdi>Cat 5e</bdi> ← <bdi>Cat 6</bdi> ← <bdi>Cat 6A</bdi> ← <bdi>Cat 7</bdi>. كلما زاد الرقم كان أحدث وأسرع.</p>
@@ -429,11 +596,16 @@ C8        →  C=12 , 8     →  12·16 + 8 = <span class="c">200</span></pre>
   <h3>طرق التمرير في الـ Switch <bdi>Weiterleitungsmethoden</bdi></h3>
   <div class="tbl"><table class="cmp">
     <tr><th>الطريقة</th><th>كيف؟</th><th>الميزة</th></tr>
-    <tr><td><bdi>Store-and-Forward</bdi></td><td>يستقبل <b>الإطار كاملاً</b>، يفحص الـ <bdi>FCS</bdi>، ثم يمرّره. الإطار التالف يُرمى.</td><td>فحص الأخطاء. ضروري لـ <bdi>QoS</bdi> (الصوت والفيديو). الطريقة الأساسية في سيسكو.</td></tr>
-    <tr><td><bdi>Cut-Through: Fast-Forward</bdi></td><td>يمرّر فوراً بعد قراءة <b>عنوان الهدف</b> فقط.</td><td><b>أقل تأخير</b> <bdi>Latenz</bdi>، لكن بدون فحص أخطاء.</td></tr>
-    <tr><td><bdi>Cut-Through: Fragment-Free</bdi></td><td>يخزّن أول <b>64 بايت</b> ثم يمرّر.</td><td>وسط: معظم التصادمات والأخطاء تحدث في أول 64 بايت.</td></tr>
+    <tr><td><bdi>Store-and-Forward</bdi><br><span class="small">NetAcad: «التخزين وإعادة التوجيه»</span></td><td>يستقبل <b>الإطار كاملاً</b>، يفحص الـ <bdi>FCS</bdi> بالـ <bdi>CRC</bdi>، ثم يمرّره. الإطار التالف يُرمى.</td><td>فحص الأخطاء. ضروري لـ <bdi>QoS</bdi> (الصوت والفيديو) ولربط منافذ بسرعات مختلفة. الطريقة الأساسية في سيسكو.</td></tr>
+    <tr><td><bdi>Cut-Through: Fast-Forward</bdi><br><span class="small">NetAcad: «التحويل المباشر: إعادة التوجيه السريع»</span></td><td>يمرّر فوراً بعد قراءة <b>عنوان الهدف</b> فقط.</td><td><b>أقل تأخير</b> <bdi>Latenz</bdi>، لكن بدون فحص أخطاء.</td></tr>
+    <tr><td><bdi>Cut-Through: Fragment-Free</bdi><br><span class="small">NetAcad: «التحويل بدون تجزئة»</span></td><td>يخزّن أول <b>64 بايت</b> ثم يمرّر.</td><td>وسط: معظم التصادمات والأخطاء تحدث في أول 64 بايت.</td></tr>
   </table></div>
-  <p class="small">الذاكرة المؤقتة <bdi>Pufferung</bdi>: <bdi>portbasierter Speicher</bdi> (طابور لكل منفذ) أو <bdi>gemeinsamer Speicher (Shared Memory)</bdi> (ذاكرة واحدة لكل المنافذ).</p>
+  <div class="box mem"><span class="lbl">الذاكرة المؤقتة <bdi>Pufferung</bdi> (جاءت في الامتحان)</span>
+    <ul>
+      <li><bdi>portbasierter Speicher</bdi> «التخزين المؤقت على أساس المنفذ»: طابور لكل منفذ. إطار واحد ينتظر يؤخّر كل الإطارات خلفه.</li>
+      <li><bdi>gemeinsamer Speicher (Shared Memory)</bdi> «<b>التخزين المؤقت بالذاكرة المشتركة</b>»: ذاكرة واحدة لكل المنافذ. <b>الأفضل</b> عندما ينقل الـ Switch إطارات بين منافذ بسرعات مختلفة (مثلاً من <bdi>1000BASE-T</bdi> إلى <bdi>100BASE-T</bdi>).</li>
+    </ul>
+  </div>
 
   <h3>السرعة والاتجاه <bdi>Duplex und Geschwindigkeit</bdi></h3>
   <ul>
@@ -509,6 +681,53 @@ Study.drill("#d-num", ["dec2bin", "bin2dec", "dec2hex", "hex2dec", "hex2bin"]);
 Study.drill("#d-mac", ["mac"]);
 
 var QUESTIONS = [
+/* ---------- Themen aus der echten Kontrollprüfung (eigene Formulierung) ---------- */
+{tag:"M4", de:"Ordnen Sie zu: Welches Medium passt zu Gästen, die in einem Café ins Internet wollen?", ar:"أي وسط يناسب وصول العملاء الموجودين داخل أحد المقاهي؟",
+ o:["Funk (WLAN)","Glasfaser","Kupferkabel (UTP)","Koaxialkabel"], oar:["لاسلكي (قد يظهر بترجمة غريبة)","الألياف الضوئية","الكبلات النحاسية","الكابل المحوري"], c:0, why:"زوار يتحركون ← لاسلكي. انتبه: في NetAcad العربي قد تظهر كلمة Wireless كعبارة غريبة مثل «وهو غير متوفر لجهاز التوجيه»."},
+{tag:"M4", de:"Welches Medium nimmt man für die horizontale Verkabelung zu den Arbeitsplätzen in einer Etage?", ar:"أي وسط لـ «بنية الكبلات الأفقية» إلى مكاتب الطابق؟",
+ o:["Kupferkabel (UTP)","Glasfaser Singlemode","Funk","Koaxialkabel"], oar:["الكبلات النحاسية","ألياف أحادية النمط","لاسلكي","محوري"], c:0, why:"حواسيب ثابتة على المكاتب ← نحاس."},
+{tag:"M4", de:"Welches Medium nimmt man für den Backbone zwischen den Etagen und für lange Strecken?", ar:"أي وسط لـ «العمود الفقري» داخل المبنى وللمسافات الطويلة؟",
+ o:["Glasfaser","Kupferkabel (UTP)","Funk","Konsolenkabel"], oar:["الألياف الضوئية","الكبلات النحاسية","لاسلكي","كابل الكونسول"], c:0, why:"Backbone والمسافات الطويلة ← ألياف."},
+{tag:"M4", de:"Welche drei Gründe sprechen für Glasfaser zwischen zwei Gebäuden?", ar:"ما الأسباب الثلاثة التي تجعل الألياف أفضل من النحاس لربط المباني؟",
+ o:["größere Entfernung pro Kabel","höhere Bandbreite","kaum anfällig für EMI/RFI","geringere Installationskosten","einfacher zu konfektionieren","stabilere Steckverbindungen"],
+ oar:["مسافة أكبر لكل كابل","نطاق ترددي أكبر","تأثر محدود بـ EMI/RFI","تكلفة تركيب أقل","إنهاؤها أسهل","وصلات أمتن"], c:[0,1,2], why:"الألياف: أبعد، أسرع، ولا تتأثر بالتشويش. لكنها أغلى وأصعب في التركيب."},
+{tag:"M4", de:"Welche zwei Eigenschaften hat ein Glasfaserkabel?", ar:"ما السمتان المميزتان لكابل الألياف الضوئية؟",
+ o:["Es ist nicht anfällig für EMI und RFI.","Es ist teurer als UTP.","Jedes Adernpaar ist mit Metallfolie umwickelt.","Es hat meistens 4 Adernpaare.","Es kombiniert Auslöschung und Abschirmung."],
+ oar:["لا يتأثر بالتداخل الكهرومغناطيسي وترددات الراديو","أغلى من UTP","كل زوج ملفوف بملف معدني (هذا STP)","4 أزواج (هذا UTP)","يجمع الإلغاء والوقاية (نحاس)"], c:[0,1], why:"الجواب الذي يُنسى كثيراً: لا يتأثر بـ EMI/RFI."},
+{tag:"M4", de:"Auf einem Foto sieht man einen Stecker mit einem weißen Keramikstift in der Mitte und ein orangefarbenes Kabel. Welches Kabel ist das?", ar:"صورة مقبس في وسطه إبرة بيضاء (سيراميك) وكابل برتقالي. ما نوع الكابل؟",
+ o:["Glasfaser","Koaxialkabel","UTP","STP"], oar:["ألياف ضوئية","محوري","UTP","STP"], c:0, why:"الإبرة البيضاء (Ferrule) = ألياف. المحوري له سلك نحاسي واحد في الوسط."},
+{tag:"M4", de:"Auf einem Foto eines RJ45-Steckers sind die Adern weit außerhalb des Mantels aufgedreht. Was ist falsch?", ar:"صورة مقبس RJ45: الأسلاك مفكوكة لمسافة طويلة خارج الغلاف. ما الخطأ؟",
+ o:["Der nicht verdrillte Teil der Adern ist zu lang.","Die Abschirmung hätte nicht entfernt werden dürfen.","Es wurde der falsche Stecker verwendet.","Die Adern sind zu kurz."], oar:["الجزء غير الملفوف من الأسلاك طويل جداً","ما كان يجب إزالة الجديلة المعدنية","مقبس خاطئ","الأسلاك قصيرة جداً"], c:0, why:"الجزء غير الملفوف يجب أن يكون قصيراً جداً (حوالي 1 سم)، والغلاف يدخل في المقبس."},
+{tag:"M4", de:"Was verursacht Übersprechen (Crosstalk) in einem UTP-Kabel?", ar:"ما الذي يسبب «تداخل الإشارات» في أزواج كابل UTP؟",
+ o:["das Magnetfeld benachbarter Adernpaare","die Abschirmung aus Metallgeflecht","Reflexion am Kabelende","zwei Geräte senden gleichzeitig"], oar:["المجال المغناطيسي حول أزواج الأسلاك المجاورة","استخدام أسلاك مضفرة لحماية الأزواج","انعكاس الموجة من الطرف البعيد","تصادم جهازين يرسلان معاً"], c:0, why:"التيار في سلك يصنع مجالاً مغناطيسياً يؤثر على السلك المجاور. التصادم شيء آخر (الطبقة 2)."},
+{tag:"M4", de:"PC an Konsolenport des Switches (1), Switch an Router (2), Router an Router (3) über FastEthernet. Welche Kabel?", ar:"PC إلى منفذ console للـ Switch (1)، Switch إلى راوتر (2)، راوتر إلى راوتر (3). أي كابلات؟",
+ o:["1 Rollover, 2 Straight-Through, 3 Crossover","1 Straight-Through, 2 Rollover, 3 Crossover","1 Rollover, 2 Crossover, 3 Straight-Through","1 Crossover, 2 Straight-Through, 3 Rollover"],
+ oar:["1 توصيل عكسي، 2 توصيل متناظر، 3 توصيل بين جهازين","1 متناظر، 2 عكسي، 3 بين جهازين","1 عكسي، 2 بين جهازين، 3 متناظر","1 بين جهازين، 2 متناظر، 3 عكسي"], c:0, keep:true, why:"Console = عكسي (Rollover). أجهزة مختلفة = متناظر (Straight). أجهزة متشابهة = بين جهازين (Crossover)."},
+{tag:"M4", de:"Der gemessene Durchsatz im Backbone ist kleiner als die Bandbreite. Welche drei Faktoren können das erklären?", ar:"«معدل الإنتاجية» أقل من النطاق الترددي. ما العوامل الثلاثة؟",
+ o:["die aktuelle Menge an Datenverkehr","die Art des Datenverkehrs","die Latenz durch die Anzahl der Geräte auf dem Weg","die Bandbreite der WAN-Verbindung ins Internet","die Topologie des Gigabit-Backbones","die Verschlüsselung der Daten"],
+ oar:["كمية حركة المرور الحالية","نوع حركة المرور","زمن الانتقال بسبب عدد الأجهزة","عرض نطاق اتصال WAN","طوبولوجيا شبكة Gigabit","تشفير البيانات"], c:[0,1,2], why:"الكمية + النوع + التأخير من الأجهزة."},
+{tag:"M6", de:"Welche Aussage über die Header-Felder eines Frames der Sicherungsschicht ist richtig?", ar:"أي عبارة توضح ميزة حقول رأس الإطار لطبقة ارتباط البيانات؟",
+ o:["Sie unterscheiden sich je nach Protokoll.","Alle enthalten Felder für Flusskontrolle und logische Verbindung.","Der Ethernet-Header enthält die IP-Adressen der Schicht 3.","Sie enthalten Informationen über Benutzeranwendungen."], oar:["تختلف تبعاً للبروتوكولات","كلها تتضمن حقول الاتصال المنطقي والتحكم في التدفق","رأس Ethernet يحتوي عناوين IP","تتضمن معلومات عن تطبيقات المستخدمين"], c:0, why:"كل بروتوكول طبقة 2 (Ethernet، WLAN، PPP) له حقول مختلفة."},
+{tag:"M6", de:"Welche Art von Regel ist CSMA/CD?", ar:"ما نوع القاعدة التي يصفها CSMA/CD؟", o:["ein Zugriffsverfahren (Medienzugriff)","eine Flusskontrolle","eine Nachrichtenkapselung","eine Nachrichtencodierung"], oar:["طريقة الوصول","التحكم في التدفق","تضمين الرسالة","ترميز الرسالة"], c:0, why:"CSMA/CD و CSMA/CA = طرق وصول إلى الوسط."},
+{tag:"M6", de:"Was macht der CRC-Wert im FCS-Feld?", ar:"ما وظيفة قيمة CRC في حقل FCS؟", o:["Er prüft die Integrität (Fehlerfreiheit) des empfangenen Frames.","Er berechnet einen Prüfsummen-Header für das Datenfeld.","Er prüft die physische Adresse.","Er prüft die logische Adresse."], oar:["التحقق من سلامة الإطار الذي تم استقباله","حوسبة رأس المجموع الاختباري لحقل البيانات","التحقق من العنوان الفعلي","التحقق من العنوان المنطقي"], c:0, why:"«سلامة» و«أخطاء» = FCS/CRC. الخيار الثاني فخ يبدو صحيحاً."},
+{tag:"M6", de:"Wozu dient das FCS-Feld in einem Frame?", ar:"ما الغرض من حقل FCS في الإطار؟", o:["um festzustellen, ob bei Übertragung und Empfang Fehler aufgetreten sind","um die MAC-Adresse des Senders zu ermitteln","um die logische Adresse zu prüfen","um einen CRC-Header für die Daten zu berechnen"], oar:["لتحديد ما إذا كانت الأخطاء قد حدثت","للحصول على MAC المرسل","للتحقق من العنوان المنطقي","لحوسبة رأس CRC للبيانات"], c:0, why:"FCS = اكتشاف الأخطاء."},
+{tag:"M6", de:"Welche zwei Aussagen beschreiben die LLC-Teilschicht?", ar:"ما العبارتان اللتان تصفان الطبقة الفرعية LLC؟",
+ o:["LLC wird in Software umgesetzt.","Die Sicherungsschicht kommuniziert über LLC mit den oberen Schichten.","LLC legt die Frames auf das Medium und holt sie ab.","LLC ist im Standard IEEE 802.3 definiert.","LLC fügt Header und Trailer an die Daten an."],
+ oar:["يُنفَّذ في البرامج","طبقة ارتباط البيانات تستعمل LLC للاتصال بالطبقات العليا","يضع الإطارات على الوسط ويستعيدها (هذا MAC)","معرّف في IEEE 802.3 (بل 802.2)","يضيف رأساً وتذييلاً"], c:[0,1], why:"LLC = برامج + نحو الأعلى. وضع الإطارات على الوسط = MAC."},
+{tag:"M6", de:"Welche zwei Funktionen übernimmt die MAC-Teilschicht?", ar:"ما الوظيفتان اللتان تنفذهما الطبقة الفرعية MAC؟",
+ o:["Sie integriert verschiedene physische Technologien.","Sie sorgt für die Synchronisation zwischen Quell- und Zielknoten.","Sie vermittelt zwischen Netzwerksoftware oben und Hardware unten.","Sie fügt Steuerinformationen für das Protokoll der Schicht 3 hinzu.","Sie ermöglicht IPv4 und IPv6 auf derselben Netzwerkkarte."],
+ oar:["تدمج مختلف التقنيات المادية","توفر التزامن بين العقد المصدر والهدف","تصل بين برامج الشبكة في الأعلى والعتاد (هذا LLC)","تضيف معلومات تحكم لبروتوكول الطبقة 3 (LLC)","تمكّن IPv4 و IPv6 من نفس البطاقة (LLC)"], c:[0,1], why:"الخيارات 3، 4، 5 كلها وظائف LLC."},
+{tag:"M7", de:"Welche Weiterleitungsmethode empfängt den ganzen Frame und prüft den CRC, bevor sie ihn weiterleitet?", ar:"أي طريقة تستقبل الإطار بأكمله وتفحص CRC قبل إعادة توجيهه؟", o:["Store-and-Forward","Fragment-Free","Fast-Forward","Cut-Through"], oar:["التخزين وإعادة التوجيه","التحويل بدون تجزئة","إعادة التوجيه السريع","التحويل المباشر"], c:0, why:"«كاملاً» + «CRC» = التخزين وإعادة التوجيه."},
+{tag:"M7", de:"Welche zwei Methoden sind Beispiele für Cut-Through-Switching?", ar:"ما المثالان الدالان على «التحويل المباشر» Cut-Through؟", o:["Fast-Forward","Fragment-Free","Store-and-Forward","CRC-Switching","QoS-Switching"], oar:["إعادة التوجيه السريع","التحويل بدون تجزئة","التخزين وإعادة التوجيه","تحويل CRC (غير موجود)","تحويل QoS (غير موجود)"], c:[0,1], why:"لا يوجد شيء اسمه «تحويل CRC» أو «تحويل QoS»."},
+{tag:"M7", de:"Was ist ein Vorteil von Cut-Through gegenüber Store-and-Forward?", ar:"ما ميزة «التحويل المباشر» مقارنة بـ «التخزين وإعادة التوجيه»؟", o:["geringere Latenz, gut für Hochleistungsrechnen (HPC)","unterstützt jede Mischung von Ethernet-Geschwindigkeiten","verwirft die meisten fehlerhaften Frames","entscheidet anhand der Quell-MAC-Adresse"], oar:["زمن انتقال أقل، مناسب للحوسبة عالية الأداء","يدعم أي مزيج من سرعات Ethernet (هذا Store-and-Forward)","يُسقط معظم الإطارات غير الصالحة (Store-and-Forward)","يقرر حسب MAC المصدر (خطأ)"], c:0, why:"السرعة = ميزة Cut-Through. السرعات المختلفة وفحص الأخطاء = Store-and-Forward."},
+{tag:"M7", de:"Welcher Teil eines Ethernet-Frames wird bei Store-and-Forward für die Fehlerprüfung verwendet?", ar:"عند «التخزين وإعادة التوجيه»، ما الجزء المستخدم للتحقق من الأخطاء؟", o:["der CRC im Trailer","die Quell-MAC-Adresse im Header","die Ziel-MAC-Adresse im Header","der Protokolltyp im Header"], oar:["CRC في التذييل","MAC المصدر في الرأس","MAC الوجهة في الرأس","نوع البروتوكول في الرأس"], c:0, why:"الفحص دائماً بالـ CRC في نهاية الإطار (التذييل)."},
+{tag:"M7", de:"Ein Switch leitet Frames von einem 1000BASE-T-Port an einen 100BASE-T-Port weiter. Welche Pufferung ist am besten?", ar:"Switch يحوّل الإطارات من منفذ 1000BASE-T إلى منفذ 100Base-T. ما طريقة التخزين المؤقت الأفضل؟", o:["Shared-Memory-Pufferung","portbasierte Pufferung","Level-1-Cache","feste Konfigurationspufferung"], oar:["التخزين المؤقت بالذاكرة المشتركة","التخزين المؤقت على أساس المنفذ","ذاكرة التخزين المؤقت من المستوى 1","التخزين المؤقت للتكوين الثابت"], c:0, why:"سرعات مختلفة ← ذاكرة مشتركة."},
+{tag:"M7", de:"Ein Host empfängt einen Frame, dessen Ziel-MAC-Adresse er nicht kennt (nicht seine eigene). Was passiert?", ar:"ماذا يحدث إذا تلقى المضيف إطاراً بعنوان MAC وجهة لا يتعرف عليه؟", o:["Der Host verwirft den Frame.","Der Host leitet den Frame an alle anderen Hosts weiter.","Der Host antwortet dem Switch mit seiner IP-Adresse.","Der Host schickt den Frame an den Switch zurück."], oar:["سيتجاهل المضيف الإطار","يوجّه الإطار إلى جميع المضيفين الآخرين","يستجيب للمحول بعنوان IP","يرجع الإطار إلى المحول"], c:0, why:"المضيف ليس Switch: لا يمرّر شيئاً، فقط يرمي ما ليس له."},
+{tag:"M7", de:"PC1 (192.168.1.50) hängt an R1, der Webserver (192.168.5.10) an R2. Welche Ziel-MAC hat der Frame, wenn er den Webserver in Richtung PC1 verlässt?", ar:"PC1 خلف R1، والخادم خلف R2. ما MAC الوجهة للإطار عند مغادرته الخادم متجهاً إلى PC1؟",
+ o:["die MAC-Adresse der R2-Schnittstelle im Netz des Servers","die MAC-Adresse von PC1","die MAC-Adresse der R1-Schnittstelle im Netz von PC1","FF-FF-FF-FF-FF-FF"], oar:["MAC واجهة R2 في شبكة الخادم (Gateway الخادم)","MAC الحاسوب PC1","MAC واجهة R1 في شبكة PC1","بث عام"], c:0, why:"الإطار يذهب أولاً إلى أقرب راوتر = Gateway الخادم. عند كل راوتر يُبنى إطار جديد."},
+{tag:"M7", de:"In einer Packet-Tracer-Frage sollen Sie herausfinden, an welchem Port Switch0 den Host 10.1.1.5 erreicht. Was tun Sie?", ar:"في سؤال Packet Tracer: على أي منفذ يصل Switch0 إلى المضيف 10.1.1.5؟ ماذا تفعل؟",
+ o:["Von PC0 den Host anpingen, dann auf dem Switch show mac address-table ausführen und die fremde MAC-Adresse suchen.","Im Bild das kürzeste Kabel suchen.","show ip route auf dem Switch ausführen.","Raten, denn das kann man nicht herausfinden."],
+ oar:["ping من PC0 للهدف، ثم show mac address-table على الـ Switch والبحث عن MAC الآخر","البحث عن أقصر كابل في الرسم","show ip route على الـ Switch","التخمين"], c:0, why:"الـ Switch يتعلم MAC الهدف عندما يرد على الـ ping. منفذ السطر الآخر في الجدول هو الجواب."},
 /* ---------- Klassische NetAcad-Fragen (Ergänzung) ---------- */
 {tag:"M4", de:"Welche Aufgabe hat der Mantel (Cladding) eines Glasfaserkabels?", ar:"ما وظيفة طبقة Cladding في كابل الألياف الضوئية؟",
  o:["Er wirkt wie ein Spiegel und reflektiert das Licht zurück in den Kern.","Er schützt das Kabel vor elektromagnetischen Störungen.","Er verhindert, dass das Kabel beim Ziehen reißt.","Er verstärkt das Lichtsignal."],
