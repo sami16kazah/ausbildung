@@ -21,6 +21,7 @@
 
 <nav class="top" aria-label="Inhalt">
   <a href="#plan">الخطة</a>
+  <a href="#netacad">⚠ قاموس NetAcad</a>
   <a href="#l1">8 · طبقة الشبكة</a>
   <a href="#l2">8 · التوجيه</a>
   <a href="#l3">9 · ARP</a>
@@ -45,20 +46,79 @@
     </ol>
   </div>
 
-  <div class="box mem"><span class="lbl">أسماء NetAcad بالعربية (إذا ظهر الامتحان بالعربية)</span>
-    <div class="tbl"><table class="voc">
-      <tr><td>Vermittlungsschicht · Network Layer</td><td>طبقة الشبكة</td></tr>
-      <tr><td>IPv4-Paket / IPv6-Paket</td><td>حزمة IPv4 / حزمة IPv6</td></tr>
-      <tr><td>Wie ein Host routet</td><td>كيف يقوم المضيف بالتوجيه</td></tr>
-      <tr><td>Routing</td><td>التوجيه</td></tr>
-      <tr><td>Adressauflösung · Address Resolution</td><td>دقة العنوان (= تحويل IP إلى MAC)</td></tr>
-      <tr><td>IPv6-Nachbarermittlung · Neighbor Discovery</td><td>اكتشاف جوار بروتوكول IPv6</td></tr>
-      <tr><td>Router</td><td>الموجّه / جهاز التوجيه</td></tr>
-      <tr><td>Schnittstelle · Interface</td><td>الواجهة</td></tr>
-      <tr><td>Standardgateway · Default Gateway</td><td>العبّارة الافتراضية</td></tr>
-      <tr><td>Host · Endgerät</td><td>المضيف (الجهاز الطرفي)</td></tr>
-    </table></div>
+  <div class="box idea"><span class="lbl">أسئلة NetAcad الحقيقية</span>
+    <p>بعد كل درس حلّ اختبار الوحدة في NetAcad نفسه: «<bdi>8.6</bdi> اختبار الوحدة النمطية - طبقة الشبكة» (<b>13 سؤالاً</b>)، «<bdi>9.4</bdi> اختبار قصير للوحدة - تحليل العناوين» (<b>14 سؤالاً</b>)، «<bdi>10.4.5</bdi> اختبار صغير للوحدة - التكوين الأساسي لجهاز التوجيه». المحاولات غير محدودة، والنجاح من 70%. هذه الأسئلة بنفس كلمات الامتحان.</p>
   </div>
+</section>
+
+<!-- ================= NETACAD DICTIONARY ================= -->
+<section id="netacad">
+  <h2><span class="n">ع</span>قاموس NetAcad العربي للوحدات 8–10<bdi>NetAcad-Wortlaut (Arabisch) · aus dem Kurs übernommen</bdi></h2>
+  <p>هذه الكلمات <b>منقولة من نصوص NetAcad العربية</b> لهذه الوحدات بالضبط. إذا ظهر الامتحان بالعربية ستراها هكذا.</p>
+
+  <div class="box trap"><span class="lbl">⚠ ترجمات غريبة في NetAcad: لا تتفاجأ!</span>
+    <ul>
+      <li>«<b>خصائص الملكية الفكرية</b>» = خصائص بروتوكول <bdi>IP</bdi>! (ترجموا IP خطأً كأنها <bdi>Intellectual Property</bdi>).</li>
+      <li>«<b>وسائل الإعلام مستقلة</b>» = <bdi>medienunabhängig</bdi> (مستقل عن الوسائط). «وسائل الإعلام» هنا تعني الوسط (كابل، ألياف، لاسلكي)، وليس التلفزيون!</li>
+      <li>الوحدة 9 اسمها «<b>دقة العنوان</b>» وأحياناً «<b>تحليل العناوين</b>» = <bdi>Adressauflösung</bdi> (تحويل IP إلى MAC).</li>
+      <li>الـ <bdi>Switch</bdi> يُكتب «<b>مبدل</b>» أو «<b>محول</b>». والـ <bdi>Router</bdi> «<b>موجّه</b>» أو «<b>جهاز التوجيه</b>».</li>
+      <li><bdi>Next Hop</bdi> له 3 أسماء: «<b>الوثبة التالية</b>»، «<b>جهاز التوجيه التالي</b>»، «<b>الموجه هوب المقبل</b>».</li>
+      <li><bdi>Default Gateway</bdi> اسمان: «<b>العبّارة الافتراضية</b>» و«<b>البوابة الافتراضية</b>». و<bdi>Gateway of last resort</bdi> = «<b>بوابة الملاذ الأخير</b>».</li>
+      <li><bdi>Trailer</bdi> (ذيل الإطار) = «<b>مقطورة</b>» هنا، و«التذييل» في امتحان 4–7.</li>
+    </ul>
+  </div>
+
+  <h3>الوحدة 8: طبقة الشبكة</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>Deutsch · English</th><th>كلمة NetAcad بالعربية</th></tr>
+    <tr><td>Vermittlungsschicht · Network Layer (L3)</td><td>طبقة الشبكة · الطبقة الثالثة</td></tr>
+    <tr><td>Adressierung, Kapselung, Routing, Entkapselung</td><td>«عنونة IP للأجهزة الطرفية، والتضمين، والتوجيه، وإلغاء التضمين»</td></tr>
+    <tr><td>verbindungslos · connectionless</td><td>«بلا اتصال» / «بدون اتصال»</td></tr>
+    <tr><td>Best Effort · unzuverlässig</td><td>«أفضل جهد» · «لا يمكن الاعتماد عليها»</td></tr>
+    <tr><td>medienunabhängig</td><td>«مستقل عن الوسائط» / «وسائل الإعلام مستقلة»</td></tr>
+    <tr><td>IPv4-Header-Felder</td><td>«الإصدار، DS، المجموع الاختباري للرأس، TTL، البروتوكول، عناوين IPv4 المصدر والوجهة»</td></tr>
+    <tr><td>IPv4-Probleme</td><td>«استنفاد عناوين IPv4، وعدم وجود اتصال من طرف إلى طرف، وزيادة تعقيد الشبكة»</td></tr>
+    <tr><td>IPv6-Vorteile</td><td>«يزيد مساحة العنوان، ويحسن التعامل مع الحزم، ويزيل الحاجة إلى NAT»</td></tr>
+    <tr><td>Traffic Class · Flow Label · Payload Length</td><td>«فئة حركة المرور» · «تسمية التدفق» · «طول الحمولة»</td></tr>
+    <tr><td>Next Header · Hop Limit</td><td>«<b>الحمل التالي</b>» · «<b>حد القفزة</b>»</td></tr>
+    <tr><td>Subnetzmaske · Präfix</td><td>«قناع الشبكة الفرعية» · «البادئة»</td></tr>
+    <tr><td>Routingtabelle · Routeneintrag</td><td>«جدول التوجيه» · «إدخالات المسار»</td></tr>
+    <tr><td>längste Übereinstimmung</td><td>«أفضل (أطول) إدخال مسار مطابقة»</td></tr>
+    <tr><td>direkt verbunden · entfernt · Standardroute</td><td>«الشبكات المتصلة مباشرة» · «الشبكات البعيدة» · «المسار الافتراضي»</td></tr>
+    <tr><td>statisch (manuell) · dynamisch</td><td>«المسارات الثابتة … يدويًا» · «ديناميكيًا … بروتوكول التوجيه الديناميكي»</td></tr>
+    <tr><td>OSPF · EIGRP</td><td>«بروتوكول فتح أقصر مسار أولاً» · «بروتوكول توجيه العبّارة الداخلي المحسّن»</td></tr>
+    <tr><td>C · L · S (show ip route)</td><td>C «الشبكة المتصلة اتصالاً مباشرًا» · L «عنوان IP الواجهة المحلية» · S «مسار ثابت تم تكوينه يدويًا من قبل مسؤول»</td></tr>
+  </table></div>
+
+  <h3>الوحدة 9: دقة العنوان (ARP / ND)</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>Deutsch · English</th><th>كلمة NetAcad بالعربية</th></tr>
+    <tr><td>physische Adresse (L2)</td><td>«العناوين الفعلية للطبقة الثانية»</td></tr>
+    <tr><td>ARP-Aufgaben</td><td>«حل عناوين IPv4 لعناوين MAC والحفاظ على جدول … التعيينات»</td></tr>
+    <tr><td>ARP-Request · ARP-Reply · ARP-Tabelle</td><td>«طلب ARP» · «رد ARP» · «جدول ARP»</td></tr>
+    <tr><td>Broadcast-Frame</td><td>«إطار بث»</td></tr>
+    <tr><td>ARP-Cache-Timer</td><td>«مؤقت زمني لذاكرة ARP المؤقتة»</td></tr>
+    <tr><td>ARP-Poisoning · Angreifer</td><td>«<b>تسمم ARP</b>» · «ممثل تهديد»</td></tr>
+    <tr><td>Neighbor Discovery (ICMPv6 ND)</td><td>«دقة العنوان واكتشاف جهاز التوجيه وخدمات إعادة التوجيه»</td></tr>
+    <tr><td>NS · NA</td><td>«<b>طلب الجيران</b>» · «<b>إعلان الجار</b>»</td></tr>
+    <tr><td>RS · RA · Redirect</td><td>«<b>التماس الموجه</b>» · «<b>إعلان الموجه</b>» · «إعادة التوجيه»</td></tr>
+  </table></div>
+
+  <h3>الوحدة 10: التكوين الأساسي لجهاز التوجيه</h3>
+  <div class="tbl"><table class="voc">
+    <tr><th>Deutsch · English · Befehl</th><th>كلمة NetAcad بالعربية</th></tr>
+    <tr><td>hostname</td><td>«قم بتكوين اسم الجهاز»</td></tr>
+    <tr><td>enable secret</td><td>«قم بتأمين وضع EXEC ذي الامتيازات»</td></tr>
+    <tr><td>line console 0 + password + login</td><td>«قم بتأمين وضع EXEC للمستخدم»</td></tr>
+    <tr><td>line vty + transport input ssh telnet</td><td>«قم بتأمين الوصول إلى Telnet / SSH عن بُعد»</td></tr>
+    <tr><td>service password-encryption</td><td>«قم بتأمين جميع كلمات المرور في ملف التكوين»</td></tr>
+    <tr><td>banner motd</td><td>«قم بتوفير <b>الإشعار القانوني</b>»</td></tr>
+    <tr><td>copy running-config startup-config</td><td>«احفظ التكوين»</td></tr>
+    <tr><td>no shutdown</td><td>«ينشط الواجهة»</td></tr>
+    <tr><td>SVI (interface vlan 1)</td><td>«واجهة افتراضية للتبديل (SVI)»</td></tr>
+    <tr><td>ip default-gateway</td><td>«أمر التكوين العام ip default-gateway» (على المبدل)</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="netacad"></button>
 </section>
 
 <!-- ================= L1: Vermittlungsschicht ================= -->
@@ -331,6 +391,23 @@ GW 192.168.10.1                                            GW 192.168.20.1</pre>
     <tr><td>أول ping يضيع (<bdi>.!!!!</bdi>)</td><td>طبيعي: ARP يبحث أولاً عن عنوان MAC.</td></tr>
     <tr><td><bdi>% Invalid input</bdi></td><td>انظر إلى الـ Prompt: أنت في الوضع الخطأ.</td></tr>
   </table></div>
+  <h3>سؤال Packet Tracer داخل امتحان NetAcad</h3>
+  <p>مثل امتحان 4–7، قد يأتي سؤال فيه زر «<b>⬇ نشاط PT</b>». حمّل الملف وافتحه. لا تخمّن! هذه الأسئلة النموذجية وطريقة الحل:</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>السؤال يسأل عن …</th><th>أين تجد الجواب؟</th></tr>
+    <tr><td>العبّارة الافتراضية لـ PC، أو عنوان IP / MAC للـ PC</td><td>على الـ PC: <bdi>Desktop → Command Prompt</bdi> ← <code>ipconfig /all</code>. أو <bdi>Desktop → IP Configuration</bdi>.</td></tr>
+    <tr><td>أي واجهة في الراوتر متصلة بشبكة معيّنة؟ أو عنوانها؟</td><td>على الراوتر: <code>show ip interface brief</code> (العنوان والحالة) أو <code>show ip route</code> (السطر C يذكر الواجهة).</td></tr>
+    <tr><td>كيف يصل الراوتر إلى شبكة بعيدة؟ (عبر أي «جهاز توجيه تالٍ»؟)</td><td><code>show ip route</code>: ابحث عن الشبكة، واقرأ <bdi>via …</bdi> (عنوان الوثبة التالية) ونوع السطر (<bdi>S</bdi> ثابت، <bdi>O</bdi> OSPF).</td></tr>
+    <tr><td>لماذا لا يعمل ping من PC1 إلى PC2؟</td><td>1) <code>ipconfig</code> على الـ PC: هل الـ Gateway صحيح وفي نفس الشبكة؟ 2) <code>show ip interface brief</code> على الراوتر: هل الواجهة <bdi>up/up</bdi> أم <bdi>administratively down</bdi>؟</td></tr>
+    <tr><td>ما عنوان MAC للـ Gateway كما يراه الـ PC؟</td><td>من الـ PC: <code>ping</code> للـ Gateway أولاً، ثم <code>arp -a</code>. على الراوتر: <code>show ip arp</code>.</td></tr>
+    <tr><td>كم راوتر بين PC1 والخادم؟</td><td>من الـ PC: <code>tracert</code> + عنوان الخادم. كل سطر = قفزة (راوتر).</td></tr>
+  </table></div>
+  <pre class="cli"><span class="p">R1#</span> show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0/0   192.168.10.1    YES manual up                    up
+GigabitEthernet0/0/1   192.168.20.1    YES manual administratively down down   <span class="c">← نسيت no shutdown</span>
+Vlan1                  unassigned      YES unset  administratively down down</pre>
+  <div class="box mem"><span class="lbl">قاعدة قراءة show ip route</span>كل سطر يبدأ بحرف: <bdi>C</bdi> = شبكة على واجهة الراوتر نفسه، <bdi>L</bdi> = عنوان الواجهة نفسها (<bdi>/32</bdi>)، <bdi>S</bdi> = كتبه المسؤول، <bdi>S*</bdi> = المسار الافتراضي (يُستعمل عندما لا يوجد تطابق أطول)، <bdi>O</bdi>/<bdi>D</bdi> = تعلّمه ديناميكياً. بعد الشبكة: إما اسم الواجهة (<bdi>directly connected, G0/0/0</bdi>) أو <bdi>via</bdi> + عنوان الوثبة التالية.</div>
   <button class="done-btn" data-id="l5"></button>
 </section>
 
@@ -389,6 +466,75 @@ GW 192.168.10.1                                            GW 192.168.20.1</pre>
 <script src="study.js"></script>
 <script>
 var QUESTIONS = [
+/* ---------- NetAcad-Wortlaut (Arabisch aus dem Kurs übernommen) ---------- */
+{tag:"M8", de:"Welche drei Merkmale hat das IP-Protokoll?", ar:"ما هي «خصائص الملكية الفكرية» الثلاث؟ (هكذا ترجم NetAcad «خصائص IP»)",
+ o:["verbindungslos","Best Effort","medienunabhängig","zuverlässig","verbindungsorientiert","verschlüsselt"],
+ oar:["بلا اتصال","أفضل جهد","وسائل الإعلام مستقلة (= مستقل عن الوسائط)","موثوق","موجّه نحو الاتصال","مشفّر"], c:[0,1,2],
+ why:"في NetAcad العربي: «خصائص الملكية الفكرية هي أنه بلا اتصال، وأفضل جهد، ووسائل الإعلام مستقلة». الملكية الفكرية هنا = IP، ووسائل الإعلام = الوسائط."},
+{tag:"M8", de:"Welche vier Hauptprozesse verwendet die Vermittlungsschicht?", ar:"ما العمليات الرئيسية الأربع التي تستخدمها طبقة الشبكة؟",
+ o:["IP-Adressierung der Endgeräte, Kapselung, Routing, Entkapselung","Codierung, Signalisierung, Fehlererkennung, Kapselung","Segmentierung, Flusskontrolle, Routing, Adressierung","ARP, DNS, DHCP, ICMP"],
+ oar:["عنونة IP للأجهزة الطرفية، والتضمين، والتوجيه، وإلغاء التضمين","الترميز، الإشارات، اكتشاف الأخطاء، التضمين","التقسيم، التحكم بالتدفق، التوجيه، العنونة","ARP، DNS، DHCP، ICMP"], c:0,
+ why:"«التضمين» = Kapselung، «إلغاء التضمين» = Entkapselung."},
+{tag:"M8", de:"Welche drei Einschränkungen von IPv4 soll IPv6 überwinden?", ar:"تم تصميم IPv6 للتغلب على قيود IPv4. ما هي القيود الثلاثة؟",
+ o:["Erschöpfung der IPv4-Adressen","fehlende Ende-zu-Ende-Verbindung","steigende Komplexität des Netzes","zu viele Kollisionen","fehlende MAC-Adressen"],
+ oar:["استنفاد عناوين IPv4","عدم وجود اتصال من طرف إلى طرف","زيادة تعقيد الشبكة","تصادمات كثيرة","غياب عناوين MAC"], c:[0,1,2],
+ why:"وIPv6 «يزيد مساحة العنوان، ويحسن التعامل مع الحزم، ويزيل الحاجة إلى NAT»."},
+{tag:"M8", de:"Was gibt das IPv6-Feld „Next Header“ an?", ar:"ماذا يحدد حقل «الحمل التالي» (Next Header) في رأس IPv6؟",
+ o:["das Protokoll der nächsten Schicht (wie das Protokollfeld bei IPv4)","die Anzahl der erlaubten Router (Hops)","einen zusammengehörenden Datenfluss","die Länge der Nutzdaten"],
+ oar:["بروتوكول الطبقة التالية (مثل حقل البروتوكول)","عدد القفزات (هذا «حد القفزة»)","تدفق البيانات (هذا «تسمية التدفق»)","طول البيانات (هذا «طول الحمولة»)"], c:0,
+ why:"حقول IPv6 في NetAcad: الإصدار، فئة حركة المرور، تسمية التدفق، طول الحمولة، الحمل التالي، حد القفزة، المصدر والوجهة."},
+{tag:"M8", de:"Welche drei Arten von Routeneinträgen speichert eine Routingtabelle?", ar:"يخزن جدول التوجيه ثلاثة أنواع من إدخالات المسار. ما هي؟",
+ o:["direkt verbundene Netze","entfernte Netze","Standardroute","MAC-Adressen der Hosts","ARP-Einträge"],
+ oar:["الشبكات المتصلة مباشرة","الشبكات البعيدة","المسار الافتراضي","عناوين MAC للمضيفين","إدخالات ARP"], c:[0,1,2],
+ why:"هذه الجملة من NetAcad حرفياً تقريباً."},
+{tag:"M8", de:"Auf welche zwei Arten lernt ein Router entfernte Netze kennen?", ar:"يتعرف الموجه على الشبكات البعيدة بإحدى طريقتين. ما هما؟",
+ o:["manuell über statische Routen","dynamisch über ein Routingprotokoll","über ARP-Anfragen","über die MAC-Adresstabelle","über DHCP"],
+ oar:["يدويًا باستخدام مسارات ثابتة","ديناميكيًا باستخدام بروتوكول التوجيه الديناميكي","عن طريق طلبات ARP","جدول عناوين MAC","DHCP"], c:[0,1],
+ why:"«يدويًا» = statisch. «ديناميكيًا» = OSPF، EIGRP."},
+{tag:"M8", de:"Was ist das „Gateway of last resort“ in einer Routingtabelle?", ar:"ما هي «بوابة الملاذ الأخير» في جدول التوجيه؟",
+ o:["die Standardroute, die genutzt wird, wenn keine längere Übereinstimmung existiert","die IP-Adresse des DNS-Servers","die erste direkt verbundene Schnittstelle","die MAC-Adresse des Routers"],
+ oar:["المسار الافتراضي، يُستعمل عندما لا يوجد تطابق أفضل (أطول)","عنوان DNS","أول واجهة متصلة","MAC الموجه"], c:0,
+ why:"في show ip route تظهر كـ S* 0.0.0.0/0."},
+{tag:"M8", de:"Ausgabe von R1:<pre class='cli'>C  192.168.10.0/24 is directly connected, GigabitEthernet0/0/0\nL  192.168.10.1/32 is directly connected, GigabitEthernet0/0/0\nC  192.168.20.0/24 is directly connected, GigabitEthernet0/0/1\nS  10.1.1.0/24 [1/0] via 209.165.200.226</pre>Über welche Schnittstelle erreicht R1 das Netz 192.168.20.0/24?", ar:"انظر إلى المخرجات. من أي واجهة يصل R1 إلى الشبكة 192.168.20.0/24؟",
+ o:["GigabitEthernet0/0/1","GigabitEthernet0/0/0","über 209.165.200.226","gar nicht"], c:0, keep:true,
+ why:"السطر C للشبكة 192.168.20.0/24 يذكر الواجهة G0/0/1: شبكة متصلة مباشرة."},
+{tag:"M8", de:"Ausgabe von R1:<pre class='cli'>C  192.168.10.0/24 is directly connected, GigabitEthernet0/0/0\nC  192.168.20.0/24 is directly connected, GigabitEthernet0/0/1\nS  10.1.1.0/24 [1/0] via 209.165.200.226</pre>Wie erreicht R1 das Netz 10.1.1.0/24?", ar:"انظر إلى المخرجات. كيف يصل R1 إلى الشبكة 10.1.1.0/24؟",
+ o:["über eine statische Route mit dem Next Hop 209.165.200.226","direkt über GigabitEthernet0/0/0","über OSPF","über die Standardroute"],
+ oar:["عبر مسار ثابت، والوثبة التالية 209.165.200.226","مباشرة من G0/0/0","عبر OSPF","عبر المسار الافتراضي"], c:0,
+ why:"S = مسار ثابت كتبه المسؤول يدوياً. via = عنوان «جهاز التوجيه التالي»."},
+{tag:"M9", de:"Welche zwei Funktionen hat ARP?", ar:"يوفر ARP وظيفتين أساسيتين. ما هما؟",
+ o:["IPv4-Adressen in MAC-Adressen auflösen","eine Tabelle der IPv4-zu-MAC-Zuordnungen pflegen","IP-Adressen automatisch vergeben","Namen in IP-Adressen übersetzen","Router im Netz finden"],
+ oar:["حل عناوين IPv4 لعناوين MAC","الحفاظ على جدول تعيينات IPv4 إلى MAC","توزيع العناوين (هذا DHCP)","ترجمة الأسماء (هذا DNS)","اكتشاف الموجه (هذا ND في IPv6)"], c:[0,1],
+ why:"«حل العناوين» = Adressauflösung."},
+{tag:"M9", de:"Das Ziel liegt in einem entfernten Netz. Welche Ziel-MAC-Adresse verwendet der Host?", ar:"عند وجود عنوان IP للوجهة على شبكة بعيدة، ماذا سيمثل عنوان MAC للوجهة؟",
+ o:["die MAC-Adresse des Standardgateways (Router-Schnittstelle)","die MAC-Adresse des Zielhosts","FF-FF-FF-FF-FF-FF","die eigene MAC-Adresse"],
+ oar:["عنوان العبّارة الافتراضية للمضيف (واجهة جهاز التوجيه)","MAC المضيف الوجهة","بث عام","MAC المرسل نفسه"], c:0,
+ why:"جملة NetAcad: «سيمثل عنوان MAC للوجهة عنوان العبّارة الافتراضية للمضيف (أي واجهة جهاز التوجيه)»."},
+{tag:"M9", de:"Ein Bedrohungsakteur fälscht ARP-Antworten. Wie heißt dieser Angriff?", ar:"يمكن خداع ردود ARP من قبل «ممثل تهديد». ما اسم هذا الهجوم؟",
+ o:["ARP-Poisoning (ARP-Spoofing)","DNS-Spoofing","Brute-Force","Flooding"], oar:["تسمم ARP","انتحال DNS","القوة الغاشمة","الإغراق"], c:0,
+ why:"«ممثل تهديد» = Angreifer. «تسمم ARP» = ARP-Poisoning."},
+{tag:"M9", de:"Welche ICMPv6-ND-Nachricht fragt nach der MAC-Adresse eines Nachbargeräts?", ar:"أي رسالة ICMPv6 ND تسأل عن عنوان MAC لجهاز مجاور؟",
+ o:["Neighbor Solicitation (NS)","Neighbor Advertisement (NA)","Router Solicitation (RS)","Router Advertisement (RA)"],
+ oar:["طلب الجيران","إعلان الجار","التماس الموجه","إعلان الموجه"], c:0, why:"«طلب الجيران» يسأل، «إعلان الجار» يجيب."},
+{tag:"M9", de:"Ein IPv6-Host sucht einen Router im lokalen Netz. Welche Nachricht sendet er?", ar:"مضيف IPv6 يبحث عن موجّه في الشبكة. أي رسالة يرسل؟",
+ o:["Router Solicitation (RS)","Router Advertisement (RA)","Neighbor Advertisement (NA)","ARP-Request"], oar:["التماس الموجه","إعلان الموجه","إعلان الجار","طلب ARP"], c:0,
+ why:"المضيف «يلتمس» (RS)، والموجه «يعلن» (RA)."},
+{tag:"M10", de:"Welcher Befehl erfüllt den NetAcad-Schritt „rechtlichen Hinweis bereitstellen“?", ar:"أي أمر ينفّذ خطوة «قم بتوفير الإشعار القانوني»؟",
+ o:["banner motd","service password-encryption","enable secret","hostname"], c:0, keep:true,
+ why:"الإشعار القانوني = اللافتة التي تقول: الدخول للمخوّلين فقط."},
+{tag:"M10", de:"Welcher Befehl erfüllt den Schritt „alle Kennwörter in der Konfigurationsdatei sichern“?", ar:"أي أمر ينفّذ خطوة «قم بتأمين جميع كلمات المرور في ملف التكوين»؟",
+ o:["service password-encryption","enable secret","line vty 0 4","copy running-config startup-config"], c:0, keep:true,
+ why:"يشفّر كل كلمات السر المكتوبة كنص عادي في ملف التكوين."},
+{tag:"M10", de:"Welcher Befehl erfüllt den Schritt „den privilegierten EXEC-Modus sichern“?", ar:"أي أمر ينفّذ خطوة «قم بتأمين وضع EXEC ذي الامتيازات»؟",
+ o:["enable secret","line console 0 → password → login","banner motd","no shutdown"], c:0, keep:true,
+ why:"وضع EXEC ذو الامتيازات = Router#. «وضع EXEC للمستخدم» يؤمَّن عبر line console."},
+{tag:"M10", de:"Was braucht ein Switch, damit man ihn aus einem anderen Netz verwalten kann? (zwei)", ar:"ماذا يحتاج المبدل لإدارته عن بُعد من شبكة أخرى؟ (اختر اثنين)",
+ o:["eine SVI mit IPv4-Adresse und Subnetzmaske","ein Standardgateway (ip default-gateway)","OSPF auf allen Ports","eine statische MAC-Adresse","no shutdown auf jedem Port"],
+ oar:["واجهة افتراضية للتبديل (SVI) بعنوان IPv4 وقناع","عنوان عبّارة افتراضي","OSPF","MAC ثابت","no shutdown على كل منفذ"], c:[0,1],
+ why:"«المبدل» = Switch. يحتاج SVI (interface vlan 1) وعبّارة افتراضية."},
+{tag:"M10", de:"Ausgabe:<pre class='cli'>GigabitEthernet0/0/0  192.168.10.1  YES manual up                    up\nGigabitEthernet0/0/1  192.168.20.1  YES manual administratively down down</pre>Warum funktioniert G0/0/1 nicht?", ar:"انظر إلى المخرجات. لماذا لا تعمل الواجهة G0/0/1؟",
+ o:["Sie wurde nicht mit „no shutdown“ aktiviert.","Das Kabel ist defekt.","Die IP-Adresse fehlt.","Der Switch hat kein Standardgateway."], oar:["لم تُنشَّط بـ no shutdown","الكابل معطوب","العنوان ناقص","المبدل بلا عبّارة"], c:0,
+ why:"«administratively down» = مطفأة بقرار المسؤول. NetAcad: «الأمر no shutdown ينشط الواجهة»."},
 /* ---------- Modul 8: Vermittlungsschicht ---------- */
 {tag:"M8", de:"Welche vier grundlegenden Aufgaben hat die Vermittlungsschicht?", ar:"ما المهام الأساسية الأربع لطبقة الشبكة؟",
  o:["Adressierung, Kapselung, Routing, Entkapselung","Codierung, Signalisierung, Kapselung, Fehlererkennung","Segmentierung, Flusskontrolle, Adressierung, Routing","Verschlüsselung, Komprimierung, Routing, Switching"],
