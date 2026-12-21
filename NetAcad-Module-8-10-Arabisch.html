@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetAcad الوحدات 8–10</title>
+<meta name="description" content="شرح مبسط بالعربية للوحدات 8 إلى 10 من NetAcad ITN: طبقة الشبكة، ARP، وضبط الراوتر، مع المصطلحات الألمانية ومحاكاة امتحان.">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <a class="back" href="index.html">→ كل الدروس</a>
+  <p class="kick">NetAcad · CCNA: Einführung in Netzwerke (ITNv7) · Module 8–10</p>
+  <h1>NetAcad: الوحدات 8 إلى 10</h1>
+  <p class="sub">طبقة الشبكة وعناوين IP، كيف يجد الجهاز عنوان MAC (<bdi>ARP</bdi>)، وكيف تضبط الراوتر. هذه المادة تأتي في <bdi>LF 3 Klausur 1</bdi> (الوحدات 1–10) وفي <bdi>LS 3.3</bdi> «طابقان واتصال إنترنت واحد».</p>
+  <span class="when">LF 3 Klausur 1: الاثنين 01.02.2027 · وامتحان NetAcad «Kommunikation zwischen Netzwerken»</span>
+  <div class="prog"><i></i></div><div class="prog-l"></div>
+</header>
+
+<nav class="top" aria-label="Inhalt">
+  <a href="#plan">الخطة</a>
+  <a href="#l1">8 · طبقة الشبكة</a>
+  <a href="#l2">8 · التوجيه</a>
+  <a href="#l3">9 · ARP</a>
+  <a href="#l4">10 · ضبط الراوتر</a>
+  <a href="#l5">Packet Tracer</a>
+  <a href="#l6">ملخص أخير</a>
+  <a href="#sim">⏱ محاكاة</a>
+  <a href="#test">تمرين</a>
+  <a href="#karten">بطاقات</a>
+</nav>
+
+<!-- ================= PLAN ================= -->
+<section id="plan">
+  <h2><span class="n">0</span>كيف تستعمل هذه الصفحة<bdi>So lernst du mit dieser Seite</bdi></h2>
+
+  <div class="box idea"><span class="lbl">الطريقة التي تنجح: قليلاً كل يوم</span>
+    <ol>
+      <li>اقرأ <b>درساً واحداً</b> في اليوم (20 دقيقة). الترجمة العربية ظاهرة دائماً.</li>
+      <li>بعده مباشرة: أسئلة نفس الوحدة في «<a href="#test">تمرين</a>» (10 دقائق).</li>
+      <li>في الأسبوع الأخير قبل الامتحان: «<a href="#sim">محاكاة الامتحان</a>»، أولاً مع الترجمة، ثم بدونها.</li>
+      <li>كل يوم 5 دقائق <a href="#karten">بطاقات</a>: هكذا تتعلم الكلمات الألمانية.</li>
+    </ol>
+  </div>
+
+  <div class="box mem"><span class="lbl">أسماء NetAcad بالعربية (إذا ظهر الامتحان بالعربية)</span>
+    <div class="tbl"><table class="voc">
+      <tr><td>Vermittlungsschicht · Network Layer</td><td>طبقة الشبكة</td></tr>
+      <tr><td>IPv4-Paket / IPv6-Paket</td><td>حزمة IPv4 / حزمة IPv6</td></tr>
+      <tr><td>Wie ein Host routet</td><td>كيف يقوم المضيف بالتوجيه</td></tr>
+      <tr><td>Routing</td><td>التوجيه</td></tr>
+      <tr><td>Adressauflösung · Address Resolution</td><td>دقة العنوان (= تحويل IP إلى MAC)</td></tr>
+      <tr><td>IPv6-Nachbarermittlung · Neighbor Discovery</td><td>اكتشاف جوار بروتوكول IPv6</td></tr>
+      <tr><td>Router</td><td>الموجّه / جهاز التوجيه</td></tr>
+      <tr><td>Schnittstelle · Interface</td><td>الواجهة</td></tr>
+      <tr><td>Standardgateway · Default Gateway</td><td>العبّارة الافتراضية</td></tr>
+      <tr><td>Host · Endgerät</td><td>المضيف (الجهاز الطرفي)</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================= L1: Vermittlungsschicht ================= -->
+<section id="l1">
+  <h2><span class="n">8</span>طبقة الشبكة و IP<bdi>Modul 8 · Vermittlungsschicht (Network Layer)</bdi></h2>
+
+  <div class="trio">
+    <div><b class="big">الطبقة 3</b>في نموذج <bdi>OSI</bdi>. وحدة البيانات اسمها <bdi>Paket</bdi> (حزمة).</div>
+    <div><b class="big">العنوان: IP</b><bdi>IPv4</bdi> (32 بت) أو <bdi>IPv6</bdi> (128 بت).</div>
+    <div><b class="big">الجهاز: Router</b>يربط الشبكات المختلفة ويختار الطريق.</div>
+  </div>
+
+  <h3>أربع مهام لطبقة الشبكة</h3>
+  <div class="layers">
+    <div><b>1</b><span><bdi>Adressierung</bdi>: كل جهاز يحصل على عنوان IP.</span></div>
+    <div><b>2</b><span><bdi>Kapselung</bdi>: يضيف رأس IP (<bdi>IP-Header</bdi>) إلى المقطع <bdi>Segment</bdi> ← تصبح حزمة <bdi>Paket</bdi>.</span></div>
+    <div><b>3</b><span><bdi>Routing</bdi>: الراوتر يختار أفضل طريق إلى شبكة الهدف.</span></div>
+    <div><b>4</b><span><bdi>Entkapselung</bdi>: عند الهدف يُزال رأس IP وتُسلَّم البيانات للطبقة 4.</span></div>
+  </div>
+
+  <h3>ثلاث خصائص لبروتوكول IP (سؤال مؤكد!)</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الخاصية</th><th>المعنى</th><th>مثال من الحياة</th></tr>
+    <tr><td><bdi>verbindungslos</bdi><br><span class="small">connectionless</span></td><td>لا يتصل بالهدف قبل الإرسال. يرسل مباشرة.</td><td>رسالة بريد: تضعها في الصندوق بدون أن تتصل بالمستلم أولاً.</td></tr>
+    <tr><td><bdi>Best Effort</bdi><br><span class="small">unzuverlässig</span></td><td>يحاول قدر الإمكان، لكن <b>لا ضمان</b> للوصول. إذا ضاعت الحزمة لا يعيد إرسالها (هذا عمل <bdi>TCP</bdi>).</td><td>البريد العادي بدون إيصال استلام.</td></tr>
+    <tr><td><bdi>medienunabhängig</bdi><br><span class="small">media independent</span></td><td>يعمل فوق أي وسط: نحاس، ألياف، لاسلكي.</td><td>نفس الرسالة تسافر بالسيارة أو الطائرة أو السفينة.</td></tr>
+  </table></div>
+  <div class="box trap"><span class="lbl">فخ</span>IP <b>ليس</b> <bdi>zuverlässig</bdi> (موثوقاً) و<b>ليس</b> <bdi>verbindungsorientiert</bdi>. هاتان خاصيتان لـ <bdi>TCP</bdi> (الطبقة 4).</div>
+  <p><b><bdi>MTU</bdi></b> (<bdi>Maximum Transmission Unit</bdi>) = أكبر حزمة يمكن للوسط نقلها (في Ethernet عادةً 1500 بايت). إذا كانت حزمة <bdi>IPv4</bdi> أكبر، يقسمها الراوتر = <bdi>Fragmentierung</bdi> (تجزئة). في <bdi>IPv6</bdi> الراوترات <b>لا</b> تجزّئ.</p>
+
+  <h3>رأس حزمة IPv4 <bdi>IPv4-Header</bdi></h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الحقل</th><th>الوظيفة</th></tr>
+    <tr><td><bdi>Version</bdi></td><td>نسخة IP: القيمة 4 (بالثنائي <bdi>0100</bdi>).</td></tr>
+    <tr><td><bdi>DS (Differentiated Services)</bdi></td><td>الأولوية لجودة الخدمة <bdi>QoS</bdi> (مثل الصوت والفيديو).</td></tr>
+    <tr><td><bdi>TTL (Time to Live)</bdi></td><td>عدّاد. كل راوتر ينقصه <b>1</b>. إذا وصل إلى <b>0</b> ← الراوتر يرمي الحزمة ويرسل رسالة <bdi>ICMP Time Exceeded</bdi> للمرسل. الهدف: منع الحزم من الدوران إلى الأبد.</td></tr>
+    <tr><td><bdi>Protokoll</bdi></td><td>أي بروتوكول في الداخل (الطبقة التالية): <bdi>1 = ICMP</bdi>، <bdi>6 = TCP</bdi>، <bdi>17 = UDP</bdi>.</td></tr>
+    <tr><td><bdi>Header-Prüfsumme</bdi></td><td>لاكتشاف الأخطاء في الرأس.</td></tr>
+    <tr><td><bdi>Quell-IPv4-Adresse</bdi></td><td>عنوان المرسل (32 بت).</td></tr>
+    <tr><td><bdi>Ziel-IPv4-Adresse</bdi></td><td>عنوان الهدف (32 بت).</td></tr>
+  </table></div>
+  <p class="small">حقول أخرى: <bdi>Identifikation</bdi>، <bdi>Flags</bdi>، <bdi>Fragment-Offset</bdi> (للتجزئة)، <bdi>Gesamtlänge</bdi>. حجم رأس IPv4: <b>20 بايت على الأقل</b>.</p>
+
+  <h3>لماذا IPv6؟</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>مشكلة IPv4</th><th>حل IPv6</th></tr>
+    <tr><td>العناوين انتهت تقريباً <bdi>(Adressknappheit)</bdi></td><td>128 بت = عدد هائل من العناوين</td></tr>
+    <tr><td><bdi>NAT</bdi> يمنع الاتصال المباشر من طرف إلى طرف</td><td>لا حاجة لـ <bdi>NAT</bdi></td></tr>
+    <tr><td>الشبكة معقدة</td><td>رأس أبسط بحقول أقل ← معالجة أسرع</td></tr>
+  </table></div>
+
+  <h3>رأس IPv6 مقارنة بـ IPv4</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>IPv6</th><th>يقابله في IPv4</th><th>المعنى</th></tr>
+    <tr><td><bdi>Version</bdi> = 6 (<bdi>0110</bdi>)</td><td><bdi>Version</bdi> = 4</td><td>النسخة</td></tr>
+    <tr><td><bdi>Traffic Class</bdi></td><td><bdi>DS</bdi></td><td>الأولوية (QoS)</td></tr>
+    <tr><td><bdi>Flow Label</bdi></td><td>—</td><td>يعلّم الحزم من نفس «التدفق» لتُعامَل بنفس الطريقة</td></tr>
+    <tr><td><bdi>Payload Length</bdi></td><td><bdi>Gesamtlänge</bdi></td><td>طول البيانات</td></tr>
+    <tr><td><bdi>Next Header</bdi></td><td><bdi>Protokoll</bdi></td><td>ماذا يوجد في الداخل (TCP، UDP …)</td></tr>
+    <tr><td><bdi>Hop Limit</bdi></td><td><bdi>TTL</bdi></td><td>ينقص 1 عند كل راوتر</td></tr>
+    <tr><td>عنوان المصدر والهدف: 128 بت</td><td>32 بت</td><td></td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">احفظ</span>رأس IPv6 حجمه <b>ثابت 40 بايت</b>. <bdi>Hop Limit</bdi> = <bdi>TTL</bdi>. <bdi>Next Header</bdi> = <bdi>Protokoll</bdi>. <bdi>Traffic Class</bdi> = <bdi>DS</bdi>.</div>
+
+  <button class="done-btn" data-id="l1"></button>
+</section>
+
+<!-- ================= L2: Host-Routing & Routing ================= -->
+<section id="l2">
+  <h2><span class="n">8</span>كيف تجد الحزمة طريقها؟<bdi>Modul 8 · Wie ein Host routet · Einführung in Routing</bdi></h2>
+
+  <h3>الحاسوب يسأل: هل الهدف في شبكتي؟</h3>
+  <p>يقارن الحاسوب <b>جزء الشبكة</b> من عنوانه مع جزء الشبكة من عنوان الهدف (باستعمال <bdi>Subnetzmaske</bdi>). هناك 3 حالات:</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الهدف</th><th>ماذا يفعل الحاسوب؟</th></tr>
+    <tr><td>نفسه</td><td>عنوان <bdi>Loopback</bdi>: <bdi>127.0.0.1</bdi> (اختبار بطاقة الشبكة وبرنامج TCP/IP).</td></tr>
+    <tr><td>جهاز في <b>نفس الشبكة</b> (<bdi>lokal</bdi>)</td><td>يرسل <b>مباشرة</b> إلى الجهاز.</td></tr>
+    <tr><td>جهاز في <b>شبكة أخرى</b> (<bdi>remote</bdi>)</td><td>يرسل إلى <b>العبّارة الافتراضية</b> <bdi>Standardgateway</bdi> = الراوتر.</td></tr>
+  </table></div>
+  <p>مثال: <bdi>PC 192.168.10.10/24</bdi>. الهدف <bdi>192.168.10.20</bdi> ← نفس الشبكة <bdi>192.168.10.0</bdi> ← مباشرة. الهدف <bdi>192.168.20.5</bdi> ← شبكة أخرى ← إلى الـ <bdi>Gateway 192.168.10.1</bdi>.</p>
+
+  <div class="box idea"><span class="lbl">العبّارة الافتراضية <bdi>Default Gateway</bdi></span>
+    <p>هي عنوان <b>واجهة الراوتر الموجودة في نفس الشبكة المحلية</b>. مثل «باب البيت إلى الشارع»: كل شيء يخرج من البيت يمر منه.</p>
+    <div class="de">Ohne Standardgateway kann ein Host nur mit Geräten im eigenen Netz kommunizieren.</div>
+    <div class="tr">بدون عبّارة افتراضية، يستطيع الجهاز التواصل فقط مع الأجهزة في شبكته.</div>
+  </div>
+  <p>جدول التوجيه في ويندوز: الأمر <code>route print</code> أو <code>netstat -r</code>.</p>
+
+  <h3>ماذا يفعل الراوتر؟</h3>
+  <p>عندما تصل حزمة، يقرأ الراوتر <b>عنوان IP للهدف</b>، ويبحث في <b>جدول التوجيه</b> <bdi>Routingtabelle</bdi> عن أفضل تطابق (<bdi>längste Übereinstimmung</bdi> = الأكثر تحديداً)، ثم يرسلها من الواجهة الصحيحة.</p>
+  <pre class="cli"><span class="p">R1#</span> show ip route
+Gateway of last resort is 10.0.0.2 to network 0.0.0.0
+
+S*  0.0.0.0/0 [1/0] via 10.0.0.2                  <span class="c">← Standardroute (كل ما ليس في الجدول)</span>
+C   192.168.10.0/24 is directly connected, G0/0/0 <span class="c">← شبكة متصلة مباشرة</span>
+L   192.168.10.1/32 is directly connected, G0/0/0 <span class="c">← عنوان الواجهة نفسها</span>
+C   192.168.20.0/24 is directly connected, G0/0/1
+L   192.168.20.1/32 is directly connected, G0/0/1
+O   172.16.0.0/16 [110/2] via 10.0.0.2            <span class="c">← تعلّمها بـ OSPF</span></pre>
+  <div class="tbl"><table class="voc">
+    <tr><td>C · directly connected</td><td>شبكة متصلة <b>مباشرة</b> بواجهة نشطة لها عنوان. تظهر <b>تلقائياً</b>.</td></tr>
+    <tr><td>L · local</td><td>عنوان IP للواجهة نفسها (<bdi>/32</bdi>). يظهر تلقائياً مع C.</td></tr>
+    <tr><td>S · statisch</td><td>طريق كتبه المسؤول <b>يدوياً</b>.</td></tr>
+    <tr><td>S* · Standardroute (0.0.0.0/0)</td><td>الطريق الافتراضي: «إذا لم تجد شيئاً آخر، أرسل إلى هنا». <bdi>Gateway of last resort</bdi>.</td></tr>
+    <tr><td>O · OSPF · D · EIGRP · R · RIP</td><td>طرق تعلّمها الراوتر <b>تلقائياً</b> من راوترات أخرى (بروتوكولات توجيه ديناميكية).</td></tr>
+  </table></div>
+
+  <h3>توجيه ثابت أم ديناميكي؟</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th></th><th><bdi>statisches Routing</bdi></th><th><bdi>dynamisches Routing</bdi></th></tr>
+    <tr><td>كيف؟</td><td>المسؤول يكتب كل طريق يدوياً</td><td>الراوترات تتبادل المعلومات وحدها (OSPF، EIGRP)</td></tr>
+    <tr><td>عند تغيّر الشبكة</td><td><b>لا يتكيّف</b> وحده</td><td><b>يتكيّف تلقائياً</b> ويجد طريقاً بديلاً</td></tr>
+    <tr><td>الحمل على الراوتر</td><td>قليل جداً</td><td>أكثر (حسابات ورسائل)</td></tr>
+    <tr><td>مناسب لـ</td><td>شبكات صغيرة، طريق واحد للإنترنت</td><td>شبكات كبيرة فيها طرق كثيرة</td></tr>
+  </table></div>
+
+  <button class="done-btn" data-id="l2"></button>
+</section>
+
+<!-- ================= L3: ARP / ND ================= -->
+<section id="l3">
+  <h2><span class="n">9</span>من IP إلى MAC: بروتوكول ARP<bdi>Modul 9 · Adressauflösung (Address Resolution)</bdi></h2>
+
+  <h3>عنوانان، ووظيفتان مختلفتان</h3>
+  <div class="trio">
+    <div><b class="big">IP (الطبقة 3)</b>من <b>المرسل الأول</b> إلى <b>الهدف النهائي</b>. <b>لا يتغير</b> في الطريق. مثل عنوان البيت على الطرد.</div>
+    <div><b class="big">MAC (الطبقة 2)</b>من جهاز إلى <b>الجهاز التالي</b> فقط. <b>يتغير</b> عند كل راوتر. مثل «من مكتب البريد إلى مكتب البريد التالي».</div>
+  </div>
+
+  <h3>مثال: PC1 يرسل إلى خادم في شبكة أخرى</h3>
+  <p class="small"><bdi>PC1 192.168.10.10</bdi> ← <bdi>R1</bdi> (<bdi>G0/0/0 = 192.168.10.1</bdi>، <bdi>G0/0/1 = 192.168.20.1</bdi>) ← <bdi>Server 192.168.20.50</bdi></p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>المقطع</th><th>MAC المرسل</th><th>MAC الهدف</th><th>IP المرسل</th><th>IP الهدف</th></tr>
+    <tr><td>PC1 ← R1</td><td>PC1</td><td><b>R1 G0/0/0</b> (الـ Gateway)</td><td>192.168.10.10</td><td>192.168.20.50</td></tr>
+    <tr><td>R1 ← Server</td><td>R1 G0/0/1</td><td>Server</td><td>192.168.10.10</td><td>192.168.20.50</td></tr>
+  </table></div>
+  <div class="box mem"><span class="lbl">القاعدة الذهبية</span>
+    <div class="de">Liegt das Ziel in einem anderen Netz, ist die Ziel-MAC-Adresse im Frame die MAC-Adresse des Standardgateways. Die Ziel-IP-Adresse bleibt die IP-Adresse des Ziels.</div>
+    <div class="tr">إذا كان الهدف في شبكة أخرى، فعنوان MAC للهدف في الإطار = عنوان MAC للعبّارة الافتراضية (الراوتر). أما IP الهدف فيبقى عنوان الجهاز النهائي.</div>
+  </div>
+
+  <h3>كيف يعمل ARP؟ (<bdi>Address Resolution Protocol</bdi>)</h3>
+  <p>الحاسوب يعرف عنوان IP، لكنه يحتاج عنوان MAC ليبني الإطار. يبحث أولاً في <b>جدول ARP</b> <bdi>ARP-Tabelle / ARP-Cache</bdi> (في الذاكرة RAM). إذا لم يجده:</p>
+  <div class="layers">
+    <div class="hl"><b>1</b><span><b>طلب ARP</b> <bdi>ARP-Request</bdi>: يُرسَل <b>Broadcast</b> إلى الجميع (<bdi>FF-FF-FF-FF-FF-FF</bdi>): «من صاحب العنوان 192.168.10.1؟ أخبر 192.168.10.10».</span></div>
+    <div><b>2</b><span>كل الأجهزة تستقبل الطلب. من ليس صاحب العنوان <b>يتجاهله</b>.</span></div>
+    <div><b>3</b><span><b>رد ARP</b> <bdi>ARP-Reply</bdi>: صاحب العنوان يرد <b>Unicast</b> (مباشرة للسائل) بعنوان MAC الخاص به.</span></div>
+    <div><b>4</b><span>السائل يحفظ العنوان في جدول ARP، ويرسل الإطار.</span></div>
+  </div>
+  <ul>
+    <li>إذا كان الهدف في <b>شبكة أخرى</b>: يبحث بـ ARP عن MAC <b>للعبّارة الافتراضية</b>، وليس للهدف البعيد.</li>
+    <li>المدخلات في جدول ARP تُحذف بعد فترة (في ويندوز الحديث تقريباً بين 15 و 45 ثانية إذا لم تُستعمل).</li>
+    <li>نوع الإطار <bdi>EtherType</bdi> لـ ARP = <bdi>0x0806</bdi>.</li>
+  </ul>
+  <div class="tbl"><table class="voc">
+    <tr><td>arp -a</td><td>عرض جدول ARP في ويندوز.</td></tr>
+    <tr><td>arp -d *</td><td>حذف جدول ARP في ويندوز.</td></tr>
+    <tr><td>show ip arp</td><td>عرض جدول ARP في راوتر سيسكو.</td></tr>
+  </table></div>
+
+  <h3>مشاكل ARP</h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>المشكلة</th><th>الشرح</th></tr>
+    <tr><td><bdi>Broadcasts</bdi></td><td>كل طلب ARP يصل إلى كل الأجهزة. كثير منها يبطئ الشبكة (مثلاً عندما تشتغل أجهزة كثيرة صباحاً معاً).</td></tr>
+    <tr><td><bdi>ARP-Spoofing / ARP-Poisoning</bdi></td><td>مهاجم يرسل ردود ARP مزيّفة: «أنا الـ Gateway!». فتمرّ البيانات عبره ← <bdi>Man-in-the-Middle</bdi>. الحماية في Switches الشركات: <bdi>Dynamic ARP Inspection (DAI)</bdi>.</td></tr>
+  </table></div>
+
+  <h3>في IPv6 لا يوجد ARP: <bdi>Neighbor Discovery (ND)</bdi></h3>
+  <p>IPv6 يستعمل رسائل <bdi>ICMPv6</bdi> اسمها «اكتشاف الجوار» <bdi>Nachbarermittlung</bdi>:</p>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الرسالة</th><th>بين</th><th>الوظيفة</th></tr>
+    <tr><td><bdi>Neighbor Solicitation (NS)</bdi><br><span class="small">Nachbaranfrage</span></td><td>جهاز ↔ جهاز</td><td>مثل طلب ARP: «ما MAC صاحب هذا العنوان؟». يُرسَل إلى عنوان <bdi>Solicited-Node-Multicast</bdi> (ليس Broadcast).</td></tr>
+    <tr><td><bdi>Neighbor Advertisement (NA)</bdi><br><span class="small">Nachbarankündigung</span></td><td>جهاز ↔ جهاز</td><td>مثل رد ARP: «هذا عنواني MAC».</td></tr>
+    <tr><td><bdi>Router Solicitation (RS)</bdi><br><span class="small">Routeranfrage</span></td><td>جهاز ← راوتر</td><td>«هل يوجد راوتر هنا؟»</td></tr>
+    <tr><td><bdi>Router Advertisement (RA)</bdi><br><span class="small">Routerankündigung</span></td><td>راوتر ← أجهزة</td><td>الراوتر يعلن نفسه، ويعطي البادئة (<bdi>Präfix</bdi>) والـ Gateway.</td></tr>
+  </table></div>
+  <p class="small">أيضاً رسالة <bdi>Redirect</bdi> (الراوتر يقول: هناك طريق أفضل). و<bdi>DAD</bdi> (اكتشاف العنوان المكرّر) يستعمل NS.</p>
+
+  <button class="done-btn" data-id="l3"></button>
+</section>
+
+<!-- ================= L4: Router-Konfiguration ================= -->
+<section id="l4">
+  <h2><span class="n">10</span>ضبط الراوتر الأساسي<bdi>Modul 10 · Grundlegende Router-Konfiguration</bdi></h2>
+
+  <p>الخبر الجيد: <b>نفس أوامر الـ Switch</b> التي تعرفها من الوحدة 2. الفرق الكبير: <b>واجهات الراوتر مطفأة في البداية</b>، فيجب تشغيلها بـ <code>no shutdown</code>.</p>
+
+  <h3>1 · الإعدادات الأولية <bdi>Grundeinstellungen</bdi></h3>
+  <pre class="cli">Router&gt; enable
+Router# configure terminal
+Router(config)# hostname R1                     <span class="c">! اسم الجهاز</span>
+R1(config)# enable secret class                 <span class="c">! كلمة سر مشفّرة للوضع #</span>
+R1(config)# line console 0
+R1(config-line)# password cisco
+R1(config-line)# login
+R1(config-line)# exit
+R1(config)# line vty 0 4                        <span class="c">! الدخول عن بُعد (Telnet/SSH)</span>
+R1(config-line)# password cisco
+R1(config-line)# login
+R1(config-line)# transport input ssh telnet
+R1(config-line)# exit
+R1(config)# service password-encryption         <span class="c">! يشفّر كلمات السر المكتوبة</span>
+R1(config)# banner motd #Zugriff nur für Befugte!#</pre>
+
+  <h3>2 · ضبط الواجهات <bdi>Schnittstellen konfigurieren</bdi></h3>
+  <pre class="cli">R1(config)# interface g0/0/0
+R1(config-if)# description LAN EG (SW-EG)        <span class="c">! وصف: لأي شيء هذه الواجهة</span>
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
+R1(config-if)# ipv6 address 2001:db8:acad:10::1/64
+R1(config-if)# no shutdown                      <span class="c">! تشغيل الواجهة ← مهم جداً!</span>
+R1(config-if)# exit
+R1(config)# interface g0/0/1
+R1(config-if)# description LAN OG (SW-OG)
+R1(config-if)# ip address 192.168.20.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# end
+R1# copy running-config startup-config          <span class="c">! حفظ</span></pre>
+
+  <h3>3 · التحقق <bdi>Überprüfen</bdi></h3>
+  <div class="tbl"><table class="voc">
+    <tr><td>show ip interface brief</td><td>قائمة قصيرة: كل الواجهات، عنوان IPv4، والحالة <bdi>up/down</bdi>.</td></tr>
+    <tr><td>show ipv6 interface brief</td><td>نفس الشيء لـ IPv6.</td></tr>
+    <tr><td>show ip route</td><td>جدول التوجيه IPv4.</td></tr>
+    <tr><td>show ipv6 route</td><td>جدول التوجيه IPv6.</td></tr>
+    <tr><td>show interfaces</td><td>تفاصيل كثيرة لكل واجهة (أخطاء، سرعة، MAC).</td></tr>
+    <tr><td>show running-config interface g0/0/0</td><td>إعدادات واجهة واحدة فقط.</td></tr>
+  </table></div>
+  <div class="tbl"><table class="cmp">
+    <tr><th>الحالة في <bdi>show ip interface brief</bdi></th><th>المعنى</th></tr>
+    <tr><td><bdi>up / up</bdi></td><td>كل شيء يعمل ✓</td></tr>
+    <tr><td><bdi>administratively down / down</bdi></td><td>الواجهة مطفأة بـ <bdi>shutdown</bdi> ← نسيت <code>no shutdown</code>.</td></tr>
+    <tr><td><bdi>down / down</bdi></td><td>لا يوجد كابل، أو الجهاز في الطرف الآخر مطفأ.</td></tr>
+    <tr><td><bdi>up / down</bdi></td><td>الطبقة 1 تعمل، لكن مشكلة في الطبقة 2.</td></tr>
+  </table></div>
+  <p>عندما تكون الواجهة <bdi>up</bdi> ولها عنوان، تظهر <b>تلقائياً</b> في جدول التوجيه سطران: <bdi>C</bdi> (الشبكة) و <bdi>L</bdi> (عنوان الواجهة).</p>
+
+  <h3>4 · العبّارة الافتراضية <bdi>Standardgateway</bdi></h3>
+  <div class="tbl"><table class="cmp">
+    <tr><th>على</th><th>كيف؟</th><th>لماذا؟</th></tr>
+    <tr><td>الحاسوب <bdi>PC</bdi></td><td>في إعدادات IP: <bdi>Standardgateway 192.168.10.1</bdi></td><td>ليصل إلى شبكات أخرى والإنترنت.</td></tr>
+    <tr><td>الـ <bdi>Switch</bdi></td><td><code>ip default-gateway 192.168.10.1</code> في الوضع العام <bdi>Switch(config)#</bdi></td><td>لكي يستطيع المسؤول <b>إدارته عن بُعد</b> (SSH) من شبكة أخرى. الـ Switch نفسه لا يحتاجه لتمرير الإطارات.</td></tr>
+  </table></div>
+  <div class="box trap"><span class="lbl">فخ مشهور</span>
+    <div class="de">Ein PC kann Geräte im eigenen Netz anpingen, aber keine Geräte in anderen Netzen. Wahrscheinliche Ursache: Das Standardgateway fehlt oder ist falsch.</div>
+    <div class="tr">حاسوب يستطيع عمل ping للأجهزة في شبكته، لكن ليس للشبكات الأخرى. السبب المحتمل: العبّارة الافتراضية ناقصة أو خاطئة.</div>
+  </div>
+
+  <button class="done-btn" data-id="l4"></button>
+</section>
+
+<!-- ================= L5: Packet Tracer ================= -->
+<section id="l5">
+  <h2><span class="n">PT</span>تمرين Packet Tracer: طابقان وراوتر واحد<bdi>Übung: Zwei Etagen, ein Router</bdi></h2>
+  <p>هذا تمرين للتدريب على الجزء B من <bdi>Klausur</bdi> (Packet Tracer). العناوين أمثلة، وليست عناوين مشروعك في المدرسة.</p>
+  <pre class="cli">PC-EG ──── SW-EG ──── G0/0/0 [ R1 ] G0/0/1 ──── SW-OG ──── PC-OG
+192.168.10.10/24       192.168.10.1   192.168.20.1        192.168.20.10/24
+GW 192.168.10.1                                            GW 192.168.20.1</pre>
+  <ol>
+    <li>ضع: راوتر <bdi>4331</bdi> (أو <bdi>ISR4321</bdi>)، Switch <bdi>2960</bdi> عدد 2، حاسوبين.</li>
+    <li>الكابلات: <bdi>PC ↔ Switch</bdi> و <bdi>Switch ↔ Router</bdi> = <bdi>Copper Straight-Through</bdi> (أجهزة مختلفة).</li>
+    <li>على الحاسوبين: <bdi>Desktop → IP Configuration → Static</bdi>: العنوان، القناع <bdi>255.255.255.0</bdi>، و<b>الـ Gateway</b>.</li>
+    <li>على R1: كل أوامر الدرس 10 (الإعدادات + الواجهتان + <code>no shutdown</code> + الحفظ).</li>
+    <li>التحقق: <code>show ip interface brief</code> (الواجهتان <bdi>up/up</bdi>)، <code>show ip route</code> (سطران C وسطران L).</li>
+    <li>من <bdi>PC-EG</bdi>: <code>ping 192.168.10.1</code> ثم <code>ping 192.168.20.10</code>. وجرّب <code>tracert 192.168.20.10</code>: يظهر الراوتر كخطوة أولى.</li>
+  </ol>
+  <div class="tbl"><table class="cmp">
+    <tr><th>المشكلة</th><th>الحل</th></tr>
+    <tr><td>الـ ping إلى الطابق الآخر لا يعمل، لكن إلى الـ Gateway يعمل</td><td>تحقق من الـ Gateway في الحاسوب الآخر (الرد يحتاج طريق العودة).</td></tr>
+    <tr><td><bdi>administratively down</bdi></td><td>نسيت <code>no shutdown</code> على الواجهة.</td></tr>
+    <tr><td>أول ping يضيع (<bdi>.!!!!</bdi>)</td><td>طبيعي: ARP يبحث أولاً عن عنوان MAC.</td></tr>
+    <tr><td><bdi>% Invalid input</bdi></td><td>انظر إلى الـ Prompt: أنت في الوضع الخطأ.</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="l5"></button>
+</section>
+
+<!-- ================= L6: Zusammenfassung ================= -->
+<section id="l6">
+  <h2><span class="n">★</span>الملخص الأخير<bdi>Die letzten 10 Minuten</bdi></h2>
+  <div class="tbl"><table class="voc">
+    <tr><td>Vermittlungsschicht (L3)</td><td>عناوين IP، حزم، راوتر. 4 مهام: عنونة، تغليف، توجيه، فك التغليف.</td></tr>
+    <tr><td>verbindungslos · Best Effort · medienunabhängig</td><td>خصائص IP الثلاث. ليس موثوقاً (هذا TCP).</td></tr>
+    <tr><td>TTL / Hop Limit</td><td>ينقص 1 عند كل راوتر. عند 0 ← يُرمى + ICMP Time Exceeded.</td></tr>
+    <tr><td>Protokoll / Next Header</td><td>ما في الداخل: 6 TCP، 17 UDP، 1 ICMP.</td></tr>
+    <tr><td>DS / Traffic Class</td><td>الأولوية QoS.</td></tr>
+    <tr><td>IPv4-Header ≥ 20 Byte · IPv6-Header 40 Byte</td><td>حجم الرأس.</td></tr>
+    <tr><td>Standardgateway</td><td>واجهة الراوتر في نفس الشبكة. بدونه: محلي فقط.</td></tr>
+    <tr><td>127.0.0.1</td><td>Loopback: الجهاز نفسه.</td></tr>
+    <tr><td>C · L · S · S* · O · D</td><td>متصل مباشرة · عنوان الواجهة · ثابت · افتراضي · OSPF · EIGRP.</td></tr>
+    <tr><td>statisch / dynamisch</td><td>يدوي ولا يتكيف / تلقائي ويتكيف.</td></tr>
+    <tr><td>ARP</td><td>IPv4 ← MAC. الطلب Broadcast، الرد Unicast.</td></tr>
+    <tr><td>Ziel in anderem Netz</td><td>MAC الهدف = MAC الـ Gateway. IP الهدف = الجهاز النهائي.</td></tr>
+    <tr><td>arp -a · show ip arp</td><td>جدول ARP في ويندوز · في سيسكو.</td></tr>
+    <tr><td>ARP-Spoofing</td><td>رد مزيّف ← Man-in-the-Middle.</td></tr>
+    <tr><td>ND: NS/NA · RS/RA</td><td>IPv6 بدل ARP: جهاز↔جهاز · جهاز↔راوتر (ICMPv6).</td></tr>
+    <tr><td>no shutdown</td><td>واجهات الراوتر مطفأة في البداية.</td></tr>
+    <tr><td>ip default-gateway</td><td>على الـ Switch، للإدارة عن بُعد.</td></tr>
+    <tr><td>show ip interface brief · show ip route</td><td>الحالة والعناوين · جدول التوجيه.</td></tr>
+  </table></div>
+  <button class="done-btn" data-id="l6"></button>
+</section>
+
+<!-- ================= SIMULATION ================= -->
+<section id="sim">
+  <h2><span class="n">⏱</span>محاكاة الامتحان<bdi>Prüfungssimulation Module 8–10</bdi></h2>
+  <p>ابدأ <b>مع الترجمة</b> للتعلّم. قبل الامتحان بأسبوع: بدون ترجمة، حتى تنجح مرتين متتاليتين بـ 70% أو أكثر.</p>
+  <div id="exam"></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="test">
+  <h2><span class="n">?</span>تمرين: كل الأسئلة مع الشرح<bdi>Übungsfragen Module 8–10</bdi></h2>
+  <p>الترجمة العربية ظاهرة <b>قبل</b> أن تجيب، تحت كل سؤال وكل جواب. بعد كل جواب ترى الحل والشرح فوراً. عندما تصبح أقوى، اضغط «إخفاء الترجمة» في الأعلى لتتدرّب على الألمانية وحدها، كما في الامتحان.</p>
+  <div id="quiz"></div>
+</section>
+
+<!-- ================= KARTEN ================= -->
+<section id="karten">
+  <h2><span class="n">▣</span>بطاقات المفردات<bdi>Karteikarten Module 8–10</bdi></h2>
+  <p>ترى الكلمة الألمانية. قل معناها، ثم اقلب البطاقة. 5 دقائق كل يوم تكفي.</p>
+  <div id="cards"></div>
+</section>
+
+<footer>
+  المصادر: دورة NetAcad «CCNA: Einführung in Netzwerke» (ITNv7.02، الوحدات 8–10، العناوين العربية من NetAcad)، وصفحة LF 3 في Moodle (Klausur 1: LS 3.1–3.3، الوحدات 1–10). عناوين IP في التمرين أمثلة.
+</footer>
+</main>
+
+<script src="study.js"></script>
+<script>
+var QUESTIONS = [
+/* ---------- Modul 8: Vermittlungsschicht ---------- */
+{tag:"M8", de:"Welche vier grundlegenden Aufgaben hat die Vermittlungsschicht?", ar:"ما المهام الأساسية الأربع لطبقة الشبكة؟",
+ o:["Adressierung, Kapselung, Routing, Entkapselung","Codierung, Signalisierung, Kapselung, Fehlererkennung","Segmentierung, Flusskontrolle, Adressierung, Routing","Verschlüsselung, Komprimierung, Routing, Switching"],
+ oar:["العنونة، التغليف، التوجيه، فك التغليف","الترميز، الإشارات، التغليف، اكتشاف الأخطاء","التقسيم، التحكم بالتدفق، العنونة، التوجيه","التشفير، الضغط، التوجيه، التبديل"], c:0, why:"الترميز والإشارات = الطبقة 1. التقسيم والتحكم بالتدفق = الطبقة 4."},
+{tag:"M8", de:"Welche drei Eigenschaften hat das IP-Protokoll?", ar:"ما الخصائص الثلاث لبروتوكول IP؟",
+ o:["verbindungslos","Best Effort (unzuverlässig)","medienunabhängig","verbindungsorientiert","zuverlässig mit Bestätigung","nur für Kupferkabel"],
+ oar:["بدون اتصال مسبق","أفضل جهد (بدون ضمان)","مستقل عن الوسط","يتصل أولاً","موثوق مع تأكيد","للنحاس فقط"], c:[0,1,2], why:"الاتصال المسبق والموثوقية = TCP، وليس IP."},
+{tag:"M8", de:"Was bedeutet „verbindungslos“ bei IP?", ar:"ماذا يعني «بدون اتصال» في IP؟",
+ o:["Vor dem Senden wird keine Verbindung zum Ziel aufgebaut.","Die Daten werden ohne Kabel übertragen.","Pakete werden immer zweimal gesendet.","Es gibt keine IP-Adressen."], oar:["لا يُبنى اتصال مع الهدف قبل الإرسال","البيانات تُنقل بدون كابل","الحزم تُرسل مرتين دائماً","لا توجد عناوين IP"], c:0, why:"مثل الرسالة في صندوق البريد: ترسلها بدون مكالمة مسبقة."},
+{tag:"M8", de:"Was bedeutet „Best Effort“ bei IP?", ar:"ماذا يعني «Best Effort» في IP؟",
+ o:["IP garantiert nicht, dass ein Paket ankommt.","IP wählt immer den schnellsten Weg.","IP verschlüsselt jedes Paket.","IP sendet verlorene Pakete automatisch neu."], oar:["IP لا يضمن وصول الحزمة","IP يختار دائماً أسرع طريق","IP يشفّر كل حزمة","IP يعيد إرسال الحزم الضائعة تلقائياً"], c:0, why:"إعادة الإرسال عمل TCP في الطبقة 4."},
+{tag:"M8", de:"Was bedeutet „medienunabhängig“ bei IP?", ar:"ماذا يعني «مستقل عن الوسط» في IP؟",
+ o:["IP funktioniert über Kupfer, Glasfaser und Funk.","IP funktioniert nur im LAN.","IP braucht keine Netzwerkkarte.","IP kann keine Videos übertragen."], oar:["يعمل فوق النحاس والألياف واللاسلكي","يعمل فقط في الشبكة المحلية","لا يحتاج بطاقة شبكة","لا ينقل الفيديو"], c:0, why:"IP لا يهتم بنوع الوسط؛ هذا عمل الطبقتين 1 و 2."},
+{tag:"M8", de:"Wie heißt die PDU der Vermittlungsschicht?", ar:"ما اسم وحدة البيانات في طبقة الشبكة؟", o:["Paket","Frame","Segment","Bit"], oar:["حزمة","إطار","مقطع","بت"], c:0, why:"الطبقة 4 = Segment، الطبقة 3 = Paket، الطبقة 2 = Frame، الطبقة 1 = Bits."},
+{tag:"M8", de:"Welches Feld im IPv4-Header verhindert, dass ein Paket endlos im Netz kreist?", ar:"أي حقل في رأس IPv4 يمنع الحزمة من الدوران إلى الأبد؟", o:["TTL (Time to Live)","Protokoll","DS","Header-Prüfsumme"], c:0, why:"كل راوتر ينقص TTL بـ 1. عند 0 تُرمى الحزمة."},
+{tag:"M8", de:"Was macht ein Router, wenn der TTL-Wert eines Pakets 0 erreicht?", ar:"ماذا يفعل الراوتر عندما تصل قيمة TTL إلى 0؟",
+ o:["Er verwirft das Paket und sendet eine ICMP-Nachricht „Time Exceeded“ an den Absender.","Er setzt den TTL wieder auf 64.","Er sendet das Paket als Broadcast.","Er speichert das Paket in der ARP-Tabelle."], oar:["يرمي الحزمة ويرسل رسالة ICMP «انتهى الوقت» للمرسل","يعيد TTL إلى 64","يرسل الحزمة كبث عام","يحفظ الحزمة في جدول ARP"], c:0, why:"لهذا يعمل الأمر tracert: يرسل حزماً بـ TTL = 1، 2، 3 …"},
+{tag:"M8", de:"Um wie viel verringert jeder Router den TTL-Wert?", ar:"بكم ينقص كل راوتر قيمة TTL؟", o:["um 1","um 2","um 10","gar nicht"], c:0, why:"ينقص 1 عند كل راوتر (Hop)."},
+{tag:"M8", de:"Welches Feld im IPv4-Header gibt an, welches Protokoll der nächsten Schicht im Paket steckt (z. B. TCP oder UDP)?", ar:"أي حقل يحدد بروتوكول الطبقة التالية داخل الحزمة؟", o:["Protokoll","TTL","Version","DS"], c:0, why:"6 = TCP، 17 = UDP، 1 = ICMP. في IPv6 اسمه Next Header."},
+{tag:"M8", de:"Welcher Wert im Protokollfeld steht für TCP?", ar:"أي قيمة في حقل البروتوكول تعني TCP؟", o:["6","17","1","4"], c:0, why:"6 = TCP، 17 = UDP، 1 = ICMP."},
+{tag:"M8", de:"Welches Feld im IPv4-Header wird für QoS (Priorität) verwendet?", ar:"أي حقل يُستعمل للأولوية QoS؟", o:["DS (Differentiated Services)","TTL","Header-Prüfsumme","Ziel-IP-Adresse"], c:0, why:"في IPv6 يقابله Traffic Class."},
+{tag:"M8", de:"Wie lang ist eine IPv4-Quelladresse im Header?", ar:"كم طول عنوان المصدر IPv4 في الرأس؟", o:["32 Bit","48 Bit","64 Bit","128 Bit"], c:0, why:"IPv4 = 32 بت. IPv6 = 128 بت. MAC = 48 بت."},
+{tag:"M8", de:"Welches IPv6-Feld entspricht dem TTL-Feld von IPv4?", ar:"أي حقل في IPv6 يقابل TTL في IPv4؟", o:["Hop Limit","Flow Label","Next Header","Traffic Class"], c:0, why:"Hop Limit = TTL. Next Header = Protokoll. Traffic Class = DS."},
+{tag:"M8", de:"Welches IPv6-Feld entspricht dem Protokollfeld von IPv4?", ar:"أي حقل في IPv6 يقابل حقل البروتوكول في IPv4؟", o:["Next Header","Hop Limit","Payload Length","Flow Label"], c:0, why:"Next Header يقول ماذا يوجد في الداخل."},
+{tag:"M8", de:"Welches IPv6-Feld markiert Pakete, die zum selben Datenfluss gehören?", ar:"أي حقل في IPv6 يعلّم الحزم التي تنتمي لنفس التدفق؟", o:["Flow Label","Traffic Class","Hop Limit","Version"], c:0, why:"Flow Label = علامة التدفق."},
+{tag:"M8", de:"Wie groß ist der IPv6-Basis-Header?", ar:"ما حجم رأس IPv6 الأساسي؟", o:["40 Byte (fest)","20 Byte","64 Byte","variabel bis 60 Byte"], c:0, why:"رأس IPv6 ثابت 40 بايت. رأس IPv4 = 20 بايت على الأقل."},
+{tag:"M8", de:"Welche zwei Probleme von IPv4 löst IPv6?", ar:"ما المشكلتان في IPv4 اللتان يحلهما IPv6؟",
+ o:["Knappheit der IPv4-Adressen","Fehlende Ende-zu-Ende-Verbindung durch NAT","Zu viele Kollisionen im Halbduplex","Zu kurze Kupferkabel","Fehlende MAC-Adressen"], oar:["نقص عناوين IPv4","غياب الاتصال المباشر بسبب NAT","تصادمات كثيرة","كابلات نحاس قصيرة","غياب عناوين MAC"], c:[0,1], why:"IPv6: عناوين كثيرة جداً ولا حاجة لـ NAT."},
+{tag:"M8", de:"Welcher Wert steht im Versionsfeld eines IPv6-Pakets (binär)?", ar:"ما القيمة الثنائية في حقل Version لحزمة IPv6؟", o:["0110","0100","1000","0001"], c:0, why:"6 = 0110. و 4 = 0100."},
+{tag:"M8", de:"Ein IPv4-Paket ist größer als die MTU des nächsten Links. Was kann der Router tun?", ar:"حزمة IPv4 أكبر من MTU للوصلة التالية. ماذا يستطيع الراوتر أن يفعل؟", o:["Er fragmentiert das Paket in kleinere Teile.","Er ändert die Ziel-IP-Adresse.","Er verwandelt das Paket in einen Broadcast.","Er erhöht die MTU."], oar:["يجزّئ الحزمة إلى أجزاء أصغر","يغيّر IP الهدف","يحوّل الحزمة لبث عام","يزيد MTU"], c:0, why:"Fragmentierung في IPv4. في IPv6 الراوترات لا تجزّئ."},
+{tag:"M8", de:"Ein Host will Daten an ein Gerät in einem anderen Netz senden. Wohin schickt er das Paket?", ar:"جهاز يريد إرسال بيانات إلى جهاز في شبكة أخرى. إلى أين يرسل الحزمة؟", o:["an das Standardgateway","direkt an das Zielgerät","an den DNS-Server","an alle Geräte (Broadcast)"], oar:["إلى العبّارة الافتراضية","مباشرة للهدف","إلى خادم DNS","إلى كل الأجهزة"], c:0, why:"Remote ← Gateway. Lokal ← مباشرة."},
+{tag:"M8", de:"Was ist das Standardgateway eines PCs?", ar:"ما هي العبّارة الافتراضية للحاسوب؟", o:["die IP-Adresse der Router-Schnittstelle im selben lokalen Netz","die IP-Adresse des DNS-Servers","die MAC-Adresse des Switches","die öffentliche IP-Adresse im Internet"], oar:["عنوان IP لواجهة الراوتر في نفس الشبكة المحلية","عنوان خادم DNS","عنوان MAC للـ Switch","عنوان IP عام في الإنترنت"], c:0, why:"يجب أن يكون في نفس الشبكة مثل الحاسوب."},
+{tag:"M8", de:"Ein Host hat kein Standardgateway. Was ist die Folge?", ar:"جهاز ليس له عبّارة افتراضية. ما النتيجة؟", o:["Er kann nur mit Geräten im eigenen Netz kommunizieren.","Er kann gar nicht kommunizieren.","Er kann nur ins Internet, aber nicht ins LAN.","Er bekommt automatisch eine neue IP-Adresse."], oar:["يتواصل فقط مع أجهزة شبكته","لا يستطيع التواصل أبداً","الإنترنت فقط بدون الشبكة المحلية","يحصل تلقائياً على عنوان جديد"], c:0, why:"المحلي يعمل، البعيد لا."},
+{tag:"M8", de:"Welche Adresse ist die IPv4-Loopback-Adresse?", ar:"ما عنوان Loopback في IPv4؟", o:["127.0.0.1","192.168.0.1","255.255.255.255","0.0.0.0"], c:0, why:"127.0.0.1 = الجهاز نفسه."},
+{tag:"M8", de:"Mit welchem Befehl zeigt man unter Windows die Routingtabelle des PCs an?", ar:"بأي أمر نعرض جدول التوجيه في ويندوز؟", o:["route print","show ip route","arp -a","ipconfig /release"], c:0, why:"route print أو netstat -r. show ip route = راوتر سيسكو."},
+{tag:"M8", de:"Wonach entscheidet ein Router, wohin er ein Paket weiterleitet?", ar:"على أي أساس يقرر الراوتر أين يرسل الحزمة؟", o:["nach der Ziel-IP-Adresse und seiner Routingtabelle","nach der Quell-MAC-Adresse","nach der Ziel-MAC-Adresse","nach der Portnummer"], oar:["حسب IP الهدف وجدول التوجيه","حسب MAC المرسل","حسب MAC الهدف","حسب رقم المنفذ"], c:0, why:"الراوتر = الطبقة 3 = IP. الـ Switch = MAC."},
+{tag:"M8", de:"Was bedeutet der Code „C“ in der Ausgabe von show ip route?", ar:"ماذا يعني الرمز C في show ip route؟", o:["direkt verbundenes Netz","statische Route","von OSPF gelernt","Standardroute"], oar:["شبكة متصلة مباشرة","طريق ثابت","تعلّمه من OSPF","طريق افتراضي"], c:0, why:"C = connected."},
+{tag:"M8", de:"Was bedeutet der Code „L“ in der Routingtabelle?", ar:"ماذا يعني الرمز L في جدول التوجيه؟", o:["die IP-Adresse der eigenen Router-Schnittstelle (/32)","eine Route über ein langsames Netz","eine von RIP gelernte Route","ein Netz ohne Verbindung"], oar:["عنوان واجهة الراوتر نفسه (/32)","طريق عبر شبكة بطيئة","طريق من RIP","شبكة بدون اتصال"], c:0, why:"L = local."},
+{tag:"M8", de:"Was ist eine Standardroute (Default Route)?", ar:"ما هو الطريق الافتراضي؟", o:["0.0.0.0/0 – sie wird genutzt, wenn keine genauere Route passt.","eine Route nur für Broadcasts","die Route zum DNS-Server","die schnellste Route im Netz"], oar:["0.0.0.0/0 – تُستعمل إذا لم يطابق طريق أدق","طريق للبث العام فقط","طريق خادم DNS","أسرع طريق"], c:0, why:"في الجدول: S* و «Gateway of last resort»."},
+{tag:"M8", de:"Welche zwei Einträge erscheinen automatisch in der Routingtabelle, wenn eine Router-Schnittstelle eine IP-Adresse hat und aktiv ist?", ar:"ما المدخلان اللذان يظهران تلقائياً عندما تكون الواجهة نشطة ولها عنوان؟",
+ o:["C (direkt verbunden)","L (lokal)","S (statisch)","O (OSPF)","S* (Standardroute)"], c:[0,1], why:"C للشبكة و L لعنوان الواجهة. الباقي يحتاج ضبطاً أو بروتوكولاً."},
+{tag:"M8", de:"Was ist ein Vorteil von statischem Routing?", ar:"ما ميزة التوجيه الثابت؟", o:["Es belastet den Router kaum und ist einfach für kleine Netze.","Es passt sich automatisch an Änderungen an.","Es findet selbst neue Netze.","Es braucht keine Konfiguration."], oar:["حمل قليل وبسيط للشبكات الصغيرة","يتكيّف تلقائياً","يجد شبكات جديدة وحده","لا يحتاج ضبطاً"], c:0, why:"التكيّف التلقائي ميزة التوجيه الديناميكي."},
+{tag:"M8", de:"Was ist ein Vorteil von dynamischem Routing?", ar:"ما ميزة التوجيه الديناميكي؟", o:["Es passt sich automatisch an Änderungen im Netz an.","Es braucht keinen Router.","Es ist immer sicherer als statisches Routing.","Es braucht keine Rechenleistung."], oar:["يتكيّف تلقائياً مع تغيّرات الشبكة","لا يحتاج راوتر","دائماً أكثر أماناً","لا يحتاج قوة حساب"], c:0, why:"OSPF و EIGRP يجدان طريقاً بديلاً وحدهما."},
+{tag:"M8", de:"Welche zwei sind dynamische Routingprotokolle?", ar:"ما بروتوكولا التوجيه الديناميكي؟", o:["OSPF","EIGRP","ARP","DHCP","HTTP"], c:[0,1], why:"ARP = تحويل العناوين، DHCP = توزيع العناوين، HTTP = الويب."},
+
+/* ---------- Modul 9: Adressauflösung ---------- */
+{tag:"M9", de:"Welches Protokoll ermittelt zu einer bekannten IPv4-Adresse die MAC-Adresse?", ar:"أي بروتوكول يجد عنوان MAC لعنوان IPv4 معروف؟", o:["ARP","DNS","DHCP","ICMP"], c:0, why:"DNS = اسم ← IP. ARP = IP ← MAC."},
+{tag:"M9", de:"Wie wird ein ARP-Request gesendet?", ar:"كيف يُرسَل طلب ARP؟", o:["als Broadcast an alle Geräte im LAN","als Unicast an den Router","als Multicast an alle Router","gar nicht, nur die Antwort wird gesendet"], oar:["بث عام لكل الأجهزة","مباشرة للراوتر","لمجموعة الراوترات","لا يُرسل"], c:0, why:"الطلب Broadcast لأن السائل لا يعرف MAC بعد."},
+{tag:"M9", de:"Wie wird ein ARP-Reply gesendet?", ar:"كيف يُرسَل رد ARP؟", o:["als Unicast an den Absender des Requests","als Broadcast","als Multicast","über den DNS-Server"], c:0, why:"الرد مباشرة للسائل، لأن صاحبه يعرف MAC السائل من الطلب."},
+{tag:"M9", de:"Welche Ziel-MAC-Adresse hat ein ARP-Request?", ar:"ما عنوان MAC الهدف في طلب ARP؟", o:["FF-FF-FF-FF-FF-FF","00-00-00-00-00-00","01-00-5E-00-00-01","die MAC-Adresse des Routers"], c:0, keep:true, why:"Broadcast = كل البتات 1."},
+{tag:"M9", de:"PC1 will ein Paket an einen Server in einem anderen Netz senden. Für welche IP-Adresse sucht PC1 per ARP die MAC-Adresse?", ar:"PC1 يريد إرسال حزمة لخادم في شبكة أخرى. لأي عنوان IP يبحث عن MAC بـ ARP؟",
+ o:["für die IP-Adresse des Standardgateways","für die IP-Adresse des Servers","für die IP-Adresse des DNS-Servers","für 255.255.255.255"], oar:["لعنوان العبّارة الافتراضية","لعنوان الخادم","لعنوان DNS","لـ 255.255.255.255"], c:0, why:"الإطار يذهب أولاً إلى الراوتر، فنحتاج MAC الراوتر."},
+{tag:"M9", de:"Ein PC sendet an einen Server in einem anderen Netz. Welche Ziel-MAC-Adresse steht im Frame, den der PC verschickt?", ar:"حاسوب يرسل لخادم في شبكة أخرى. ما MAC الهدف في الإطار الذي يرسله الحاسوب؟",
+ o:["die MAC-Adresse des Standardgateways","die MAC-Adresse des Servers","FF-FF-FF-FF-FF-FF","die MAC-Adresse des Switches"], oar:["MAC العبّارة الافتراضية","MAC الخادم","بث عام","MAC الـ Switch"], c:0, why:"MAC تتغير عند كل راوتر؛ الخطوة الأولى إلى الـ Gateway."},
+{tag:"M9", de:"Ein PC sendet an einen Server in einem anderen Netz. Welche Ziel-IP-Adresse steht im Paket?", ar:"حاسوب يرسل لخادم في شبكة أخرى. ما IP الهدف في الحزمة؟",
+ o:["die IP-Adresse des Servers","die IP-Adresse des Standardgateways","die IP-Adresse des Switches","127.0.0.1"], oar:["عنوان الخادم","عنوان العبّارة","عنوان الـ Switch","Loopback"], c:0, why:"IP الهدف لا يتغير من البداية إلى النهاية."},
+{tag:"M9", de:"Welche Adresse ändert sich an jedem Router auf dem Weg: die MAC-Adressen oder die IP-Adressen?", ar:"أي العناوين يتغير عند كل راوتر في الطريق: MAC أم IP؟", o:["die MAC-Adressen","die IP-Adressen","beide","keine"], c:0, why:"MAC من محطة لمحطة. IP من طرف لطرف."},
+{tag:"M9", de:"Was macht ein Gerät mit einem ARP-Request, dessen gesuchte IP-Adresse nicht seine eigene ist?", ar:"ماذا يفعل جهاز بطلب ARP يبحث عن عنوان IP ليس له؟", o:["Es ignoriert (verwirft) den Request.","Es antwortet mit seiner MAC-Adresse.","Es leitet ihn ins Internet weiter.","Es löscht seine ARP-Tabelle."], oar:["يتجاهله (يرميه)","يرد بعنوان MAC الخاص به","يرسله للإنترنت","يحذف جدول ARP"], c:0, why:"فقط صاحب العنوان يرد."},
+{tag:"M9", de:"Mit welchem Befehl zeigt man unter Windows die ARP-Tabelle an?", ar:"بأي أمر نعرض جدول ARP في ويندوز؟", o:["arp -a","show ip arp","ipconfig /all","route print"], c:0, why:"show ip arp = على راوتر سيسكو."},
+{tag:"M9", de:"Mit welchem Befehl zeigt ein Cisco-Router seine ARP-Tabelle an?", ar:"بأي أمر يعرض راوتر سيسكو جدول ARP؟", o:["show ip arp","arp -a","show mac address-table","show ip route"], c:0, why:"show mac address-table = جدول MAC في الـ Switch (شيء آخر)."},
+{tag:"M9", de:"Wo speichert ein Host die Zuordnungen von IPv4- zu MAC-Adressen?", ar:"أين يحفظ الجهاز روابط IPv4 ↔ MAC؟", o:["im ARP-Cache (ARP-Tabelle) im RAM","in der MAC-Adresstabelle des Switches","in der Routingtabelle","auf dem DNS-Server"], c:0, why:"جدول ARP في ذاكرة الجهاز، ومدخلاته تُحذف بعد فترة."},
+{tag:"M9", de:"Welche zwei Probleme kann ARP verursachen?", ar:"ما المشكلتان اللتان قد يسببهما ARP؟",
+ o:["Viele Broadcasts belasten das Netz.","ARP-Spoofing: Ein Angreifer schickt gefälschte Antworten.","Kollisionen im Vollduplex","Zu lange Glasfaserkabel","Falsche Subnetzmasken"], oar:["بث كثير يثقل الشبكة","انتحال ARP: مهاجم يرسل ردوداً مزيّفة","تصادمات في الثنائي الكامل","ألياف طويلة جداً","أقنعة خاطئة"], c:[0,1], why:"Broadcasts + Spoofing (Poisoning)."},
+{tag:"M9", de:"Ein Angreifer sendet gefälschte ARP-Antworten und gibt sich als Standardgateway aus. Wie heißt dieser Angriff?", ar:"مهاجم يرسل ردود ARP مزيّفة ويدّعي أنه العبّارة. ما اسم الهجوم؟", o:["ARP-Spoofing (ARP-Poisoning)","Phishing","Brute-Force","Flooding"], c:0, why:"بعده تمرّ البيانات عبر المهاجم = Man-in-the-Middle."},
+{tag:"M9", de:"Welchen EtherType hat ein ARP-Frame?", ar:"ما قيمة EtherType لإطار ARP؟", o:["0x0806","0x0800","0x86DD","0x8100"], c:0, why:"0x0800 = IPv4، 0x86DD = IPv6، 0x0806 = ARP."},
+{tag:"M9", de:"Welches Verfahren verwendet IPv6 statt ARP?", ar:"ماذا يستعمل IPv6 بدل ARP؟", o:["Neighbor Discovery (ND) mit ICMPv6","DHCPv6","DNS","NAT64"], c:0, why:"ND = اكتشاف الجوار."},
+{tag:"M9", de:"Welche zwei ICMPv6-Nachrichten werden bei IPv6 für die Adressauflösung zwischen zwei Geräten verwendet?", ar:"ما رسالتا ICMPv6 لتحويل العنوان بين جهازين؟", o:["Neighbor Solicitation (NS)","Neighbor Advertisement (NA)","Router Solicitation (RS)","Router Advertisement (RA)","Echo Request"], c:[0,1], why:"NS/NA = جهاز ↔ جهاز (مثل ARP). RS/RA = مع الراوتر."},
+{tag:"M9", de:"Welche ICMPv6-Nachricht sendet ein Router, um sich bekannt zu machen und das Präfix mitzuteilen?", ar:"أي رسالة ICMPv6 يرسلها الراوتر ليعلن نفسه ويعطي البادئة؟", o:["Router Advertisement (RA)","Router Solicitation (RS)","Neighbor Solicitation (NS)","Redirect"], c:0, why:"RS = الجهاز يسأل. RA = الراوتر يعلن."},
+{tag:"M9", de:"An welche Adresse wird eine Neighbor Solicitation für die Adressauflösung gesendet?", ar:"إلى أي عنوان تُرسل رسالة NS لتحويل العنوان؟", o:["an eine Solicited-Node-Multicast-Adresse","an FF-FF-FF-FF-FF-FF (Broadcast)","an 127.0.0.1","an den DNS-Server"], c:0, why:"IPv6 لا يستعمل Broadcast."},
+{tag:"M9", de:"Wahr oder falsch: IPv6 verwendet Broadcasts für die Adressauflösung.", ar:"صحيح أم خطأ: IPv6 يستعمل البث العام لتحويل العناوين.", o:["Wahr","Falsch"], oar:["صحيح","خطأ"], c:1, keep:true, why:"خطأ: IPv6 ليس فيه Broadcast؛ يستعمل Multicast."},
+
+/* ---------- Modul 10: Router-Konfiguration ---------- */
+{tag:"M10", de:"In welchem Zustand sind die Schnittstellen eines Cisco-Routers standardmäßig?", ar:"ما حالة واجهات راوتر سيسكو افتراضياً؟", o:["administrativ deaktiviert (shutdown)","aktiv mit IP-Adresse","aktiv ohne IP-Adresse","im Halbduplex-Modus"], oar:["مطفأة إدارياً","نشطة مع عنوان","نشطة بدون عنوان","نصف ثنائي"], c:0, why:"لذلك نحتاج no shutdown. منافذ الـ Switch بالعكس: نشطة."},
+{tag:"M10", de:"Mit welchem Befehl aktiviert man eine Router-Schnittstelle?", ar:"بأي أمر نشغّل واجهة الراوتر؟", o:["no shutdown","enable","interface up","ip routing"], c:0, keep:true, why:"no shutdown في وضع (config-if)."},
+{tag:"M10", de:"Mit welchen Befehlen gibt man der Schnittstelle G0/0/0 die IPv4-Adresse 192.168.10.1/24?", ar:"بأي أوامر نعطي الواجهة G0/0/0 العنوان 192.168.10.1/24؟",
+ o:["interface g0/0/0 → ip address 192.168.10.1 255.255.255.0","ip address g0/0/0 192.168.10.1/24","interface vlan 1 → ip address 192.168.10.1 255.255.255.0","ip default-gateway 192.168.10.1"], c:0, keep:true, why:"أولاً ندخل الواجهة، ثم ip address مع القناع الكامل."},
+{tag:"M10", de:"Welcher Befehl gibt einer Router-Schnittstelle die IPv6-Adresse 2001:db8:acad:10::1/64?", ar:"أي أمر يعطي الواجهة عنوان IPv6 هذا؟", o:["ipv6 address 2001:db8:acad:10::1/64","ip address 2001:db8:acad:10::1/64","ipv6 enable 2001:db8:acad:10::1","ipv6 route 2001:db8:acad:10::1/64"], c:0, keep:true, why:"لـ IPv6: ipv6 address مع البادئة /64."},
+{tag:"M10", de:"Wozu dient der Befehl „description“ auf einer Schnittstelle?", ar:"ما فائدة الأمر description على الواجهة؟", o:["Er beschreibt, wofür die Schnittstelle ist (Dokumentation).","Er schaltet die Schnittstelle ein.","Er setzt das Passwort.","Er zeigt die Routingtabelle."], oar:["يكتب وصفاً لوظيفة الواجهة (توثيق)","يشغّل الواجهة","يضع كلمة السر","يعرض جدول التوجيه"], c:0, why:"مفيد للتوثيق، لا يغيّر عمل الواجهة."},
+{tag:"M10", de:"Welcher Befehl zeigt kurz alle Schnittstellen mit IPv4-Adresse und Status?", ar:"أي أمر يعرض باختصار كل الواجهات مع IPv4 والحالة؟", o:["show ip interface brief","show running-config","show ip route","show version"], c:0, why:"لـ IPv6: show ipv6 interface brief."},
+{tag:"M10", de:"In show ip interface brief steht bei G0/0/1 „administratively down“. Was ist die Ursache?", ar:"في المخرجات مكتوب administratively down على G0/0/1. ما السبب؟", o:["Die Schnittstelle wurde nicht mit „no shutdown“ aktiviert.","Das Kabel ist defekt.","Die IP-Adresse ist doppelt vergeben.","Der Switch ist ausgeschaltet."], oar:["الواجهة لم تُشغّل بـ no shutdown","الكابل معطوب","عنوان IP مكرر","الـ Switch مطفأ"], c:0, why:"administratively = بقرار المسؤول (shutdown)."},
+{tag:"M10", de:"Welcher Befehl speichert die aktuelle Router-Konfiguration dauerhaft?", ar:"أي أمر يحفظ إعدادات الراوتر بشكل دائم؟", o:["copy running-config startup-config","save config","write running-config ram","show startup-config"], c:0, why:"من RAM إلى NVRAM."},
+{tag:"M10", de:"Welcher Befehl konfiguriert ein verschlüsseltes Passwort für den privilegierten EXEC-Modus?", ar:"أي أمر يضع كلمة سر مشفّرة للوضع المميز #؟", o:["enable secret","enable password","password secret","service password-encryption"], c:0, why:"enable secret مشفّر بقوة. service password-encryption يشفّر الكلمات الأخرى بشكل بسيط."},
+{tag:"M10", de:"Welche Befehle schützen den Fernzugriff per Telnet/SSH mit einem Passwort?", ar:"أي أوامر تحمي الدخول عن بُعد بكلمة سر؟", o:["line vty 0 4 → password … → login","line console 0 → password … → login","enable secret …","banner motd …"], c:0, keep:true, why:"VTY = الخطوط الافتراضية للدخول عن بُعد. Console = الكابل المباشر."},
+{tag:"M10", de:"Mit welchem Befehl gibt man einem Switch ein Standardgateway?", ar:"بأي أمر نعطي الـ Switch عبّارة افتراضية؟", o:["ip default-gateway 192.168.10.1","ip route 0.0.0.0 0.0.0.0 192.168.10.1","default-gateway ip 192.168.10.1","gateway 192.168.10.1"], c:0, keep:true, why:"في الوضع العام Switch(config)#."},
+{tag:"M10", de:"Warum braucht ein Switch ein Standardgateway?", ar:"لماذا يحتاج الـ Switch عبّارة افتراضية؟", o:["Damit er aus anderen Netzen verwaltet werden kann (z. B. per SSH).","Damit er Frames weiterleiten kann.","Damit er MAC-Adressen lernen kann.","Damit die PCs ins Internet kommen."], oar:["لكي يُدار من شبكات أخرى (SSH)","لكي يمرّر الإطارات","لكي يتعلم عناوين MAC","لكي تصل الحواسيب للإنترنت"], c:0, why:"تمرير الإطارات لا يحتاج Gateway. الـ Gateway فقط لحركة الـ Switch نفسه (الإدارة)."},
+{tag:"M10", de:"In welchem Modus gibt man „ip default-gateway“ auf einem Switch ein?", ar:"في أي وضع نكتب ip default-gateway على الـ Switch؟", o:["globaler Konfigurationsmodus (Switch(config)#)","Schnittstellenmodus (config-if)","privilegierter EXEC-Modus (Switch#)","Line-Modus (config-line)"], c:0, why:"إعداد للجهاز كله ← الوضع العام."},
+{tag:"M10", de:"Ein PC kann Geräte im eigenen Netz anpingen, aber keine Geräte in anderen Netzen. Was ist die wahrscheinlichste Ursache?", ar:"حاسوب يعمل ping لشبكته فقط، لا للشبكات الأخرى. ما السبب الأرجح؟",
+ o:["Das Standardgateway fehlt oder ist falsch.","Das Netzwerkkabel ist defekt.","Die MAC-Adresse ist falsch.","Der DNS-Server fehlt."], oar:["العبّارة ناقصة أو خاطئة","الكابل معطوب","MAC خاطئ","DNS ناقص"], c:0, why:"الشبكة المحلية تعمل ← الكابل سليم. المشكلة في الخروج ← Gateway."},
+{tag:"M10", de:"Welche Adresse trägt man bei einem PC als Standardgateway ein?", ar:"أي عنوان نكتبه في الحاسوب كعبّارة افتراضية؟", o:["die IP-Adresse der Router-Schnittstelle im selben Netz wie der PC","die IP-Adresse des Switches","die IP-Adresse eines anderen PCs","die Broadcast-Adresse des Netzes"], c:0, why:"مثلاً PC 192.168.10.10 ← Gateway 192.168.10.1 (واجهة R1)."},
+{tag:"M10", de:"Welcher Befehl zeigt die IPv6-Routingtabelle eines Routers?", ar:"أي أمر يعرض جدول توجيه IPv6؟", o:["show ipv6 route","show ip route","show ipv6 interface brief","show route ipv6"], c:0, why:"show ip route = IPv4 فقط."},
+{tag:"M10", de:"Welches Kabel verbindet einen Switch mit einer Router-Schnittstelle (G0/0/0)?", ar:"أي كابل يوصل Switch بواجهة راوتر؟", o:["Straight-Through","Crossover","Konsolenkabel","Seriell (DCE)"], c:0, why:"أجهزة مختلفة ← مستقيم."},
+{tag:"M10", de:"Welcher Befehl verhindert, dass ein Router nach einem Tippfehler einen DNS-Server sucht und hängt?", ar:"أي أمر يمنع الراوتر من البحث عن DNS بعد خطأ كتابة؟", o:["no ip domain-lookup","no shutdown","ip domain-name","service password-encryption"], c:0, why:"نفس أمر الـ Switch من الوحدة 2."},
+{tag:"M10", de:"Mit welchem Windows-Befehl sieht man, über welche Router (Hops) ein Paket zum Ziel geht?", ar:"بأي أمر ويندوز نرى الراوترات التي تمر بها الحزمة؟", o:["tracert","ping","arp -a","ipconfig"], c:0, why:"tracert يستعمل TTL = 1، 2، 3 … ويعرض كل خطوة."},
+{tag:"M10", de:"Der erste Ping zu einem neuen Ziel geht verloren (.!!!!). Warum?", ar:"أول ping لهدف جديد يضيع (.!!!!). لماذا؟", o:["Zuerst muss per ARP die MAC-Adresse ermittelt werden.","Das Kabel ist locker.","Das Passwort ist falsch.","Der Router ist überlastet."], oar:["أولاً يجب إيجاد MAC بـ ARP","الكابل غير ثابت","كلمة السر خاطئة","الراوتر مثقل"], c:0, why:"طبيعي تماماً، ليس خطأ."}
+];
+
+var ORDER = { M8: 1, M9: 2, M10: 3 };
+Study.quiz("#quiz", QUESTIONS.slice().sort(function (a, b) { return ORDER[a.tag] - ORDER[b.tag]; }), { id: "netacad-m810" });
+Study.exam("#exam", QUESTIONS, { minutes: 22, count: 35, pass: 70, id: "netacad-m810-exam" });
+
+Study.cards("#cards", [
+{de:"die Vermittlungsschicht", ar:"طبقة الشبكة (الطبقة 3)", en:"network layer", ex:"Router arbeiten auf der Vermittlungsschicht."},
+{de:"das Paket", art:"die Pakete", ar:"الحزمة", en:"packet", ex:"Der Router leitet das Paket weiter."},
+{de:"der Router", ar:"الراوتر / الموجّه", en:"router", ex:"Der Router verbindet zwei Netze."},
+{de:"das Routing", ar:"التوجيه: اختيار الطريق", en:"routing", ex:"Routing passiert auf Schicht 3."},
+{de:"die Routingtabelle", ar:"جدول التوجيه", en:"routing table", ex:"show ip route zeigt die Routingtabelle."},
+{de:"das Standardgateway", ar:"العبّارة الافتراضية", en:"default gateway", ex:"Das Standardgateway ist 192.168.10.1."},
+{de:"die Standardroute", ar:"الطريق الافتراضي 0.0.0.0/0", en:"default route", ex:"Die Standardroute heißt S*."},
+{de:"direkt verbunden", ar:"متصل مباشرة (C)", en:"directly connected", ex:"Das Netz ist direkt verbunden."},
+{de:"das entfernte Netz", art:"Remote-Netz", ar:"شبكة بعيدة (أخرى)", en:"remote network", ex:"Für entfernte Netze braucht man das Gateway."},
+{de:"statisch", ar:"ثابت (يدوي)", en:"static", ex:"Eine statische Route wird von Hand eingetragen."},
+{de:"dynamisch", ar:"ديناميكي (تلقائي)", en:"dynamic", ex:"OSPF ist ein dynamisches Routingprotokoll."},
+{de:"verbindungslos", ar:"بدون اتصال مسبق", en:"connectionless", ex:"IP ist verbindungslos."},
+{de:"Best Effort", ar:"أفضل جهد (بدون ضمان)", en:"best effort", ex:"IP arbeitet nach dem Best-Effort-Prinzip."},
+{de:"medienunabhängig", ar:"مستقل عن الوسط", en:"media independent", ex:"IP ist medienunabhängig."},
+{de:"zuverlässig", ar:"موثوق", en:"reliable", ex:"TCP ist zuverlässig, IP nicht."},
+{de:"die Kapselung", ar:"التغليف", en:"encapsulation", ex:"Bei der Kapselung kommt der IP-Header dazu."},
+{de:"die Entkapselung", ar:"فك التغليف", en:"de-encapsulation", ex:"Beim Empfänger erfolgt die Entkapselung."},
+{de:"der Header", ar:"الرأس", en:"header", ex:"Der IPv4-Header hat mindestens 20 Byte."},
+{de:"die Lebensdauer (TTL)", ar:"عمر الحزمة TTL", en:"time to live", ex:"Jeder Router verringert den TTL um 1."},
+{de:"das Hop-Limit", ar:"حد القفزات (IPv6)", en:"hop limit", ex:"Hop Limit entspricht dem TTL."},
+{de:"verringern", ar:"ينقص / يقلل", en:"decrease", ex:"Der Router verringert den TTL."},
+{de:"verwerfen", ar:"يرمي / يحذف", en:"discard / drop", ex:"Bei TTL 0 wird das Paket verworfen."},
+{de:"die Fragmentierung", ar:"التجزئة", en:"fragmentation", ex:"IPv6-Router fragmentieren nicht."},
+{de:"die Adressauflösung", ar:"تحويل العنوان (IP ← MAC)", en:"address resolution", ex:"ARP dient der Adressauflösung."},
+{de:"die ARP-Tabelle", art:"ARP-Cache", ar:"جدول ARP", en:"ARP table / cache", ex:"arp -a zeigt die ARP-Tabelle."},
+{de:"die Anfrage", art:"der Request", ar:"الطلب", en:"request", ex:"Der ARP-Request ist ein Broadcast."},
+{de:"die Antwort", art:"der Reply", ar:"الرد", en:"reply", ex:"Die ARP-Antwort ist ein Unicast."},
+{de:"ermitteln", ar:"يجد / يحدد", en:"determine", ex:"ARP ermittelt die MAC-Adresse."},
+{de:"der Angreifer", ar:"المهاجم", en:"attacker", ex:"Der Angreifer fälscht ARP-Antworten."},
+{de:"gefälscht", ar:"مزيّف", en:"spoofed / fake", ex:"Eine gefälschte ARP-Antwort."},
+{de:"die Nachbarermittlung", ar:"اكتشاف الجوار (IPv6)", en:"neighbor discovery", ex:"IPv6 nutzt Nachbarermittlung statt ARP."},
+{de:"die Nachbaranfrage (NS)", ar:"طلب الجار", en:"neighbor solicitation", ex:"Die NS fragt nach der MAC-Adresse."},
+{de:"die Nachbarankündigung (NA)", ar:"إعلان الجار", en:"neighbor advertisement", ex:"Die NA liefert die MAC-Adresse."},
+{de:"die Routerankündigung (RA)", ar:"إعلان الراوتر", en:"router advertisement", ex:"Der Router sendet eine RA mit dem Präfix."},
+{de:"das Präfix", ar:"البادئة (جزء الشبكة في IPv6)", en:"prefix", ex:"Das Präfix ist 2001:db8:acad:10::/64."},
+{de:"die Schnittstelle", ar:"الواجهة", en:"interface", ex:"Die Schnittstelle G0/0/0 ist aktiv."},
+{de:"aktivieren", ar:"يشغّل / يفعّل", en:"enable / activate", ex:"Mit no shutdown aktiviert man die Schnittstelle."},
+{de:"deaktiviert", ar:"مطفأ / معطّل", en:"disabled", ex:"Router-Schnittstellen sind standardmäßig deaktiviert."},
+{de:"standardmäßig", ar:"افتراضياً (من المصنع)", en:"by default", ex:"Standardmäßig ist die Schnittstelle aus."},
+{de:"die Beschreibung", ar:"الوصف", en:"description", ex:"description LAN EG"},
+{de:"die Fernverwaltung", ar:"الإدارة عن بُعد", en:"remote management", ex:"Für die Fernverwaltung braucht der Switch ein Gateway."},
+{de:"überprüfen", ar:"يتحقق", en:"verify", ex:"Überprüfen Sie mit show ip interface brief."},
+{de:"die Ursache", ar:"السبب", en:"cause", ex:"Die Ursache ist ein falsches Gateway."},
+{de:"wahrscheinlich", ar:"محتمل / الأرجح", en:"likely", ex:"Was ist die wahrscheinlichste Ursache?"},
+{de:"weiterleiten", ar:"يمرّر / يرسل إلى الأمام", en:"forward", ex:"Der Router leitet das Paket weiter."},
+{de:"der Absender", ar:"المرسل", en:"sender", ex:"Die Antwort geht an den Absender."},
+{de:"das Ziel", ar:"الهدف", en:"destination", ex:"Das Ziel liegt in einem anderen Netz."},
+{de:"im selben Netz", ar:"في نفس الشبكة", en:"in the same network", ex:"Beide PCs liegen im selben Netz."}
+]);
+</script>
+</body>
+</html>
